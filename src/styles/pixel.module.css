@@ -1,0 +1,57 @@
+/*
+ * Shared pixel-art building blocks. Use via CSS Modules `composes`, e.g.
+ *   .card { composes: frame from '../../styles/pixel.module.css'; }
+ *
+ * Every rule is wrapped in :where() (zero specificity): `composes` copies these
+ * rules into each importing stylesheet, so without it a copy loaded later would
+ * override the component's own declarations.
+ */
+
+/* Outlined box with notched (missing) corners + hard drop shadow. */
+:where(.frame) {
+  position: relative;
+  background: var(--surface);
+  margin: var(--px);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    calc(var(--px) * 3) calc(var(--px) * 3) 0 0 rgb(29 43 34 / 0.2);
+}
+
+/* Same outline, no drop shadow (for nested elements). */
+:where(.outline) {
+  position: relative;
+  margin: var(--px);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink);
+}
+
+/* Recessed "screen" area: light green with inner bevel. */
+:where(.screen) {
+  position: relative;
+  background: var(--screen);
+  box-shadow:
+    inset var(--px) var(--px) 0 0 rgb(29 43 34 / 0.25),
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 rgb(255 255 255 / 0.35),
+    0 0 0 var(--px) var(--ink);
+}
+
+/* RPG-style dialogue box: frame plus an inner rule. */
+:where(.dialog) {
+  position: relative;
+  margin: var(--px);
+  background: #fffef6;
+  outline: var(--px) solid var(--ink);
+  outline-offset: calc(var(--px) * -3);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    calc(var(--px) * 3) calc(var(--px) * 3) 0 0 rgb(29 43 34 / 0.2);
+}

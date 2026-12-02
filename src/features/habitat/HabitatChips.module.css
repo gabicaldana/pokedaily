@@ -2,22 +2,20 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
+  gap: 10px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .chip {
+  composes: outline from '../../styles/pixel.module.css';
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 11px 4px 8px;
-  border-radius: var(--radius-pill);
+  gap: 6px;
+  padding: 3px 9px 3px 7px;
   background: var(--brand-50);
-  border: var(--border-width) solid var(--border);
-  color: var(--brand-700);
-  font-size: 0.8rem;
-  font-weight: 700;
-  --icon-tint: var(--brand-200);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 500;
 }

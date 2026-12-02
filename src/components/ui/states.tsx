@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { PokeApiError } from '@/services/pokeapi/client';
-import { CuteIcon, type CuteIconName } from './CuteIcon';
+import { PixelIcon, type PixelIconName } from './PixelIcon';
 import { Button } from './primitives';
 import styles from './states.module.css';
 
@@ -34,7 +34,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
   return (
     <div className={styles.state} role="alert">
       <span className={styles.icon}>
-        <CuteIcon name="cloud" size={44} />
+        <PixelIcon name="cloud" size={48} />
       </span>
       <h2 className={styles.title}>{title}</h2>
       <p className={styles.message}>{message}</p>
@@ -52,14 +52,14 @@ export function EmptyState({
   title,
   children,
 }: {
-  icon: CuteIconName;
+  icon: PixelIconName;
   title: string;
   children?: ReactNode;
 }) {
   return (
     <div className={styles.state}>
       <span className={styles.icon}>
-        <CuteIcon name={icon} size={44} />
+        <PixelIcon name={icon} size={48} />
       </span>
       <h2 className={styles.title}>{title}</h2>
       {children && <div className={styles.message}>{children}</div>}

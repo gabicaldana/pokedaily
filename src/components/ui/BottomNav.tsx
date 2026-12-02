@@ -1,25 +1,24 @@
 import { NavLink } from 'react-router-dom';
-import type { ComponentType, SVGProps } from 'react';
-import { BookIcon, ClockIcon, SunIcon } from './icons';
+import { PixelIcon, type PixelIconName } from './PixelIcon';
 import styles from './BottomNav.module.css';
 
-const ITEMS: { to: string; label: string; Icon: ComponentType<SVGProps<SVGSVGElement>> }[] = [
-  { to: '/', label: 'Hoje', Icon: SunIcon },
-  { to: '/pokedex', label: 'Pokédex', Icon: BookIcon },
-  { to: '/historico', label: 'Histórico', Icon: ClockIcon },
+const ITEMS: { to: string; label: string; icon: PixelIconName }[] = [
+  { to: '/', label: 'Hoje', icon: 'sun' },
+  { to: '/pokedex', label: 'Pokédex', icon: 'book' },
+  { to: '/historico', label: 'Histórico', icon: 'clock' },
 ];
 
 export function BottomNav() {
   return (
     <nav className={styles.nav} aria-label="Navegação principal">
-      {ITEMS.map(({ to, label, Icon }) => (
+      {ITEMS.map(({ to, label, icon }) => (
         <NavLink
           key={to}
           to={to}
           end={to === '/'}
           className={({ isActive }) => `${styles.item} ${isActive ? styles.active : ''}`}
         >
-          <Icon className={styles.icon} />
+          <PixelIcon name={icon} size={24} className={styles.icon} />
           <span>{label}</span>
         </NavLink>
       ))}

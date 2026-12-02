@@ -1,71 +1,95 @@
 .stack,
 .loading {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .back {
+  composes: outline from '../styles/pixel.module.css';
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: var(--border-width) solid var(--border);
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border: none;
+  padding: 0;
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  color: var(--text);
+  color: var(--ink);
+}
+
+.back:active {
+  background: var(--screen);
 }
 
 .hero {
-  position: relative;
-  overflow: hidden;
+  composes: frame from '../styles/pixel.module.css';
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 16px 20px 24px;
-  border-radius: var(--radius-xl);
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
-  box-shadow: var(--shadow-lg);
+  gap: 12px;
+  padding: 12px 12px 22px;
+  background: var(--paper-2);
 }
 
-.backdrop {
+.screen {
+  composes: screen from '../styles/pixel.module.css';
+  width: 100%;
+  aspect-ratio: 1 / 0.85;
+  max-height: 320px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--tint-bg);
+  margin-bottom: 6px;
+}
+
+.screen::after {
+  content: '';
   position: absolute;
-  inset: 0 0 auto;
-  height: calc(min(240px, 66vw) + 40px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent);
-}
-
-.hero > :not(.backdrop) {
-  position: relative;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(29 43 34 / 0.05) 0 1px, transparent 1px 3px);
 }
 
 .art {
-  filter: drop-shadow(0 12px 10px rgb(38 74 52 / 0.18));
-  width: min(240px, 66vw);
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -2%;
+  width: min(288px, 96%);
   aspect-ratio: 1;
+  translate: -50% 0;
+}
+
+.art img {
+  animation: idle 1.6s steps(2, end) infinite;
+}
+
+@keyframes idle {
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 .category {
-  font-weight: 700;
+  font-size: 1.05rem;
   color: var(--text-muted);
 }
 
 .heading {
-  font-size: 1.15rem;
-  margin-bottom: 14px;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-bottom: 16px;
 }
 
 .soon {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   text-align: center;
-  color: var(--text-soft);
-  font-weight: 600;
-  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }

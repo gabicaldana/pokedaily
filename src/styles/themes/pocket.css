@@ -1,0 +1,76 @@
+/*
+ * "Pocket" theme: pixel art inspired by handheld-console screens.
+ * Limited green palette, ink outlines, hard (unblurred) shadows, stepped motion.
+ * Components only consume these tokens.
+ */
+:root,
+[data-theme='pocket'] {
+  /* Pixel grid */
+  --px: 3px; /* one "art pixel" for borders and shadows */
+
+  /* Core palette */
+  --ink: #1d2b22;
+  --ink-soft: #3b4f41;
+  --paper: #f2f0df;
+  --paper-2: #e6ead0;
+  --screen: #d6e6b0;
+  --screen-dark: #a9c47c;
+
+  --brand-50: #eef4dc;
+  --brand-100: #dbe9bf;
+  --brand-200: #bcd78f;
+  --brand-300: #96c064;
+  --brand-500: #4f8a3c;
+  --brand-700: #2f5a2a;
+
+  --accent-100: #dcefee;
+  --accent-200: #a9d6d6;
+  --accent-400: #4b9fa6;
+
+  --highlight-100: #fbf1c4;
+  --highlight-200: #f5d35c;
+
+  --red-500: #d9503c;
+
+  /* Semantic */
+  --bg: var(--paper);
+  --surface: #fbfaf0;
+  --surface-soft: var(--paper-2);
+  --surface-glass: #fbfaf0;
+  --border: var(--ink);
+  --text: var(--ink);
+  --text-muted: var(--ink-soft);
+  --text-soft: #6b7d6f;
+  --primary: var(--brand-500);
+  --primary-ink: #fbfaf0;
+  --primary-strong: var(--brand-700);
+  --accent: var(--accent-400);
+  --danger-bg: #f8dcd4;
+  --danger-ink: #8c2a1c;
+  --focus-ring: 0 0 0 var(--px) var(--highlight-200), 0 0 0 calc(var(--px) * 2) var(--ink);
+
+  /* Shape & depth: square, outlined, hard shadows */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-pill: 0;
+  --border-width: var(--px);
+  --shadow-hard: calc(var(--px) * 2) calc(var(--px) * 2) 0 0 rgb(29 43 34 / 0.22);
+  --shadow-sm: var(--shadow-hard);
+  --shadow-md: var(--shadow-hard);
+  --shadow-lg: calc(var(--px) * 3) calc(var(--px) * 3) 0 0 rgb(29 43 34 / 0.22);
+
+  /* Typography */
+  --font-display: 'Pixelify Sans', ui-monospace, monospace;
+  --font-body: 'Pixelify Sans', ui-monospace, monospace;
+  --font-label: 'Press Start 2P', ui-monospace, monospace;
+
+  /* Motion: short and stepped, like sprite animation */
+  --ease-bounce: steps(4, end);
+  --ease-out: steps(6, end);
+  --dur-fast: 120ms;
+  --dur-med: 240ms;
+
+  --image-rendering: auto;
+}

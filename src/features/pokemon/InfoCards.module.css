@@ -1,6 +1,9 @@
 .heading {
-  font-size: 1.15rem;
-  margin-bottom: 12px;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-bottom: 14px;
 }
 
 /* ---------- Quick facts ---------- */
@@ -8,67 +11,106 @@
 .facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 12px;
   margin: 0;
 }
 
 .fact {
+  composes: frame from '../../styles/pixel.module.css';
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 14px 6px 12px;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
-  box-shadow: var(--shadow-sm);
+  gap: 4px;
+  padding: 12px 4px 10px;
+  color: var(--ink);
 }
 
 .factIcon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 14px;
-  background: var(--bubble-bg);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .factValue {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.1rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
 }
 
 .factLabel {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-family: var(--font-label);
+  font-size: 0.45rem;
+  line-height: 1.6;
+  color: var(--text-muted);
   order: 3;
 }
 
-/* ---------- Flavor text ---------- */
+/* ---------- Pokédex entry: dialogue box ---------- */
 
-.flavor {
-  background: linear-gradient(135deg, var(--brand-100), transparent 60%), var(--surface);
+.dialog {
+  composes: dialog from '../../styles/pixel.module.css';
+  margin: 14px var(--px) var(--px);
+  padding: 24px 20px 22px;
+}
+
+.speaker {
+  position: absolute;
+  top: -14px;
+  left: 14px;
+  padding: 5px 9px 4px;
+  background: var(--brand-500);
+  color: var(--primary-ink);
+  font-family: var(--font-label);
+  font-size: 0.52rem;
+  line-height: 1.5;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink);
 }
 
 .quote {
   margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  position: relative;
-  padding-left: 14px;
-  border-left: 4px solid var(--brand-200);
+  font-size: 1.1rem;
+  line-height: 1.55;
 }
 
 .note {
   margin-top: 10px;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--text-soft);
+}
+
+/* ▼ "next" marker in pixels */
+.cursor {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  width: 12px;
+  height: 6px;
+  background: var(--ink);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 33%,
+    75% 33%,
+    75% 66%,
+    50% 66%,
+    50% 100%,
+    50% 100%,
+    50% 66%,
+    25% 66%,
+    25% 33%,
+    0 33%
+  );
+  animation: nudge 0.9s steps(2, end) infinite;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(3px);
+  }
 }
 
 /* ---------- Curiosities ---------- */
@@ -78,7 +120,6 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
 }
 
 .curiosity {
@@ -86,13 +127,21 @@
   grid-template-columns: 40px 1fr;
   align-items: center;
   gap: 12px;
+  padding: 10px 0;
+  line-height: 1.4;
+}
+
+.curiosity + .curiosity {
+  background: linear-gradient(to right, var(--ink) 50%, transparent 50%) top / 6px 3px repeat-x;
+  background-color: transparent;
 }
 
 .curiosityIcon {
+  composes: screen from '../../styles/pixel.module.css';
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  background: var(--bubble-bg);
+  width: 36px;
+  height: 36px;
+  margin: var(--px);
+  color: var(--ink);
 }

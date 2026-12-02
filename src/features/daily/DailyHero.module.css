@@ -1,103 +1,117 @@
+/* Device body around the screen. */
 .hero {
-  position: relative;
-  overflow: hidden;
+  composes: frame from '../../styles/pixel.module.css';
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 18px 20px 26px;
-  border-radius: var(--radius-xl);
-  background: radial-gradient(120% 70% at 50% 0%, var(--tint-bg), transparent 70%), var(--surface);
-  border: var(--border-width) solid var(--border);
-  box-shadow: var(--shadow-lg);
+  padding: 12px 12px 24px;
+  background: var(--paper-2);
   text-align: center;
 }
 
-.hidden {
-  background:
-    radial-gradient(120% 70% at 50% 0%, var(--brand-100), transparent 70%), var(--surface);
+/* ---------- Screen ---------- */
+
+.screen {
+  composes: screen from '../../styles/pixel.module.css';
+  width: 100%;
+  aspect-ratio: 1 / 0.9;
+  max-height: 340px;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* ---------- Habitat backdrop ---------- */
-
-.backdrop {
+/* LCD pixel matrix + faint scanlines on top of everything. */
+.screen::after {
+  content: '';
   position: absolute;
-  inset: 0 0 auto;
-  height: calc(min(260px, 72vw) + 48px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(29 43 34 / 0.05) 0 1px, transparent 1px 3px);
+}
+
+/* Hidden: spotlight rings on the green LCD. */
+.hidden .screen {
+  background-color: var(--screen);
+  background-image:
+    radial-gradient(
+      circle at 50% 58%,
+      var(--brand-50) 0 22%,
+      var(--brand-100) 22% 31%,
+      var(--brand-200) 31% 40%,
+      transparent 40%
+    ),
+    radial-gradient(rgb(29 43 34 / 0.12) 1px, transparent 1.4px);
+  background-size:
+    100% 100%,
+    6px 6px;
+}
+
+.revealed .screen {
+  background: var(--tint-bg);
 }
 
 .scene {
-  animation: sceneIn 900ms var(--ease-out) both;
+  z-index: 0;
 }
 
 .animate .scene {
-  animation-delay: 250ms;
+  animation: sceneIn 600ms steps(4, end) 200ms both;
 }
 
 @keyframes sceneIn {
   from {
     opacity: 0;
-    transform: scale(1.06);
   }
 }
 
-/* ---------- Stage & artwork ---------- */
-
-.stage {
-  position: relative;
-  width: min(260px, 72vw);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-}
-
-.glow {
+.screenLabel {
   position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0%, var(--tint-glow) 55%, transparent 72%);
-  opacity: 0.85;
-  animation: breathe 4s ease-in-out infinite;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 7px 3px;
+  background: var(--surface);
+  font-family: var(--font-label);
+  font-size: 0.55rem;
+  line-height: 1.5;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink);
+  margin: var(--px);
 }
 
-.hidden .glow {
-  background: radial-gradient(circle, #fff 0%, var(--brand-200) 55%, transparent 72%);
-}
+/* ---------- Sprite ---------- */
 
 .art {
-  position: relative;
-  width: 88%;
-  height: 88%;
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -2%;
+  width: min(288px, 96%);
+  aspect-ratio: 1;
+  translate: -50% 0;
   opacity: 0;
-  transition: opacity var(--dur-med) var(--ease-out);
 }
 
 .artReady {
   opacity: 1;
 }
 
-.revealed .art {
-  animation: float 5s ease-in-out infinite;
-  filter: drop-shadow(0 12px 10px rgb(38 74 52 / 0.18));
-}
-
-.revealed {
-  background: var(--surface);
-}
-
-.revealed .identity {
-  position: relative;
+.revealed .art img {
+  animation: idle 1.6s steps(2, end) infinite;
 }
 
 .hidden .art img {
-  filter: brightness(0) saturate(0);
-  opacity: 0.72;
-  animation: wobble 2.6s ease-in-out infinite;
+  filter: brightness(0);
+  opacity: 0.82;
+  animation: wobble 1.6s steps(2, end) infinite;
 }
 
 .animate .art img {
-  animation: reveal 900ms var(--ease-bounce) both;
+  animation: reveal 900ms steps(6, end) both;
 }
 
 /* ---------- Sparkle burst ---------- */
@@ -105,27 +119,24 @@
 .sparkles {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
 }
 
 .sparkle {
   position: absolute;
-  top: 50%;
+  top: 55%;
   left: 50%;
-  width: 18px;
-  height: 18px;
-  margin: -9px;
-  color: var(--accent);
+  display: grid;
+  margin: -12px;
+  color: #fffef6;
   opacity: 0;
-  --angle: calc(var(--i) * 36deg);
-  animation: burst 900ms var(--ease-out) calc(var(--i) * 25ms) both;
+  --angle: calc(var(--i) * 45deg);
+  animation: burst 800ms steps(5, end) calc(var(--i) * 30ms) both;
 }
 
 .sparkle:nth-child(even) {
-  color: var(--brand-300);
-  width: 12px;
-  height: 12px;
-  margin: -6px;
+  color: var(--highlight-200);
 }
 
 /* ---------- Identity ---------- */
@@ -135,124 +146,106 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  margin-top: 4px;
+  margin-top: 18px;
 }
 
 .revealed.animate .identity {
-  animation: rise 600ms var(--ease-out) 350ms both;
-}
-
-.number {
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  color: var(--tint-ink);
-  opacity: 0.8;
+  animation: rise 480ms steps(4, end) 300ms both;
 }
 
 .name {
   font-size: clamp(2rem, 9vw, 2.5rem);
-  color: var(--text);
+  color: var(--ink);
+  text-shadow: 3px 3px 0 var(--screen-dark);
 }
 
 .category {
   color: var(--text-muted);
-  font-weight: 600;
-  margin-bottom: 8px;
+  font-size: 1.05rem;
+  margin-bottom: 12px;
 }
 
 .badges {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-}
-
-.mystery {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  color: var(--brand-300);
+  gap: 12px;
 }
 
 .hint {
-  color: var(--text-muted);
-  font-weight: 600;
-  margin-bottom: 14px;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.hint::after {
+  content: '_';
+  animation: caret 1s steps(1, end) infinite;
 }
 
 .revealButton {
-  min-width: 180px;
-  animation: pulse 2.4s ease-in-out infinite;
+  min-width: 190px;
 }
 
 /* ---------- Keyframes ---------- */
 
-@keyframes breathe {
+@keyframes idle {
   50% {
-    transform: scale(1.05);
-    opacity: 1;
-  }
-}
-
-@keyframes float {
-  50% {
-    transform: translateY(-8px);
+    transform: translateY(-3px);
   }
 }
 
 @keyframes wobble {
   0%,
   100% {
-    transform: rotate(0deg);
+    transform: translateX(0);
   }
-  25% {
-    transform: rotate(-3deg);
-  }
-  75% {
-    transform: rotate(3deg);
+  50% {
+    transform: translateX(3px);
   }
 }
 
 @keyframes reveal {
   0% {
-    filter: brightness(0) saturate(0);
-    transform: scale(0.85);
+    filter: brightness(0);
   }
-  45% {
-    filter: brightness(2.2) saturate(0.4);
-    transform: scale(1.1);
+  35% {
+    filter: brightness(0) invert(1);
+  }
+  60% {
+    filter: brightness(0) invert(1);
+    transform: translateY(-6px);
   }
   100% {
     filter: none;
-    transform: scale(1);
+    transform: none;
   }
 }
 
 @keyframes burst {
   0% {
     opacity: 0;
-    transform: rotate(var(--angle)) translateY(0) scale(0.4);
+    transform: rotate(var(--angle)) translateY(0);
   }
-  30% {
+  20% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: rotate(var(--angle)) translateY(-130px) scale(1.1);
+    transform: rotate(var(--angle)) translateY(-120px);
   }
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(9px);
   }
 }
 
-@keyframes pulse {
+@keyframes caret {
   50% {
-    transform: scale(1.04);
+    opacity: 0;
   }
 }

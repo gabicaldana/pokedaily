@@ -1,33 +1,30 @@
 .stack {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .details {
   display: grid;
-  gap: 16px;
-  animation: appear 500ms var(--ease-out) 500ms both;
+  gap: 18px;
+  animation: appear 480ms steps(4, end) 400ms both;
 }
 
 .cta {
-  width: 100%;
+  width: calc(100% - var(--px) * 2);
 }
 
 .skeleton {
+  composes: frame from '../styles/pixel.module.css';
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  padding: 28px 20px 32px;
-  border-radius: var(--radius-xl);
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
-  box-shadow: var(--shadow-lg);
+  gap: 16px;
+  padding: 12px 12px 28px;
 }
 
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
 }

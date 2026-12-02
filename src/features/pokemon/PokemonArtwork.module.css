@@ -2,8 +2,12 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  image-rendering: var(--image-rendering);
   user-select: none;
+}
+
+/* 96×96 game sprites: scale up without smoothing. */
+.sprite {
+  image-rendering: pixelated;
 }
 
 .placeholder {
@@ -11,6 +15,5 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  color: var(--brand-300);
-  --icon-tint: var(--brand-50);
+  color: var(--ink);
 }

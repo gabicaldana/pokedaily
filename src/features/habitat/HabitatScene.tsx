@@ -1,4 +1,12 @@
-import { useId, type CSSProperties, type ReactNode } from 'react';
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import type { Biome } from '@/domain/habitat';
 import styles from './HabitatScene.module.css';
 
@@ -350,14 +358,77 @@ const PARTICLES = Array.from({ length: 12 }, (_, i) => ({
   d: (i * 0.37) % 4,
 }));
 
+/** Raster size of the pixelated scene (400×320 viewBox ÷ 4). */
+const RASTER_W = 100;
+const RASTER_H = 80;
+
+/**
+ * Draws the vector scene onto a tiny canvas which CSS then scales up with
+ * `image-rendering: pixelated`, giving the illustration a chunky pixel look.
+ * Leaves the SVG visible if anything fails (e.g. no canvas support).
+ */
+function usePixelRaster(
+  svgRef: RefObject<SVGSVGElement | null>,
+  canvasRef: RefObject<HTMLCanvasElement | null>,
+  key: string,
+) {
+  const [ready, setReady] = useState(false);
+
+  useLayoutEffect(() => {
+    setReady(false);
+    const svg = svgRef.current;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext?.('2d');
+    if (!svg || !canvas || !ctx || typeof URL.createObjectURL !== 'function') return;
+
+    const clone = svg.cloneNode(true) as SVGSVGElement;
+    clone.setAttribute('width', String(RASTER_W));
+    clone.setAttribute('height', String(RASTER_H));
+    clone.setAttribute('preserveAspectRatio', 'none');
+    clone.setAttribute('shape-rendering', 'crispEdges');
+    const blob = new Blob([new XMLSerializer().serializeToString(clone)], {
+      type: 'image/svg+xml',
+    });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    let cancelled = false;
+    img.onload = () => {
+      if (cancelled) return;
+      ctx.clearRect(0, 0, RASTER_W, RASTER_H);
+      ctx.drawImage(img, 0, 0, RASTER_W, RASTER_H);
+      setReady(true);
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url;
+    return () => {
+      cancelled = true;
+    };
+  }, [svgRef, canvasRef, key]);
+
+  return ready;
+}
+
 export function HabitatScene({ biome, className }: { biome: Biome; className?: string }) {
   const uid = useId().replace(/:/g, '');
   const spec = SCENES[biome];
   const ids = { glow: `glow-${uid}` };
+  const svgRef = useRef<SVGSVGElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rasterized = usePixelRaster(svgRef, canvasRef, biome);
 
   return (
-    <div className={`${styles.scene} ${className ?? ''}`} aria-hidden="true">
-      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" className={styles.svg}>
+    <div
+      className={`${styles.scene} ${rasterized ? styles.rasterized : ''} ${className ?? ''}`}
+      aria-hidden="true"
+    >
+      <canvas ref={canvasRef} width={RASTER_W} height={RASTER_H} className={styles.canvas} />
+      <svg
+        ref={svgRef}
+        viewBox="0 0 400 320"
+        preserveAspectRatio="xMidYMax slice"
+        className={styles.svg}
+      >
         <defs>
           <linearGradient id={`sky-${uid}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={spec.sky[0]} />

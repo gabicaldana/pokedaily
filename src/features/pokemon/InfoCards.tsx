@@ -1,37 +1,21 @@
-import type { CSSProperties } from 'react';
 import type { Curiosity } from '@/domain/curiosities';
 import type { LocalizedText, Pokemon, Species } from '@/domain/models';
 import { formatHeight, formatWeight } from '@/lib/format';
 import { Card } from '@/components/ui/primitives';
-import { CuteIcon, type CuteIconName } from '@/components/ui/CuteIcon';
+import { PixelIcon, type PixelIconName } from '@/components/ui/PixelIcon';
 import styles from './InfoCards.module.css';
 
-/** Rotating pastel pairs (bubble background / icon tint / icon ink). */
-const BUBBLES = [
-  { bg: 'var(--brand-50)', tint: 'var(--brand-200)', ink: 'var(--brand-700)' },
-  { bg: 'var(--highlight-100)', tint: 'var(--highlight-200)', ink: '#80600f' },
-  { bg: 'var(--accent-100)', tint: 'var(--accent-200)', ink: '#256579' },
-  { bg: '#fdf0e6', tint: '#fbd3b5', ink: '#99502a' },
-];
-
-const bubbleStyle = (i: number) => {
-  const b = BUBBLES[i % BUBBLES.length]!;
-  return { '--bubble-bg': b.bg, '--icon-tint': b.tint, color: b.ink } as CSSProperties;
-};
-
 export function QuickFacts({ pokemon, species }: { pokemon: Pokemon; species: Species }) {
-  const facts: { label: string; value: string; icon: CuteIconName }[] = [
+  const facts: { label: string; value: string; icon: PixelIconName }[] = [
     { label: 'Altura', value: formatHeight(pokemon.heightDm), icon: 'ruler' },
     { label: 'Peso', value: formatWeight(pokemon.weightHg), icon: 'weight' },
     { label: 'Geração', value: `${species.generation}ª`, icon: 'calendar' },
   ];
   return (
     <dl className={styles.facts}>
-      {facts.map((f, i) => (
+      {facts.map((f) => (
         <div key={f.label} className={styles.fact}>
-          <span className={styles.factIcon} style={bubbleStyle(i)}>
-            <CuteIcon name={f.icon} size={22} />
-          </span>
+          <PixelIcon name={f.icon} size={24} className={styles.factIcon} />
           <dt className={styles.factLabel}>{f.label}</dt>
           <dd className={styles.factValue}>{f.value}</dd>
         </div>
@@ -40,17 +24,19 @@ export function QuickFacts({ pokemon, species }: { pokemon: Pokemon; species: Sp
   );
 }
 
+/** Pokédex entry shown as an RPG dialogue box, with a speaker plate and a blinking cursor. */
 export function FlavorTextCard({ text }: { text: LocalizedText | null }) {
   if (!text) return null;
   const inPortuguese = text.lang.toLowerCase().startsWith('pt');
   return (
-    <Card className={styles.flavor}>
-      <h3 className={styles.heading}>A Pokédex diz…</h3>
+    <figure className={styles.dialog}>
+      <figcaption className={styles.speaker}>Pokédex</figcaption>
       <blockquote className={styles.quote} lang={text.lang}>
         {text.text}
       </blockquote>
       {!inPortuguese && <p className={styles.note}>Texto original em inglês.</p>}
-    </Card>
+      <span className={styles.cursor} aria-hidden="true" />
+    </figure>
   );
 }
 
@@ -60,10 +46,10 @@ export function CuriosityList({ items }: { items: Curiosity[] }) {
     <Card>
       <h3 className={styles.heading}>Curiosidades</h3>
       <ul className={styles.curiosities}>
-        {items.map((c, i) => (
+        {items.map((c) => (
           <li key={c.id} className={styles.curiosity}>
-            <span className={styles.curiosityIcon} style={bubbleStyle(i)}>
-              <CuteIcon name={c.icon} size={22} />
+            <span className={styles.curiosityIcon}>
+              <PixelIcon name={c.icon} size={24} />
             </span>
             <span>{c.text}</span>
           </li>

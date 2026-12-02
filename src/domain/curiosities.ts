@@ -1,11 +1,11 @@
-import type { CuteIconName } from '@/components/ui/CuteIcon';
+import type { PixelIconName } from '@/components/ui/PixelIcon';
 import { COLOR_LABELS, EGG_GROUP_LABELS, HABITAT_LABELS, STAT_LABELS } from '@/lib/i18n';
 import { formatPokemonName } from '@/lib/format';
 import type { Pokemon, Species } from './models';
 
 export interface Curiosity {
   id: string;
-  icon: CuteIconName;
+  icon: PixelIconName;
   text: string;
 }
 
@@ -88,7 +88,7 @@ export function buildCuriosities(pokemon: Pokemon, species: Species): Curiosity[
   const habitat = species.habitat ? HABITAT_LABELS[species.habitat] : undefined;
   if (habitat) facts.push({ id: 'habitat', icon: 'pin', text: `Costuma viver em ${habitat}.` });
 
-  facts.push({ id: 'gender', icon: 'hearts', text: genderFact(species.genderRate) });
+  facts.push({ id: 'gender', icon: 'heart', text: genderFact(species.genderRate) });
 
   if (species.evolvesFrom) {
     facts.push({

@@ -1,4 +1,4 @@
-@import './themes/pastel.css';
+@import './themes/pocket.css';
 
 *,
 *::before,
@@ -15,24 +15,23 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(40rem 30rem at -10% -10%, var(--bg-blob-1), transparent 60%),
-    radial-gradient(30rem 26rem at 110% 20%, var(--bg-blob-2), transparent 60%),
-    radial-gradient(34rem 28rem at 50% 115%, var(--bg-blob-3), transparent 60%);
-  background-attachment: fixed;
+  /* faint dot grid, like a screen's pixel matrix */
+  background-image: radial-gradient(rgb(29 43 34 / 0.07) 1px, transparent 1.2px);
+  background-size: 9px 9px;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 700;
+  line-height: 1.1;
   margin: 0;
 }
 
@@ -57,7 +56,6 @@ a {
 :focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
-  border-radius: var(--radius-sm);
 }
 
 .visually-hidden {

@@ -1,72 +1,78 @@
 .list {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
 }
 
 .row {
   display: grid;
-  grid-template-columns: 104px 1fr;
+  grid-template-columns: 96px 1fr;
   align-items: center;
   gap: 10px;
 }
 
 .label {
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
 .value {
   display: grid;
-  grid-template-columns: 32px 1fr;
+  grid-template-columns: 34px 1fr;
   align-items: center;
   gap: 10px;
   margin: 0;
 }
 
 .number {
-  font-weight: 800;
+  font-family: var(--font-label);
+  font-size: 0.6rem;
   text-align: right;
 }
 
+/* HP-bar style: ink frame, segmented fill. */
 .track {
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: var(--brand-50);
-  overflow: hidden;
+  position: relative;
+  height: 12px;
+  margin: var(--px);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 var(--px) var(--ink);
 }
 
 .fill {
   display: block;
   height: 100%;
   width: var(--pct);
-  border-radius: inherit;
-  animation: grow 700ms var(--ease-out) both;
+  background-color: var(--bar);
+  background-image:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.35) 0 3px, transparent 3px),
+    repeating-linear-gradient(to right, transparent 0 9px, rgb(29 43 34 / 0.28) 9px 12px);
+  animation: grow 600ms steps(8, end) both;
 }
 
 .hp {
-  background: #ffb3c6;
+  --bar: #e8806c;
 }
 .attack {
-  background: #ffc8a2;
+  --bar: #f0a45a;
 }
 .defense {
-  background: #ffe39f;
+  --bar: #f5d35c;
 }
 .special-attack {
-  background: #b9d8ff;
+  --bar: #6fb3d2;
 }
 .special-defense {
-  background: #bfeccf;
+  --bar: #7fc47a;
 }
 .speed {
-  background: #d9c7ff;
+  --bar: #b28fd6;
 }
 
 .totalRow {
-  padding-top: 6px;
-  border-top: 1px dashed var(--border);
+  padding-top: 10px;
+  background: linear-gradient(to right, var(--ink) 50%, transparent 50%) top / 6px 3px repeat-x;
 }
 
 @keyframes grow {

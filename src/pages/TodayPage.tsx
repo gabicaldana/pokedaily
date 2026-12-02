@@ -4,7 +4,7 @@ import { formatDateKey } from '@/lib/date';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { ButtonLink, Skeleton } from '@/components/ui/primitives';
 import { ErrorState } from '@/components/ui/states';
-import { ArrowRightIcon } from '@/components/ui/icons';
+import { PixelIcon } from '@/components/ui/PixelIcon';
 import { DailyHero } from '@/features/daily/DailyHero';
 import { useDailyEntry, useRevealDaily } from '@/features/daily/useDailyPokemon';
 import { CuriosityList, FlavorTextCard, QuickFacts } from '@/features/pokemon/InfoCards';
@@ -82,7 +82,7 @@ export function TodayPage() {
             <CuriosityList items={curiosities} />
             <ButtonLink to={`/pokemon/${pokemon.data.id}`} className={styles.cta}>
               Ver ficha completa
-              <ArrowRightIcon width={20} height={20} />
+              <PixelIcon name="arrow-right" size={24} />
             </ButtonLink>
           </div>
         )}
@@ -94,9 +94,9 @@ export function TodayPage() {
 function TodaySkeleton() {
   return (
     <div className={styles.skeleton} aria-busy="true" aria-label="Carregando o Pokémon do dia">
-      <Skeleton width="min(240px, 66vw)" height="min(240px, 66vw)" radius="50%" />
-      <Skeleton width={120} height={36} radius={999} />
-      <Skeleton width={180} height={48} radius={999} />
+      <Skeleton width="100%" height="min(288px, 76vw)" />
+      <Skeleton width={120} height={30} />
+      <Skeleton width={180} height={48} />
     </div>
   );
 }

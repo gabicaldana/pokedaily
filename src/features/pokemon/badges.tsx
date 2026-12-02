@@ -3,7 +3,7 @@ import type { PokemonType } from '@/domain/models';
 import { rarityTier, type RarityTier } from '@/domain/rarity';
 import { TYPE_COLORS } from '@/domain/typeColors';
 import { RARITY_LABELS, TYPE_LABELS } from '@/lib/i18n';
-import { CuteIcon, type CuteIconName } from '@/components/ui/CuteIcon';
+import { PixelIcon } from '@/components/ui/PixelIcon';
 import styles from './badges.module.css';
 
 export function TypeBadge({ type, size = 'md' }: { type: PokemonType; size?: 'sm' | 'md' }) {
@@ -31,23 +31,35 @@ export function TypeBadges({ types, size }: { types: PokemonType[]; size?: 'sm' 
   );
 }
 
-const RARITY_ICON: Record<RarityTier, CuteIconName> = {
-  common: 'flower',
-  uncommon: 'clover',
-  rare: 'gem',
-  'very-rare': 'star',
-  legendary: 'crown',
-  mythical: 'sparkles',
+/** Rarity as a row of pixel stars (1–5), like a game's difficulty meter. */
+const RARITY_STARS: Record<RarityTier, number> = {
+  common: 1,
+  uncommon: 2,
+  rare: 3,
+  'very-rare': 4,
+  legendary: 5,
+  mythical: 5,
 };
 
 export function RarityBadge(props: { captureRate: number; legendary: boolean; mythical: boolean }) {
   const tier = rarityTier(props);
+  const filled = RARITY_STARS[tier];
   return (
     <span
       className={`${styles.rarity} ${styles[`rarity-${tier}`]}`}
       title={`Taxa de captura: ${props.captureRate}/255`}
     >
-      <CuteIcon name={RARITY_ICON[tier]} size={18} />
+      <span className={styles.stars} aria-hidden="true">
+        {Array.from({ length: 5 }, (_, i) => (
+          <PixelIcon
+            key={i}
+            name="star"
+            size={12}
+            tint={i < filled ? undefined : 'var(--paper-2)'}
+            className={i < filled ? undefined : styles.starOff}
+          />
+        ))}
+      </span>
       {RARITY_LABELS[tier]}
     </span>
   );

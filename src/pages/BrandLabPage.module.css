@@ -1,6 +1,6 @@
 .page {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .title {
@@ -8,18 +8,15 @@
 }
 
 .option {
+  composes: frame from '../styles/pixel.module.css';
   display: grid;
-  gap: 10px;
-  padding: 18px;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
-  box-shadow: var(--shadow-md);
+  gap: 12px;
+  padding: 16px;
 }
 
 .name {
-  font-weight: 800;
-  color: var(--text-muted);
+  font-family: var(--font-label);
+  font-size: 0.6rem;
 }
 
 .row {
@@ -27,45 +24,48 @@
   align-items: center;
   min-height: 56px;
   padding: 8px 12px;
-  border-radius: var(--radius-md);
   background: var(--bg);
 }
 
-.big {
-  zoom: 1.6;
-}
-
-.dark {
-  background: #e9f3ea;
+.marks {
+  gap: 18px;
+  align-items: flex-end;
 }
 
 .idea {
-  font-size: 0.9rem;
   color: var(--text-muted);
+}
+
+.icons {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.icon {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink);
 }
 
 .scenes {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: 14px;
 }
 
 .sceneCard {
-  position: relative;
-  margin: 0;
+  composes: outline from '../styles/pixel.module.css';
   aspect-ratio: 5 / 4;
-  border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
 }
 
 .sceneName {
   position: absolute;
-  left: 8px;
+  left: 6px;
   bottom: 6px;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 0.85);
+  padding: 2px 6px;
+  background: var(--surface);
   font-size: 0.75rem;
-  font-weight: 700;
 }

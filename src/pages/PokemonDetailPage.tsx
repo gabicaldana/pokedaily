@@ -7,8 +7,7 @@ import { formatDexNumber } from '@/lib/format';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card, Skeleton } from '@/components/ui/primitives';
 import { EmptyState, ErrorState } from '@/components/ui/states';
-import { ArrowLeftIcon } from '@/components/ui/icons';
-import { CuteIcon } from '@/components/ui/CuteIcon';
+import { PixelIcon } from '@/components/ui/PixelIcon';
 import { PokemonArtwork } from '@/features/pokemon/PokemonArtwork';
 import { RarityBadge, TypeBadges } from '@/features/pokemon/badges';
 import { CuriosityList, FlavorTextCard, QuickFacts } from '@/features/pokemon/InfoCards';
@@ -43,7 +42,7 @@ export function PokemonDetailPage() {
       onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
       aria-label="Voltar"
     >
-      <ArrowLeftIcon width={20} height={20} />
+      <PixelIcon name="arrow-left" size={24} />
     </button>
   );
 
@@ -79,9 +78,9 @@ export function PokemonDetailPage() {
       <>
         <PageHeader leading={back} title={formatDexNumber(id)} />
         <div className={styles.loading} aria-busy="true">
-          <Skeleton width="100%" height={280} radius={34} />
-          <Skeleton width="100%" height={90} radius={18} />
-          <Skeleton width="100%" height={220} radius={26} />
+          <Skeleton width="100%" height={300} />
+          <Skeleton width="100%" height={90} />
+          <Skeleton width="100%" height={220} />
         </div>
       </>
     );
@@ -96,15 +95,12 @@ export function PokemonDetailPage() {
     <>
       <PageHeader leading={back} eyebrow={formatDexNumber(p.id)} title={p.displayName} />
       <div className={styles.stack}>
-        <section
-          className={styles.hero}
-          style={{ '--tint-bg': colors.bg, '--tint-glow': colors.glow } as CSSProperties}
-        >
-          <div className={styles.backdrop}>
+        <section className={styles.hero} style={{ '--tint-bg': colors.bg } as CSSProperties}>
+          <div className={styles.screen}>
             <HabitatScene biome={habitat.biome} />
-          </div>
-          <div className={styles.art}>
-            <PokemonArtwork pokemon={p} />
+            <div className={styles.art}>
+              <PokemonArtwork pokemon={p} />
+            </div>
           </div>
           {s.category && (
             <p className={styles.category} lang={s.category.lang}>
@@ -127,7 +123,7 @@ export function PokemonDetailPage() {
         <CuriosityList items={curiosities} />
 
         <p className={styles.soon}>
-          <CuteIcon name="sparkles" size={18} />
+          <PixelIcon name="sparkles" size={24} />
           Em breve: habilidades, golpes e linha evolutiva.
         </p>
       </div>

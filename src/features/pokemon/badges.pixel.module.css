@@ -64,7 +64,8 @@
 }
 
 .starOff {
-  opacity: 0.45;
+  filter: grayscale(1) brightness(1.35);
+  opacity: 0.55;
 }
 
 .rarity-legendary,

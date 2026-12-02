@@ -1,12 +1,15 @@
 import type { CSSProperties } from 'react';
 import type { Pokemon } from '@/domain/models';
 import { STAT_LABELS } from '@/lib/i18n';
-import styles from './StatBars.module.css';
+import pastelStyles from './StatBars.pastel.module.css';
+import pixelStyles from './StatBars.pixel.module.css';
+import { useSkinStyles } from '@/theme/useSkin';
 
 /** Highest base stat among all Pokémon is 255 (Blissey HP / Shuckle defenses). */
 const MAX_STAT = 255;
 
 export function StatBars({ stats }: { stats: Pokemon['stats'] }) {
+  const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
   const total = stats.reduce((sum, s) => sum + s.base, 0);
   return (
     <dl className={styles.list}>

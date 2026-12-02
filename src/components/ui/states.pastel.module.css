@@ -1,0 +1,44 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--brand-50);
+  color: var(--primary-strong);
+  --icon-tint: var(--brand-200);
+  margin-bottom: 4px;
+}
+
+.icon svg {
+  animation: bob 3s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+}
+
+.title {
+  font-size: 1.3rem;
+}
+
+.message {
+  color: var(--text-muted);
+  max-width: 30ch;
+  margin-bottom: 6px;
+}

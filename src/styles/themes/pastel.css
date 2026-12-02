@@ -1,0 +1,67 @@
+/*
+ * "Prado" (meadow) theme: soft leaf greens with sky and butter accents.
+ * Components only consume the semantic tokens below, so themes can be swapped
+ * (e.g. the future Pixel theme) by redefining them.
+ */
+[data-theme='pastel'] {
+  /* Brand: leaf green */
+  --brand-50: #f1f8f0;
+  --brand-100: #e2f1df;
+  --brand-200: #c6e5c2;
+  --brand-300: #a0d29b;
+  --brand-500: #4f9a5c;
+  --brand-700: #2d6a3a;
+
+  /* Accent: sky */
+  --accent-100: #e4f3f7;
+  --accent-200: #c2e4ee;
+  --accent-400: #5db2c8;
+
+  /* Highlight: butter */
+  --highlight-100: #fff7dc;
+  --highlight-200: #ffeaa6;
+
+  /* Semantic */
+  --bg: #f7faf3;
+  --bg-blob-1: #e2f1df;
+  --bg-blob-2: #fff4d6;
+  --bg-blob-3: #e1f1f6;
+  --surface: #ffffff;
+  --surface-soft: #f8fbf6;
+  --surface-glass: rgb(255 255 255 / 0.8);
+  --border: #e4eee0;
+  --text: #22362a;
+  --text-muted: #5a6e61;
+  --text-soft: #8ea295;
+  --primary: var(--brand-500);
+  --primary-ink: #ffffff;
+  --primary-strong: var(--brand-700);
+  --accent: var(--accent-400);
+  --danger-bg: #ffe8e3;
+  --danger-ink: #9c3a2a;
+  --focus-ring: 0 0 0 3px rgb(78 154 102 / 0.45);
+
+  /* Shape & depth */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-sm: 0 2px 8px rgb(38 74 52 / 0.06);
+  --shadow-md: 0 8px 24px rgb(38 74 52 / 0.09);
+  --shadow-lg: 0 18px 40px rgb(38 74 52 / 0.14);
+
+  /* Typography */
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Motion */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+
+  /* Artwork rendering (pixel theme switches to pixelated) */
+  --image-rendering: auto;
+}

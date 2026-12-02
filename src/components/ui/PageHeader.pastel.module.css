@@ -1,0 +1,26 @@
+.header {
+  margin-bottom: 18px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  border: var(--border-width) solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.title {
+  font-size: clamp(1.6rem, 7vw, 2rem);
+  color: var(--text);
+}

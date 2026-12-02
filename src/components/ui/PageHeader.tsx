@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Logo } from '@/components/brand/Logo';
-import styles from './PageHeader.module.css';
+import pastelStyles from './PageHeader.pastel.module.css';
+import pixelStyles from './PageHeader.pixel.module.css';
+import { useSkinStyles } from '@/theme/useSkin';
 
 export function PageHeader({
   eyebrow,
@@ -11,6 +13,7 @@ export function PageHeader({
   title: ReactNode;
   leading?: ReactNode;
 }) {
+  const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
   return (
     <header className={styles.header}>
       <div className={styles.top}>

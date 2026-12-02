@@ -1,4 +1,5 @@
-@import './themes/pocket.css';
+@import './themes/pastel.css';
+@import './themes/pixel.css';
 
 *,
 *::before,
@@ -15,24 +16,53 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--bg);
-  /* faint dot grid, like a screen's pixel matrix */
-  background-image: radial-gradient(rgb(29 43 34 / 0.07) 1px, transparent 1.2px);
-  background-size: 9px 9px;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 17px;
   line-height: 1.5;
-  -webkit-font-smoothing: none;
-  font-smooth: never;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  margin: 0;
+}
+
+/* ---------- Pixel skin ---------- */
+
+[data-theme='pixel'] body {
+  /* faint dot grid, like a screen's pixel matrix */
+  background-image: radial-gradient(rgb(29 43 34 / 0.07) 1px, transparent 1.2px);
+  background-size: 9px 9px;
+  font-size: 17px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+}
+
+[data-theme='pixel'] :is(h1, h2, h3) {
   font-weight: 700;
   line-height: 1.1;
-  margin: 0;
+}
+
+/* ---------- Pastel skin ---------- */
+
+[data-theme='pastel'] body {
+  background-image:
+    radial-gradient(40rem 30rem at -10% -10%, var(--bg-blob-1), transparent 60%),
+    radial-gradient(30rem 26rem at 110% 20%, var(--bg-blob-2), transparent 60%),
+    radial-gradient(34rem 28rem at 50% 115%, var(--bg-blob-3), transparent 60%);
+  background-attachment: fixed;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme='pastel'] :is(h1, h2, h3) {
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+[data-theme='pastel'] :focus-visible {
+  border-radius: var(--radius-sm);
 }
 
 p {

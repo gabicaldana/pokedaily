@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PokeApiError } from '@/services/pokeapi/client';
+import { SkinProvider } from '@/theme/SkinProvider';
 
 function createQueryClient() {
   return new QueryClient({
@@ -18,5 +19,9 @@ function createQueryClient() {
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const [queryClient] = useState(createQueryClient);
-  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  return (
+    <SkinProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    </SkinProvider>
+  );
 }

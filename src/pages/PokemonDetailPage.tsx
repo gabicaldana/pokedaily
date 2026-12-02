@@ -7,7 +7,8 @@ import { formatDexNumber } from '@/lib/format';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card, Skeleton } from '@/components/ui/primitives';
 import { EmptyState, ErrorState } from '@/components/ui/states';
-import { PixelIcon } from '@/components/ui/PixelIcon';
+import { Icon } from '@/components/ui/Icon';
+import { useSkin } from '@/theme/useSkin';
 import { PokemonArtwork } from '@/features/pokemon/PokemonArtwork';
 import { RarityBadge, TypeBadges } from '@/features/pokemon/badges';
 import { CuriosityList, FlavorTextCard, QuickFacts } from '@/features/pokemon/InfoCards';
@@ -16,13 +17,17 @@ import { HabitatChips } from '@/features/habitat/HabitatChips';
 import { resolveHabitat } from '@/domain/habitat';
 import { StatBars } from '@/features/pokemon/StatBars';
 import { usePokemon, useSpecies } from '@/features/pokemon/queries';
-import styles from './PokemonDetailPage.module.css';
+import pastelStyles from './PokemonDetailPage.pastel.module.css';
+import pixelStyles from './PokemonDetailPage.pixel.module.css';
+import { useSkinStyles } from '@/theme/useSkin';
 
 /**
  * First version of the detail page. Abilities, moves, evolution chain and
  * per-game Pokédex entries arrive in Stage 5.
  */
 export function PokemonDetailPage() {
+  const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
+  const { skin } = useSkin();
   const params = useParams();
   const navigate = useNavigate();
   const id = Number(params.id);
@@ -42,7 +47,7 @@ export function PokemonDetailPage() {
       onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
       aria-label="Voltar"
     >
-      <PixelIcon name="arrow-left" size={24} />
+      <Icon name="arrow-left" size={32} />
     </button>
   );
 
@@ -95,13 +100,27 @@ export function PokemonDetailPage() {
     <>
       <PageHeader leading={back} eyebrow={formatDexNumber(p.id)} title={p.displayName} />
       <div className={styles.stack}>
-        <section className={styles.hero} style={{ '--tint-bg': colors.bg } as CSSProperties}>
-          <div className={styles.screen}>
-            <HabitatScene biome={habitat.biome} />
-            <div className={styles.art}>
-              <PokemonArtwork pokemon={p} />
+        <section
+          className={styles.hero}
+          style={{ '--tint-bg': colors.bg, '--tint-glow': colors.glow } as CSSProperties}
+        >
+          {skin === 'pixel' ? (
+            <div className={styles.screen}>
+              <HabitatScene biome={habitat.biome} />
+              <div className={styles.art}>
+                <PokemonArtwork pokemon={p} />
+              </div>
             </div>
-          </div>
+          ) : (
+            <>
+              <div className={styles.backdrop}>
+                <HabitatScene biome={habitat.biome} />
+              </div>
+              <div className={styles.art}>
+                <PokemonArtwork pokemon={p} />
+              </div>
+            </>
+          )}
           {s.category && (
             <p className={styles.category} lang={s.category.lang}>
               {s.category.text}
@@ -123,7 +142,7 @@ export function PokemonDetailPage() {
         <CuriosityList items={curiosities} />
 
         <p className={styles.soon}>
-          <PixelIcon name="sparkles" size={24} />
+          <Icon name="sparkles" size={32} />
           Em breve: habilidades, golpes e linha evolutiva.
         </p>
       </div>

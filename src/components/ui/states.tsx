@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 import { PokeApiError } from '@/services/pokeapi/client';
-import { PixelIcon, type PixelIconName } from './PixelIcon';
+import { Icon, type IconName } from './Icon';
 import { Button } from './primitives';
-import styles from './states.module.css';
+import pastelStyles from './states.pastel.module.css';
+import pixelStyles from './states.pixel.module.css';
+import { useSkinStyles } from '@/theme/useSkin';
 
 function describeError(error: unknown): { title: string; message: string } {
   if (error instanceof PokeApiError) {
@@ -31,10 +33,11 @@ function describeError(error: unknown): { title: string; message: string } {
 
 export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   const { title, message } = describeError(error);
+  const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
   return (
     <div className={styles.state} role="alert">
       <span className={styles.icon}>
-        <PixelIcon name="cloud" size={48} />
+        <Icon name="cloud" size={48} />
       </span>
       <h2 className={styles.title}>{title}</h2>
       <p className={styles.message}>{message}</p>
@@ -52,14 +55,15 @@ export function EmptyState({
   title,
   children,
 }: {
-  icon: PixelIconName;
+  icon: IconName;
   title: string;
   children?: ReactNode;
 }) {
+  const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
   return (
     <div className={styles.state}>
       <span className={styles.icon}>
-        <PixelIcon name={icon} size={48} />
+        <Icon name={icon} size={48} />
       </span>
       <h2 className={styles.title}>{title}</h2>
       {children && <div className={styles.message}>{children}</div>}

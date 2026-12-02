@@ -20,6 +20,53 @@ export const SPRITE_PALETTE: Record<string, string> = {
   D: 'var(--ball-top-dark, var(--brand-700))',
 };
 
+/**
+ * Palette for the 16×16 icon set, in hue-shifted ramps (shadows lean cool,
+ * highlights warm), Stardew-style: each material is outlined with its own
+ * darkest tone instead of black. `K` still follows `currentColor`.
+ */
+export const ICON_PALETTE: Record<string, string> = {
+  K: 'currentColor',
+  k: '#2b1d2e',
+  // greens (leaf)
+  G: '#1f4a35',
+  g: '#3d8a3a',
+  l: '#74bb45',
+  L: '#c2e27a',
+  // reds
+  Q: '#5c1a2e',
+  q: '#97283a',
+  r: '#c93a3f',
+  R: '#ec5f4f',
+  e: '#ffa58a',
+  // golds
+  O: '#6b3414',
+  o: '#c4691e',
+  y: '#f2b130',
+  Y: '#ffe17c',
+  // blues
+  B: '#22306b',
+  b: '#3b6dc2',
+  c: '#5fb2ea',
+  C: '#c2f0fb',
+  // browns (wood)
+  N: '#47220f',
+  n: '#874521',
+  m: '#c47b3c',
+  M: '#ecb877',
+  // neutrals
+  a: '#55506a',
+  A: '#9a95ad',
+  W: '#d9d6e4',
+  w: '#fffdf4',
+  s: '#f1dfbd',
+  S: '#d2b384',
+  // pinks
+  P: '#7a2453',
+  p: '#d9568b',
+  i: '#f8a8c8',
+};
+
 interface Run {
   x: number;
   y: number;

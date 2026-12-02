@@ -54,14 +54,10 @@
 .art {
   position: absolute;
   z-index: 1;
-  left: 50%;
-  bottom: -2%;
-  width: min(288px, 96%);
-  aspect-ratio: 1;
-  translate: -50% 0;
+  inset: 8% 5% 7%;
 }
 
-.art img {
+.art :is(canvas, img) {
   animation: idle 1.6s steps(2, end) infinite;
 }
 

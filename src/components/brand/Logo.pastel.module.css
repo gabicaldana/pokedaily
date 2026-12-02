@@ -1,0 +1,137 @@
+.logo {
+  display: inline-flex;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.art {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mark {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.word {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.secondary {
+  color: var(--brand-500);
+}
+
+/* ---------- A: sprout ---------- */
+
+.sprout .mark {
+  border-radius: 11px;
+  box-shadow: 0 4px 12px rgb(38 74 52 / 0.16);
+}
+
+.accentHost {
+  position: relative;
+  display: inline-block;
+}
+
+.accentLeaf {
+  position: absolute;
+  width: 0.36em;
+  height: 0.36em;
+  left: 52%;
+  top: -0.2em;
+  transform-origin: 0 100%;
+  animation: sway 3.6s ease-in-out infinite;
+}
+
+.sunDot {
+  animation: glow 3.6s ease-in-out infinite;
+}
+
+/* ---------- B: sun ---------- */
+
+.sun .word {
+  color: var(--brand-700);
+}
+
+.iHost {
+  position: relative;
+  display: inline-block;
+}
+
+.iDot {
+  position: absolute;
+  width: 0.42em;
+  height: 0.42em;
+  left: 50%;
+  top: -0.32em;
+  transform: translateX(-50%);
+}
+
+.rays {
+  transform-origin: 18px 20px;
+  animation: spin 18s linear infinite;
+}
+
+/* ---------- C: seal ---------- */
+
+.seal {
+  gap: 6px;
+  padding: 7px 14px 7px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-500);
+  box-shadow: 0 6px 16px rgb(38 74 52 / 0.18);
+}
+
+.seal .word {
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.seal .secondary {
+  color: var(--highlight-200);
+}
+
+.sealStar {
+  width: 18px;
+  height: 18px;
+  fill: var(--highlight-200);
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes glow {
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    transform: scale(0.8) rotate(20deg);
+  }
+}

@@ -1,8 +1,12 @@
-import { LogoArt, PokeBallMark, type BallVariant } from '@/components/brand/Logo';
-import { PIXEL_ICON_NAMES, PixelIcon } from '@/components/ui/PixelIcon';
+import { LogoArt as PastelLogoArt } from '@/components/brand/LogoPastel';
+import { LogoArt, PokeBallMark, type BallVariant } from '@/components/brand/LogoPixel';
+import { Icon } from '@/components/ui/Icon';
+import { PIXEL_ICON_NAMES } from '@/components/pixel/icons';
 import type { Biome } from '@/domain/habitat';
 import { HabitatScene } from '@/features/habitat/HabitatScene';
-import styles from './BrandLabPage.module.css';
+import pastelStyles from './BrandLabPage.pastel.module.css';
+import pixelStyles from './BrandLabPage.pixel.module.css';
+import { useSkinStyles } from '@/theme/useSkin';
 
 const BIOMES: Biome[] = [
   'grassland',
@@ -28,6 +32,7 @@ const OPTIONS: { variant: BallVariant; name: string; idea: string }[] = [
 
 /** Dev-only page to review the brand, the pixel icon set and the habitat scenes. */
 export function BrandLabPage() {
+  const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Marca</h1>
@@ -47,11 +52,18 @@ export function BrandLabPage() {
         </section>
       ))}
 
-      <h2 className={styles.title}>Ícones</h2>
+      <section className={styles.option}>
+        <p className={styles.name}>Marca do visual clássico</p>
+        <div className={styles.row}>
+          <PastelLogoArt variant="sprout" />
+        </div>
+      </section>
+
+      <h2 className={styles.title}>Ícones (visual atual)</h2>
       <section className={`${styles.option} ${styles.icons}`}>
         {PIXEL_ICON_NAMES.map((n) => (
           <figure key={n} className={styles.icon}>
-            <PixelIcon name={n} size={36} />
+            <Icon name={n} size={48} />
             <figcaption>{n}</figcaption>
           </figure>
         ))}

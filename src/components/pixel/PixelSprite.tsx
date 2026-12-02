@@ -1,11 +1,10 @@
 import type { CSSProperties } from 'react';
 import { SPRITE_PALETTE, spriteRuns, type SpriteMap } from './sprites';
 
-/**
- * Renders a pixel-art sprite map as crisp SVG rects (horizontal runs merged).
- */
 interface Props {
   map: SpriteMap;
+  /** Colour per map character (defaults to the shared sprite palette). */
+  palette?: Record<string, string>;
   /** Rendered width in CSS px (height follows the map's aspect ratio). */
   size?: number;
   /** Colour for `t` pixels. */
@@ -16,7 +15,16 @@ interface Props {
   style?: CSSProperties;
 }
 
-export function PixelSprite({ map, size = 24, tint, className, label, style }: Props) {
+/** Renders a pixel-art sprite map as crisp SVG rects (horizontal runs merged). */
+export function PixelSprite({
+  map,
+  palette = SPRITE_PALETTE,
+  size = 24,
+  tint,
+  className,
+  label,
+  style,
+}: Props) {
   const h = map.length;
   const w = map[0]?.length ?? 0;
   return (
@@ -39,7 +47,7 @@ export function PixelSprite({ map, size = 24, tint, className, label, style }: P
           y={r.y}
           width={r.w}
           height={1}
-          fill={SPRITE_PALETTE[r.c] ?? 'currentColor'}
+          fill={palette[r.c] ?? 'currentColor'}
         />
       ))}
     </svg>

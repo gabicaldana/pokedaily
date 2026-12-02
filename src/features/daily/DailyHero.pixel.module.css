@@ -85,14 +85,11 @@
 
 /* ---------- Sprite ---------- */
 
+/* The sprite box fills the screen; the trimmed sprite stands on its bottom edge. */
 .art {
   position: absolute;
   z-index: 1;
-  left: 50%;
-  bottom: -2%;
-  width: min(288px, 96%);
-  aspect-ratio: 1;
-  translate: -50% 0;
+  inset: 16% 5% 7%;
   opacity: 0;
 }
 
@@ -100,17 +97,17 @@
   opacity: 1;
 }
 
-.revealed .art img {
+.revealed .art :is(canvas, img) {
   animation: idle 1.6s steps(2, end) infinite;
 }
 
-.hidden .art img {
+.hidden .art :is(canvas, img) {
   filter: brightness(0);
   opacity: 0.82;
   animation: wobble 1.6s steps(2, end) infinite;
 }
 
-.animate .art img {
+.animate .art :is(canvas, img) {
   animation: reveal 900ms steps(6, end) both;
 }
 
@@ -128,7 +125,7 @@
   top: 55%;
   left: 50%;
   display: grid;
-  margin: -12px;
+  margin: -16px;
   color: #fffef6;
   opacity: 0;
   --angle: calc(var(--i) * 45deg);

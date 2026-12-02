@@ -8,7 +8,12 @@ import {
   type RefObject,
 } from 'react';
 import type { Biome } from '@/domain/habitat';
-import styles from './HabitatScene.module.css';
+import pastelStyles from './HabitatScene.pastel.module.css';
+import pixelStyles from './HabitatScene.pixel.module.css';
+import { useSkin } from '@/theme/useSkin';
+
+/** Scene-motion classes are identical in both skins; the pastel module provides them. */
+const drawStyles = pastelStyles;
 
 /*
  * Pastel landscape illustrations (viewBox 400×320). The Pokémon artwork stands
@@ -26,7 +31,7 @@ interface SceneSpec {
 }
 
 const cloud = (x: number, y: number, s = 1, key?: string | number) => (
-  <g key={key} className={styles.cloud} transform={`translate(${x} ${y}) scale(${s})`}>
+  <g key={key} className={drawStyles.cloud} transform={`translate(${x} ${y}) scale(${s})`}>
     <ellipse cx="0" cy="0" rx="26" ry="11" fill="#fff" />
     <circle cx="-10" cy="-6" r="11" fill="#fff" />
     <circle cx="8" cy="-9" r="14" fill="#fff" />
@@ -134,7 +139,7 @@ const SCENES: Record<Biome, SceneSpec> = {
         ].map(([x, y, c]) => (
           <path
             key={`${x}`}
-            className={styles.crystal}
+            className={drawStyles.crystal}
             d={`M${x} ${y} l8 -22 l8 22 z`}
             fill={c as string}
           />
@@ -151,12 +156,12 @@ const SCENES: Record<Biome, SceneSpec> = {
         {cloud(90, 60, 0.9)}
         <path d="M0 200 H400 V320 H0Z" fill="#bfe3f3" />
         <path
-          className={styles.wave}
+          className={drawStyles.wave}
           d="M-40 225 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V320 H-40Z"
           fill="#a6d6ec"
         />
         <path
-          className={`${styles.wave} ${styles.waveSlow}`}
+          className={`${drawStyles.wave} ${drawStyles.waveSlow}`}
           d="M-40 260 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V320 H-40Z"
           fill="#8cc8e2"
         />
@@ -173,7 +178,7 @@ const SCENES: Record<Biome, SceneSpec> = {
         <path d="M0 215 Q200 190 400 215 V320 H0Z" fill="#cfe7c9" />
         <ellipse cx="200" cy="262" rx="230" ry="34" fill="#b9e0ef" />
         <ellipse
-          className={styles.ripple}
+          className={drawStyles.ripple}
           cx="130"
           cy="262"
           rx="40"
@@ -265,13 +270,13 @@ const SCENES: Record<Biome, SceneSpec> = {
     draw: () => (
       <>
         <path
-          className={styles.aurora}
+          className={drawStyles.aurora}
           d="M-20 120 Q100 70 200 110 T420 90 V150 Q300 170 200 140 T-20 170Z"
           fill="#d6f3e3"
           opacity="0.8"
         />
         <path
-          className={`${styles.aurora} ${styles.auroraSlow}`}
+          className={`${drawStyles.aurora} ${drawStyles.auroraSlow}`}
           d="M-20 90 Q120 40 220 80 T420 60 V100 Q300 130 200 100 T-20 130Z"
           fill="#cfe6fb"
           opacity="0.7"
@@ -302,7 +307,7 @@ const SCENES: Record<Biome, SceneSpec> = {
     draw: () => (
       <>
         {cloud(110, 70, 0.9)}
-        <g className={styles.smoke} fill="#f1ddd5">
+        <g className={drawStyles.smoke} fill="#f1ddd5">
           <circle cx="300" cy="80" r="18" />
           <circle cx="318" cy="62" r="14" />
           <circle cx="286" cy="58" r="12" />
@@ -371,11 +376,13 @@ function usePixelRaster(
   svgRef: RefObject<SVGSVGElement | null>,
   canvasRef: RefObject<HTMLCanvasElement | null>,
   key: string,
+  enabled: boolean,
 ) {
   const [ready, setReady] = useState(false);
 
   useLayoutEffect(() => {
     setReady(false);
+    if (!enabled) return;
     const svg = svgRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext?.('2d');
@@ -404,7 +411,7 @@ function usePixelRaster(
     return () => {
       cancelled = true;
     };
-  }, [svgRef, canvasRef, key]);
+  }, [svgRef, canvasRef, key, enabled]);
 
   return ready;
 }
@@ -415,14 +422,19 @@ export function HabitatScene({ biome, className }: { biome: Biome; className?: s
   const ids = { glow: `glow-${uid}` };
   const svgRef = useRef<SVGSVGElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const rasterized = usePixelRaster(svgRef, canvasRef, biome);
+  const { skin } = useSkin();
+  const pixelated = skin === 'pixel';
+  const styles = pixelated ? pixelStyles : pastelStyles;
+  const rasterized = usePixelRaster(svgRef, canvasRef, biome, pixelated);
 
   return (
     <div
       className={`${styles.scene} ${rasterized ? styles.rasterized : ''} ${className ?? ''}`}
       aria-hidden="true"
     >
-      <canvas ref={canvasRef} width={RASTER_W} height={RASTER_H} className={styles.canvas} />
+      {pixelated && (
+        <canvas ref={canvasRef} width={RASTER_W} height={RASTER_H} className={styles.canvas} />
+      )}
       <svg
         ref={svgRef}
         viewBox="0 0 400 320"

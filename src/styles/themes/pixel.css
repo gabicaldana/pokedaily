@@ -1,10 +1,23 @@
 /*
- * "Pocket" theme: pixel art inspired by handheld-console screens.
+ * "Pixel" theme: pixel art inspired by handheld-console screens.
  * Limited green palette, ink outlines, hard (unblurred) shadows, stepped motion.
  * Components only consume these tokens.
  */
-:root,
-[data-theme='pocket'] {
+/*
+ * Digits come from Jersey 15: Pixelify Sans renders "5" and "2" poorly.
+ * unicode-range limits this face to 0–9, so letters still use Pixelify Sans.
+ */
+@font-face {
+  font-family: 'PokeDaily Digits';
+  src: url('../../../node_modules/@fontsource/jersey-15/files/jersey-15-latin-400-normal.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+  size-adjust: 118%;
+}
+
+[data-theme='pixel'] {
   /* Pixel grid */
   --px: 3px; /* one "art pixel" for borders and shadows */
 
@@ -62,8 +75,8 @@
   --shadow-lg: calc(var(--px) * 3) calc(var(--px) * 3) 0 0 rgb(29 43 34 / 0.22);
 
   /* Typography */
-  --font-display: 'Pixelify Sans', ui-monospace, monospace;
-  --font-body: 'Pixelify Sans', ui-monospace, monospace;
+  --font-display: 'PokeDaily Digits', 'Pixelify Sans', ui-monospace, monospace;
+  --font-body: 'PokeDaily Digits', 'Pixelify Sans', ui-monospace, monospace;
   --font-label: 'Press Start 2P', ui-monospace, monospace;
 
   /* Motion: short and stepped, like sprite animation */

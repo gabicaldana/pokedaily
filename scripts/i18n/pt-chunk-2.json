@@ -1,822 +1,822 @@
 {
- "206": {
-  "g": "Pokémon Cobra Terrestre",
-  "f": "Se for avistado, foge cavando com a cauda. Consegue flutuar só um pouquinho usando as asas."
- },
- "207": {
-  "g": "Pokémon Escorpião Voador",
-  "f": "Plana como se estivesse deslizando. Assusta os inimigos agarrando-se ao rosto deles e depois os pica com seu ferrão venenoso."
- },
- "208": {
-  "g": "Pokémon Cobra de Ferro",
-  "f": "Abre caminho através de rochas mastigando-as com suas mandíbulas resistentes. Seus olhos enxergam na escuridão subterrânea."
- },
- "209": {
-  "g": "Pokémon Fada",
-  "f": "Seus rosnados deixam os oponentes inquietos. Este Pokémon tranquilo costuma dormir metade do dia."
- },
- "210": {
-  "g": "Pokémon Fada",
-  "f": "Consegue fazer quase qualquer Pokémon fugir ao abrir sua bocarra e mostrar suas presas grossas."
- },
- "211": {
-  "g": "Pokémon Balão",
-  "f": "Pescadores experientes dizem que tentam pegar Qwilfish no breve momento em que ficam indefesos, logo após lançarem seus espinhos venenosos."
- },
- "212": {
-  "g": "Pokémon Pinça",
-  "f": "Tem o corpo duro como aço. Intimida os inimigos erguendo suas pinças com desenhos de olhos."
- },
- "213": {
-  "g": "Pokémon Mofo",
-  "f": "Guarda Berries dentro da carapaça. As Berries se misturam aos fluidos do corpo e viram sucos deliciosos."
- },
- "214": {
-  "g": "Pokémon Chifre Único",
-  "f": "Este Pokémon poderoso enfia seu precioso chifre sob a barriga dos inimigos, depois os ergue e os arremessa."
- },
- "215": {
-  "g": "Pokémon Garra Afiada",
-  "f": "É um Pokémon esperto e sorrateiro. Uma dupla pode trabalhar junta para roubar ovos: um atrai os pais para longe enquanto o outro age."
- },
- "216": {
-  "g": "Pokémon Ursinho",
-  "f": "Suas patas são encharcadas de mel. Quando fica nervoso, Teddiursa lambe as patas e logo volta a sorrir."
- },
- "217": {
-  "g": "Pokémon Hibernante",
-  "f": "É muito habilidoso em escalar árvores. Se encontrar um Primeape enquanto procura Berries nas copas, com certeza vai dar confusão."
- },
- "218": {
-  "g": "Pokémon Lava",
-  "f": "Dizem que, nos tempos antigos, quando os vulcões eram mais ativos, havia muito mais Slugma do que hoje."
- },
- "219": {
-  "g": "Pokémon Lava",
-  "f": "Segundo o folclore, um aumento repentino na população de Magcargo selvagens anuncia uma erupção vulcânica."
- },
- "220": {
-  "g": "Pokémon Porco",
-  "f": "Esfrega o focinho no chão, cavando a terra em busca de comida. Às vezes acaba descobrindo fontes termais."
- },
- "221": {
-  "g": "Pokémon Suíno",
-  "f": "Como os pelos longos que cobrem todo o seu corpo atrapalham a visão, ele simplesmente continua investindo sem parar."
- },
- "222": {
-  "g": "Pokémon Coral",
-  "f": "Muitos vivem nos mares limpos do sul. Aparentemente, não conseguem viver em águas poluídas."
- },
- "223": {
-  "g": "Pokémon Jato",
-  "f": "Cospe água pela boca com uma precisão incrível. Captura Burmy derrubando-os dos galhos onde ficam pendurados."
- },
- "224": {
-  "g": "Pokémon Jato",
-  "f": "Octillery ainda dispara água pela boca, mas a enorme diferença anatômica entre ele e Remoraid fez com que, por muito tempo, ninguém acreditasse que um evoluía do outro."
- },
- "225": {
-  "g": "Pokémon Entrega",
-  "f": "Carrega comida enrolada na cauda. Tem o hábito de compartilhar comida com pessoas perdidas nas montanhas."
- },
- "226": {
-  "g": "Pokémon Pipa",
-  "f": "Este Pokémon calmo e gentil nada com graça pelo mar. Depois de ganhar velocidade, consegue saltar para fora da água. Por isso, muitas vezes é confundido com um Pokémon pássaro."
- },
- "227": {
-  "g": "Pokémon Pássaro Blindado",
-  "f": "Como faz o ninho em arbustos espinhosos, as penas de seus filhotes ficam duras de tanto serem arranhadas pelos espinhos."
- },
- "228": {
-  "g": "Pokémon Sombrio",
-  "f": "Por volta do amanhecer, seus uivos sinistros ecoam pela região para anunciar seu território."
- },
- "229": {
-  "g": "Pokémon Sombrio",
-  "f": "As chamas que solta quando está com raiva contêm toxinas. Se causarem uma queimadura, ela vai doer para sempre."
- },
- "230": {
-  "g": "Pokémon Dragão",
-  "f": "Dizem que este Pokémon dorme no fundo do mar, mais fundo do que qualquer outra forma de vida consegue descer, acumulando energia."
- },
- "231": {
-  "g": "Pokémon Nariz Longo",
-  "f": "É muito mais forte do que parece. Se um Phanpy estiver balançando a tromba e ela acertar seu braço, o osso vai se partir."
- },
- "232": {
-  "g": "Pokémon Armadura",
-  "f": "Donphan costuma ser um Pokémon calmo, mas, quando se enfurece, enrola o corpo como uma bola e investe rolando contra você."
- },
- "233": {
-  "g": "Pokémon Virtual",
-  "f": "Porygon foi atualizado para se tornar capaz de desenvolver planetas. Porém, esta versão atualizada ainda nem consegue voar."
- },
- "234": {
-  "g": "Pokémon Chifre Grande",
-  "f": "Dizem que, há muito tempo, quando tinha muitos inimigos, este Pokémon era mais forte e conseguia até evoluir por conta própria."
- },
- "235": {
-  "g": "Pokémon Pintor",
-  "f": "A cor do misterioso fluido secretado pela ponta da cauda já vem predeterminada em cada Smeargle."
- },
- "236": {
-  "g": "Pokémon Briga",
-  "f": "Seu desejo intenso de ficar cada vez mais forte o leva a treinar o corpo de forma imprudente e a desafiar qualquer oponente que encontrar."
- },
- "237": {
-  "g": "Pokémon Parada de Mão",
-  "f": "Gira sobre o chifre enquanto distribui chutes elegantes. Seu chifre cresce continuamente ao longo da vida."
- },
- "238": {
-  "g": "Pokémon Beijo",
-  "f": "Testa tudo tocando com os lábios, que memorizam do que ele gosta e do que não gosta."
- },
- "239": {
-  "g": "Pokémon Elétrico",
-  "f": "Gira os braços para gerar eletricidade, mas se cansa fácil, então só consegue se carregar um pouquinho."
- },
- "240": {
-  "g": "Pokémon Brasa Viva",
-  "f": "Um sangue parecido com magma circula pelo corpo deste Pokémon, elevando sua temperatura corporal a até 600 °C."
- },
- "241": {
-  "g": "Pokémon Vaca Leiteira",
-  "f": "Dizem que as crianças que bebem o leite de Miltank crescem e se tornam adultos fortes e saudáveis."
- },
- "242": {
-  "g": "Pokémon Felicidade",
-  "f": "Os ovos que bota são cheios de felicidade. Basta uma mordida para arrancar um sorriso de qualquer um."
- },
- "243": {
-  "g": "Pokémon Trovão",
-  "f": "Dizem que ele caiu junto com um raio. Consegue disparar raios das nuvens de chuva em suas costas."
- },
- "244": {
-  "g": "Pokémon Vulcão",
-  "f": "Dizem que, quando ele ruge, um vulcão entra em erupção em algum lugar do mundo."
- },
- "245": {
-  "g": "Pokémon Aurora",
-  "f": "Corre pelo mundo purificando águas poluídas. Parte em disparada junto com o vento norte."
- },
- "246": {
-  "g": "Pokémon Pele de Pedra",
-  "f": "Alimenta-se de terra. Depois de comer uma montanha inteira, adormece para poder crescer."
- },
- "247": {
-  "g": "Pokémon Casca Dura",
-  "f": "Seu corpo é duro como rocha maciça. Ao liberar gás pressurizado, consegue se lançar como um foguete."
- },
- "248": {
-  "g": "Pokémon Armadura",
-  "f": "Quando se descontrola, derruba montanhas e soterra rios. Depois, os mapas precisam ser refeitos."
- },
- "249": {
-  "g": "Pokémon Mergulho",
-  "f": "Dorme em uma fossa no fundo do mar. Dizem que, se bater as asas, causa uma tempestade de 40 dias."
- },
- "250": {
-  "g": "Pokémon Arco-Íris",
-  "f": "Suas penas têm sete cores. Dizem que quem o vê tem a promessa de felicidade eterna."
- },
- "251": {
-  "g": "Pokémon Viajante do Tempo",
-  "f": "Tem o poder de viajar através do tempo, mas dizem que só aparece em tempos de paz."
- },
- "252": {
-  "g": "Pokémon Lagartixa da Floresta",
-  "f": "Treecko escala rapidamente até superfícies verticais. Sente a umidade com a cauda para prever o tempo do dia seguinte."
- },
- "253": {
-  "g": "Pokémon Lagartixa da Floresta",
-  "f": "Grovyle salta de galho em galho em árvores grandes, movendo-se com facilidade. Impulsiona-se com velocidade e força impressionantes."
- },
- "254": {
-  "g": "Pokémon Floresta",
-  "f": "As folhas em seus braços são afiadas como espadas. Salta com agilidade pelos galhos das árvores para atacar os inimigos."
- },
- "255": {
-  "g": "Pokémon Pintinho",
-  "f": "Na barriga, tem uma bolsa cheia de fogo ardente, então Torchic é quentinho como uma bolsa de água quente quando você o abraça."
- },
- "256": {
-  "g": "Pokémon Frango Jovem",
-  "f": "Quando entra em batalha, a chama dentro de seu corpo arde com mais força. Seus chutes têm um poder destrutivo excepcional."
- },
- "257": {
-  "g": "Pokémon Labareda",
-  "f": "Seu salto é tão poderoso que ele passa por cima de um prédio de 30 andares de uma vez só. Seus socos flamejantes queimam os oponentes."
- },
- "258": {
-  "g": "Pokémon Peixe de Lama",
-  "f": "Quando usa sua grande nadadeira caudal, ganha velocidade rapidamente na água. É forte apesar do tamanho pequeno."
- },
- "259": {
-  "g": "Pokémon Peixe de Lama",
-  "f": "Fica no seu melhor em terrenos lamacentos e escorregadios. Domina rapidamente oponentes que ficam atolados e sem conseguir se mover."
- },
- "260": {
-  "g": "Pokémon Peixe de Lama",
-  "f": "Os braços de Swampert são duros como pedra. Com um só golpe, derrubam seus inimigos. Este Pokémon faz o ninho em praias bonitas."
- },
- "261": {
-  "g": "Pokémon Mordida",
-  "f": "Poochyena perseguem suas presas em bando. Quando a presa se cansa, o bando acaba com ela. Mas às vezes a presa revida, e o bando foge."
- },
- "262": {
-  "g": "Pokémon Mordida",
-  "f": "Assim que sente o cheiro de uma presa distante, o líder dá um sinal e todo o bando parte."
- },
- "263": {
-  "g": "Pokémon Guaxinim Pequeno",
-  "f": "Anda em zigue-zague. É bom em encontrar itens na grama e até debaixo da terra."
- },
- "264": {
-  "g": "Pokémon Disparada",
-  "f": "Investe contra as presas a mais de 100 km/h. Porém, como só consegue correr em linha reta, muitas vezes falha."
- },
- "265": {
-  "g": "Pokémon Minhoca",
-  "f": "Gosta de seiva e é abundante na natureza. Não se sabe por que evolui em formas diferentes. Não dá para saber pela aparência de um Wurmple qual forma ele vai assumir ao evoluir."
- },
- "266": {
-  "g": "Pokémon Casulo",
-  "f": "Envolve-se em fios finos de seda enquanto acumula energia para evoluir. Não consegue esticar os membros e se move devagar, mas seus olhos vigiam com atenção: Silcoon está sempre alerta."
- },
- "267": {
-  "g": "Pokémon Borboleta",
-  "f": "Um Pokémon colorido e incrivelmente bonito, mas também ganancioso. Para manter sua comida favorita só para si, espanta os Combee que tentam coletar néctar."
- },
- "268": {
-  "g": "Pokémon Casulo",
-  "f": "A seda que cobre seu corpo é fina, mas resistente o suficiente. A seda de Cascoon tem brilho e textura superiores à de Silcoon, e roupas feitas com ela são consideradas de altíssima qualidade."
- },
- "269": {
-  "g": "Pokémon Mariposa Venenosa",
-  "f": "Costuma ser atraído por fogueiras em noites escuras. É difícil expulsá-lo dos povoados, pois espalha escamas altamente tóxicas."
- },
- "270": {
-  "g": "Pokémon Planta Aquática",
-  "f": "Lotad se reúnem em lagos com água de boa qualidade. Às vezes, a superfície desses lagos fica coberta de folhas de Lotad."
- },
- "271": {
-  "g": "Pokémon Alegre",
-  "f": "Prefere margens de rios e lagos com bastante comida. Tornou-se noturno para não ter que disputar comida com Pokémon pássaros."
- },
- "272": {
-  "g": "Pokémon Despreocupado",
-  "f": "Dançar num ritmo animado o enche de energia e coragem, permitindo que enfrente qualquer inimigo sem medo."
- },
- "273": {
-  "g": "Pokémon Bolota",
-  "f": "Seedot vivem em árvores, pendurados nos galhos e sugando umidade. Fileiras deles podem ser vistas penduradas em árvores grandes e jovens."
- },
- "274": {
-  "g": "Pokémon Astuto",
-  "f": "Suas funções sensoriais se concentram no nariz pontudo, que ele usa para perceber o ambiente. O nariz também é seu ponto fraco."
- },
- "275": {
-  "g": "Pokémon Perverso",
-  "f": "Lendas contam sobre um Pokémon pássaro que recebeu um castigo divino por suas más ações e teve o bico e as asas substituídos."
- },
- "276": {
-  "g": "Pokémon Andorinha Pequena",
-  "f": "Tem um espírito corajoso que o faz enfrentar inimigos fortes com bravura. Voa em busca de climas quentes."
- },
- "277": {
-  "g": "Pokémon Andorinha",
-  "f": "Circula pelo céu em busca de presas e mergulha bruscamente para capturar o alvo."
- },
- "278": {
-  "g": "Pokémon Gaivota",
-  "f": "Plana nos ventos do oceano como se fosse um planador. No inverno, esconde comida ao redor do ninho."
- },
- "279": {
-  "g": "Pokémon Ave Aquática",
-  "f": "Protege os filhotes dentro do bico. Nos dias em que o mar está calmo, descansa boiando sobre as ondas."
- },
- "280": {
-  "g": "Pokémon Sentimento",
-  "f": "Se seus chifres vermelhos captam os sentimentos calorosos de pessoas ou Pokémon, seu corpo se aquece levemente."
- },
- "281": {
-  "g": "Pokémon Emoção",
-  "f": "O espírito alegre de seu Treinador dá energia ao seu poder psicocinético. Quando está feliz, gira e dança."
- },
- "282": {
-  "g": "Pokémon Abraço",
-  "f": "Tem o poder de prever o futuro. Seu poder atinge o auge quando está protegendo seu Treinador."
- },
- "283": {
-  "g": "Pokémon Patinador",
-  "f": "Secreta um xarope grosso e de cheiro doce pela ponta da cabeça. Vive em lagoas cheias de plantas."
- },
- "284": {
-  "g": "Pokémon Globo Ocular",
-  "f": "Suas antenas têm padrões marcantes que parecem olhos. Quando chove, elas ficam pesadas e ele não consegue voar."
- },
- "285": {
-  "g": "Pokémon Cogumelo",
-  "f": "Se pressente perigo, espalha esporos do topo da cabeça para se proteger."
- },
- "286": {
-  "g": "Pokémon Cogumelo",
-  "f": "As sementes em sua cauda são feitas de esporos tóxicos. Nocauteia os inimigos com socos rápidos e praticamente invisíveis."
- },
- "287": {
-  "g": "Pokémon Preguiçoso",
-  "f": "O jeito largado de Slakoth faz qualquer um que o observe ter vontade de fazer o mesmo."
- },
- "288": {
-  "g": "Pokémon Macaco Selvagem",
-  "f": "Está sempre com fome porque não para de se agitar. Mesmo enquanto come, não consegue ficar parado."
- },
- "289": {
-  "g": "Pokémon Preguiça",
-  "f": "Este Pokémon vive deitado de lado. Só rola e se move quando não há mais grama para comer."
- },
- "290": {
-  "g": "Pokémon Aprendiz",
-  "f": "Cresce debaixo da terra, percebendo o ambiente com as antenas em vez dos olhos, que são praticamente cegos."
- },
- "291": {
-  "g": "Pokémon Ninja",
-  "f": "Como se movem muito rápido, às vezes ficam impossíveis de ver. Reúnem-se ao redor da seiva das árvores."
- },
- "292": {
-  "g": "Pokémon Muda",
-  "f": "É uma casca de inseto descartada que ganhou vida. Dizem que espiar pela rachadura em suas costas rouba a alma de quem olha."
- },
- "293": {
-  "g": "Pokémon Sussurro",
-  "f": "Normalmente, seus gritos são como murmúrios baixos. Se ficar assustado, berra tão alto quanto um avião a jato."
- },
- "294": {
-  "g": "Pokémon Vozeirão",
-  "f": "As ondas de choque de seus gritos conseguem tombar caminhões. Ele bate os pés para ganhar força."
- },
- "295": {
-  "g": "Pokémon Barulho Alto",
-  "f": "Seus uivos podem ser ouvidos a mais de 10 km de distância. Emite todo tipo de ruído pelas aberturas do corpo."
- },
- "296": {
-  "g": "Pokémon Coragem",
-  "f": "Fortalece-se batendo repetidamente contra árvores grossas. Assim ganha um corpo resistente e um espírito destemido."
- },
- "297": {
-  "g": "Pokémon Empurrão",
-  "f": "Pisa forte no chão para acumular força. Consegue mandar pelos ares um caminhão de 10 toneladas com um soco de braço esticado."
- },
- "298": {
-  "g": "Pokémon Bolinhas",
-  "f": "Sua cauda é repleta dos nutrientes de que ele precisa para crescer."
- },
- "299": {
-  "g": "Pokémon Bússola",
-  "f": "Quando está em perigo, pode se proteger aumentando seu magnetismo e atraindo objetos de ferro próximos para o corpo."
- },
- "300": {
-  "g": "Pokémon Gatinho",
-  "f": "Não consegue resistir a perseguir coisas que se movem e fica correndo em círculos atrás da própria cauda."
- },
- "301": {
-  "g": "Pokémon Elegante",
-  "f": "É muito popular entre Treinadores por sua pelagem sublime. Não mantém um ninho."
- },
- "302": {
-  "g": "Pokémon Escuridão",
-  "f": "Esconde-se na escuridão das cavernas. Sua dieta de gemas transformou seus olhos em pedras preciosas."
- },
- "303": {
-  "g": "Pokémon Enganador",
-  "f": "Preso à sua cabeça há um enorme par de mandíbulas formado por chifres. Consegue mastigar vigas de ferro."
- },
- "304": {
-  "g": "Pokémon Armadura de Ferro",
-  "f": "Quando evolui, descarta a carapaça de aço que cobria todo o seu corpo e desenvolve uma nova."
- },
- "305": {
-  "g": "Pokémon Armadura de Ferro",
-  "f": "Adora minério de ferro. Grupos deles disputam território chocando seus corpos de aço uns contra os outros."
- },
- "306": {
-  "g": "Pokémon Armadura de Ferro",
-  "f": "Reivindica uma montanha inteira como sua. Quanto mais cicatrizes tem, mais batalhas já enfrentou, então não o subestime."
- },
- "307": {
-  "g": "Pokémon Meditação",
-  "f": "Medita para acumular energia mental. Come apenas uma Berry por dia."
- },
- "308": {
-  "g": "Pokémon Meditação",
-  "f": "Com o treino de ioga, adquiriu o poder psíquico de prever os movimentos do inimigo."
- },
- "309": {
-  "g": "Pokémon Relâmpago",
-  "f": "Armazena eletricidade estática na pelagem para descarregá-la. O corpo inteiro deste Pokémon solta faíscas quando uma tempestade se aproxima."
- },
- "310": {
-  "g": "Pokémon Descarga",
-  "f": "Descarrega eletricidade pela juba. Este Pokémon cria uma nuvem de tempestade acima da cabeça para lançar raios dela."
- },
- "311": {
-  "g": "Pokémon Torcida",
-  "f": "Este Pokémon absorve eletricidade de postes de energia. Provoca curtos-circuitos na eletricidade armazenada no corpo para criar ruídos."
- },
- "312": {
-  "g": "Pokémon Torcida",
-  "f": "Por não gostar de água, abriga-se sob os beirais das casas quando chove. Usa pompons feitos de faíscas para torcer."
- },
- "313": {
-  "g": "Pokémon Vaga-lume",
-  "f": "Pisca a luz da parte traseira para se comunicar com outros Volbeat. Adora o aroma doce que Illumise exala."
- },
- "314": {
-  "g": "Pokémon Vaga-lume",
-  "f": "Guia os Volbeat para desenhar símbolos no céu noturno. Há estudiosos que pesquisam o significado desses símbolos."
- },
- "315": {
-  "g": "Pokémon Espinho",
-  "f": "Ao atacar, usa separadamente os venenos diferentes de cada mão. Quanto mais forte seu aroma, mais saudável ele está."
- },
- "316": {
-  "g": "Pokémon Estômago",
-  "f": "Tem coração e cérebro pequenos. O estômago ocupa a maior parte do corpo e tem enzimas capazes de dissolver qualquer coisa."
- },
- "317": {
-  "g": "Pokémon Bolsa de Veneno",
-  "f": "Consegue engolir um pneu inteiro de uma só vez. Secreta um fluido terrivelmente tóxico pelos poros do corpo."
- },
- "318": {
-  "g": "Pokémon Selvagem",
-  "f": "Vivem em rios enormes que atravessam as selvas. Cardumes destes Pokémon atacam qualquer presa que entre em seu território."
- },
- "319": {
-  "g": "Pokémon Brutal",
-  "f": "Consegue nadar a 120 km/h expelindo água do mar pelo corpo. É o bandido dos mares."
- },
- "320": {
-  "g": "Pokémon Baleia Bola",
-  "f": "Em dias de sol, vai para as praias quicar como uma bola e brincar. Esguicha água pelas narinas."
- },
- "321": {
-  "g": "Pokémon Baleia Flutuante",
-  "f": "É o maior de todos os Pokémon. Consegue mergulhar a quase 3.000 metros de profundidade com um único fôlego."
- },
- "322": {
-  "g": "Pokémon Dormente",
-  "f": "O magma em seu corpo chega a 1.200 °C. Sua corcova diminui quando ele usa golpes do tipo Fogo."
- },
- "323": {
-  "g": "Pokémon Erupção",
-  "f": "Os vulcões em suas costas têm uma grande erupção a cada 10 anos, ou sempre que ele fica muito irritado."
- },
- "324": {
-  "g": "Pokémon Carvão",
-  "f": "O carvão é a fonte de energia de Torkoal. Grandes quantidades de carvão podem ser encontradas nas montanhas onde eles vivem."
- },
- "325": {
-  "g": "Pokémon Pulo",
-  "f": "Usando a cauda como uma mola, mantém o coração batendo ao quicar sem parar. Se parar, morre."
- },
- "326": {
-  "g": "Pokémon Manipulação",
-  "f": "Usa pérolas negras para amplificar seu poder psíquico. Faz uma dança estranha para controlar a mente dos inimigos."
- },
- "327": {
-  "g": "Pokémon Panda Pintado",
-  "f": "Não existem dois Spinda com o mesmo padrão de manchas. Seus passos cambaleantes atrapalham a mira dos inimigos."
- },
- "328": {
-  "g": "Pokémon Formigueiro",
-  "f": "Enquanto cava a areia, suas mandíbulas gigantes esmagam qualquer pedra no caminho. Constrói um ninho em forma de funil."
- },
- "329": {
-  "g": "Pokémon Vibração",
-  "f": "Gera ondas ultrassônicas vibrando as asas com força. Depois de fazer a presa desmaiar, dissolve-a com seus sucos digestivos."
- },
- "330": {
-  "g": "Pokémon Místico",
-  "f": "O som do bater de suas asas lembra um canto. Quem fica encantado por esse som é atraído para uma tempestade de areia e vira presa de Flygon."
- },
- "331": {
-  "g": "Pokémon Cacto",
-  "f": "Vive em lugares áridos. Suas flores amarelas desabrocham uma vez por ano."
- },
- "332": {
-  "g": "Pokémon Espantalho",
-  "f": "Vive em desertos. Fica ativo à noite, quando caça presas exaustas pelo calor do deserto."
- },
- "333": {
-  "g": "Pokémon Pássaro Algodão",
-  "f": "Por algum motivo, gosta de pousar suavemente na cabeça das pessoas e fingir que é um chapéu."
- },
- "334": {
-  "g": "Pokémon Cantarolante",
-  "f": "Voa graciosamente pelo céu. Seu cantarolar melodioso faz você se sentir dentro de um sonho."
- },
- "335": {
-  "g": "Pokémon Gato Furão",
-  "f": "Se encontra um Seviper, seus pelos se eriçam e ele assume a pose de batalha. Suas garras afiadas são sua melhor arma."
- },
- "336": {
-  "g": "Pokémon Cobra Presa",
-  "f": "Por ser polida constantemente, a lâmina da ponta da cauda é extremamente afiada. É o arqui-inimigo de Zangoose."
- },
- "337": {
-  "g": "Pokémon Meteorito",
-  "f": "Fica ativo nas noites de lua cheia, por isso dizem que tem alguma ligação com as fases da lua."
- },
- "338": {
-  "g": "Pokémon Meteorito",
-  "f": "Há rumores de que esta nova espécie de Pokémon seja uma encarnação do sol. Ele emite luz enquanto gira."
- },
- "339": {
-  "g": "Pokémon Bigodes",
-  "f": "Sonda o leito lamacento dos rios com seus dois bigodes longos. Uma película viscosa protege seu corpo."
- },
- "340": {
-  "g": "Pokémon Bigodes",
-  "f": "Acredita-se que avistar um Whiscash saltando da água seja o prenúncio de um terremoto."
- },
- "341": {
-  "g": "Pokémon Rufião",
-  "f": "Consegue viver em águas poluídas, onde não precisa disputar comida com outros Pokémon aquáticos, por isso sua população aumentou constantemente."
- },
- "342": {
-  "g": "Pokémon Malandro",
-  "f": "Um sujeito encrenqueiro que agita descontroladamente suas garras gigantes. Dizem que é extremamente difícil de criar."
- },
- "343": {
-  "g": "Pokémon Boneco de Argila",
-  "f": "Locomove-se girando sobre o pé. É um Pokémon raro que foi descoberto em ruínas antigas."
- },
- "344": {
-  "g": "Pokémon Boneco de Argila",
-  "f": "Uma antiga estatueta de argila foi exposta a um misterioso raio de luz e ganhou vida como Pokémon."
- },
- "345": {
-  "g": "Pokémon Lírio-do-mar",
-  "f": "Viveu no fundo do mar há 100 milhões de anos e foi trazido de volta à vida pela ciência."
- },
- "346": {
-  "g": "Pokémon Craca",
-  "f": "Vive nas águas rasas de mares quentes. Quando a maré baixa, desenterra presas nas praias."
- },
- "347": {
-  "g": "Pokémon Camarão Antigo",
-  "f": "Este Pokémon ancestral foi revivido a partir de um fóssil. Vivia no mar e caçava com as garras."
- },
- "348": {
-  "g": "Pokémon Placa",
-  "f": "Foi para a terra firme depois de evoluir. Todo o seu corpo é revestido por uma armadura resistente."
- },
- "349": {
-  "g": "Pokémon Peixe",
-  "f": "É o Pokémon mais maltrapilho de todos. Vive em cardumes no fundo de rios repletos de plantas."
- },
- "350": {
-  "g": "Pokémon Terno",
-  "f": "Vive no fundo de lagos cristalinos. Em tempos de guerra, aparece e acalma a mente e o coração das pessoas."
- },
- "351": {
-  "g": "Pokémon Clima",
-  "f": "Sua aparência muda de acordo com o clima. Recentemente, descobriu-se que suas moléculas são iguais às da água."
- },
- "352": {
-  "g": "Pokémon Troca de Cor",
-  "f": "Consegue mudar livremente a cor do corpo. O padrão em zigue-zague da barriga, porém, não muda."
- },
- "353": {
-  "g": "Pokémon Fantoche",
-  "f": "Dizem que usa o chifre para se alimentar de inveja e maldade. É muito ativo à noite."
- },
- "354": {
-  "g": "Pokémon Marionete",
-  "f": "Uma boneca guardou rancor por ter sido jogada fora e se tornou um Pokémon. Procura a criança que a abandonou."
- },
- "355": {
-  "g": "Pokémon Réquiem",
-  "f": "As vítimas de Duskull sentem um frio intenso enquanto o Pokémon suga sua energia vital, encarando-as o tempo todo com seu olho vermelho brilhante."
- },
- "356": {
-  "g": "Pokémon Chamado",
-  "f": "Dizem que a verdadeira forma de Dusclops é um olho vermelho brilhante queimando dentro do corpo, mas ninguém jamais viu tal coisa."
- },
- "357": {
-  "g": "Pokémon Fruta",
-  "f": "Frutas deliciosas cresceram ao redor de seu pescoço porque ele sempre comia o mesmo tipo de fruta."
- },
- "358": {
-  "g": "Pokémon Sino de Vento",
-  "f": "Seus gritos ecoam dentro do corpo oco e saem como notas bonitas, usadas para assustar e afastar inimigos."
- },
- "359": {
-  "g": "Pokémon Desastre",
-  "f": "Pressente desastres que estão por vir e só aparece diante das pessoas para alertá-las do perigo iminente."
- },
- "360": {
-  "g": "Pokémon Radiante",
-  "f": "Ficam fortes empurrando uns aos outros em grandes grupos. Adoram comer frutas doces."
- },
- "361": {
-  "g": "Pokémon Chapéu de Neve",
-  "f": "Em algumas terras nevadas, o folclore diz que uma casa vai prosperar se um Snorunt viver nela."
- },
- "362": {
-  "g": "Pokémon Rosto",
-  "f": "Para se proteger, reveste o corpo com uma armadura de gelo, feita congelando a umidade do ar."
- },
- "363": {
-  "g": "Pokémon Palmas",
-  "f": "Na época em que o gelo flutuante se aproxima da costa, Spheal prefere viver sobre o gelo, onde há menos predadores, em vez de em terra. Seu pelo retém muito bem o calor e resiste ao frio intenso."
- },
- "364": {
-  "g": "Pokémon Rolar Bola",
-  "f": "Seus bigodes brancos são muito sensíveis. Sealeo equilibra Spheal na ponta do nariz, verificando o cheiro e a textura para ter certeza de que está saudável."
- },
- "365": {
-  "g": "Pokémon Quebra-Gelo",
-  "f": "Suas presas grossas são fortes o bastante para despedaçar o gelo flutuante. Elas às vezes quebram, mas crescem de novo até o ano seguinte. A região de Hisui é famosa por essas presas quebradas."
- },
- "366": {
-  "g": "Pokémon Bivalve",
-  "f": "Produz uma única pérola durante a vida. Dizem que essa pérola amplifica o poder psíquico."
- },
- "367": {
-  "g": "Pokémon Mar Profundo",
-  "f": "Vive nas profundezas do mar. Com a cauda em forma de peixinho, atrai presas desavisadas."
- },
- "368": {
-  "g": "Pokémon Mar do Sul",
-  "f": "Vive no fundo do mar. Na primavera, seu corpo rosa fica mais vivo por algum motivo."
- },
- "369": {
-  "g": "Pokémon Longevidade",
-  "f": "Este Pokémon raro foi descoberto durante uma exploração no fundo do mar. Não mudou em mais de 100 milhões de anos."
- },
- "370": {
-  "g": "Pokémon Encontro",
-  "f": "Na época da desova, incontáveis Luvdisc se reúnem nos recifes de coral, deixando as águas cor-de-rosa."
- },
- "371": {
-  "g": "Pokémon Cabeça de Pedra",
-  "f": "Os músculos bem desenvolvidos do pescoço e a cabeça dura como ferro conseguem despedaçar rochas."
- },
- "372": {
-  "g": "Pokémon Resistência",
-  "f": "Dentro de sua carapaça áspera, as células começaram a mudar. A carapaça se solta no instante em que o Pokémon evolui."
- },
- "373": {
-  "g": "Pokémon Dragão",
-  "f": "Fica incontrolável quando está furioso. Voa por aí soltando chamas e queimando campos e montanhas."
- },
- "374": {
-  "g": "Pokémon Bola de Ferro",
-  "f": "Comunicam-se entre si usando pulsos magnéticos. Em enxame, movem-se em perfeita sincronia."
- },
- "375": {
-  "g": "Pokémon Garra de Ferro",
-  "f": "É formado pela união de dois Beldum. Seu corpo de aço não arranha nem se colidir com um jato."
- },
- "376": {
-  "g": "Pokémon Perna de Ferro",
-  "f": "É formado pela união de Metang. Com quatro cérebros, tem a inteligência de um supercomputador."
- },
- "377": {
-  "g": "Pokémon Pico Rochoso",
-  "f": "Todo o seu corpo é feito de rocha. Se alguma parte lascar em batalha, Regirock gruda pedras para se reparar."
- },
- "378": {
-  "g": "Pokémon Iceberg",
-  "f": "Seu corpo é feito de gelo da era glacial. Controla ar gélido a −200 °C."
- },
- "379": {
-  "g": "Pokémon Ferro",
-  "f": "Temperado pela pressão subterrânea ao longo de dezenas de milhares de anos, seu corpo não pode ser arranhado."
- },
- "380": {
-  "g": "Pokémon Eon",
-  "f": "Seu corpo é coberto por uma penugem capaz de refratar a luz de tal forma que ele fica invisível."
- },
- "381": {
-  "g": "Pokémon Eon",
-  "f": "É um Pokémon extremamente inteligente. Ao dobrar as patas dianteiras durante o voo, consegue ultrapassar aviões a jato."
- },
- "382": {
-  "g": "Pokémon Bacia Marinha",
-  "f": "Dizem que ampliou os mares provocando chuvas torrenciais. Estava adormecido em uma fossa marinha."
- },
- "383": {
-  "g": "Pokémon Continente",
-  "f": "Estava adormecido no magma subterrâneo desde que lutou ferozmente contra Kyogre, há muito tempo."
- },
- "384": {
-  "g": "Pokémon Céu Alto",
-  "f": "Vive na camada de ozônio, muito acima das nuvens, e não pode ser visto do chão."
- },
- "385": {
-  "g": "Pokémon Desejo",
-  "f": "Dizem que desperta por apenas sete dias a cada 1.000 anos e usa seu poder para realizar qualquer desejo."
- },
- "386": {
-  "g": "Pokémon DNA",
-  "f": "Um vírus alienígena que caiu na Terra em um meteorito sofreu uma mutação no DNA e se tornou este Pokémon."
- },
- "387": {
-  "g": "Pokémon Folhinha",
-  "f": "Usa o corpo inteiro para fazer fotossíntese quando exposto à luz do sol. Seu casco é feito de terra endurecida."
- },
- "388": {
-  "g": "Pokémon Bosque",
-  "f": "Sabe onde brota água pura. Leva outros Pokémon até lá nas costas."
- },
- "389": {
-  "g": "Pokémon Continente",
-  "f": "Alguns Pokémon nascem nas costas de um Torterra e passam a vida inteira ali."
- },
- "390": {
-  "g": "Pokémon Chimpanzé",
-  "f": "O gás produzido em sua barriga queima no traseiro. O fogo fica fraco quando ele está doente."
- },
- "391": {
-  "g": "Pokémon Brincalhão",
-  "f": "Um fogo maior na cauda e um padrão azul mais brilhante no rosto indicam uma posição mais alta em seu bando."
- },
- "392": {
-  "g": "Pokémon Chama",
-  "f": "Usa golpes de luta únicos com fogo nas mãos e nos pés. Enfrenta qualquer oponente."
- },
- "393": {
-  "g": "Pokémon Pinguim",
-  "f": "Não gosta que cuidem dele. É difícil criar laços com ele, já que não obedece ao seu Treinador."
- },
- "394": {
-  "g": "Pokémon Pinguim",
-  "f": "Como cada Prinplup se considera o mais importante, eles nunca conseguem formar um grupo."
- },
- "395": {
-  "g": "Pokémon Imperador",
-  "f": "Evita disputas desnecessárias, mas destrói sem piedade qualquer coisa que ameace a segurança de sua colônia."
- },
- "396": {
-  "g": "Pokémon Estorninho",
-  "f": "Como são fracos sozinhos, formam grupos. Porém, brigam entre si se o grupo fica grande demais."
- },
- "397": {
-  "g": "Pokémon Estorninho",
-  "f": "Vivem em bandos enormes, embora aconteçam brigas ferozes entre bandos diferentes."
- },
- "398": {
-  "g": "Pokémon Predador",
-  "f": "Nunca para de atacar, mesmo ferido. É muito vaidoso com o formato de sua crista."
- },
- "399": {
-  "g": "Pokémon Rato Rechonchudo",
-  "f": "Bidoof tem uma cara simplória e raramente se abala com alguma coisa. Já houve casos de Bidoof entrando tranquilamente em vilarejos e roendo as casas sem a menor preocupação."
- },
- "400": {
-  "g": "Pokémon Castor",
-  "f": "O pelo de Bibarel repele água e também é um material fantástico para reter calor. Estes Pokémon constroem represas nos rios para morar."
- },
- "401": {
-  "g": "Pokémon Grilo",
-  "f": "Quando suas antenas batem uma na outra, o som lembra a música de um xilofone."
- },
- "402": {
-  "g": "Pokémon Grilo",
-  "f": "Existe um vilarejo que realiza um concurso baseado nos gritos incrivelmente variados deste Pokémon."
- },
- "403": {
-  "g": "Pokémon Lampejo",
-  "f": "A extensão e a contração de seus músculos geram eletricidade. Sua pelagem brilha quando ele está em apuros."
- },
- "404": {
-  "g": "Pokémon Faísca",
-  "f": "Juntando as caudas, geram coletivamente uma eletricidade poderosa pelas garras."
- },
- "405": {
-  "g": "Pokémon Olhos Brilhantes",
-  "f": "A capacidade de Luxray de enxergar através de objetos é muito útil quando ele está vigiando em busca de perigos."
- },
- "406": {
-  "g": "Pokémon Botão",
-  "f": "Quando sente o toque quente do sol, abre seu botão para liberar pólen. Vive à beira de lagoas limpas."
- },
- "407": {
-  "g": "Pokémon Buquê",
-  "f": "Atrai as presas com um aroma doce e depois acaba com elas usando os chicotes venenosos dos braços, seja apertando-as ou perfurando-as."
- },
- "408": {
-  "g": "Pokémon Cabeçada",
-  "f": "Cranidos fortalecem a cabeça, que já é resistente, dando cabeçadas uns nos outros."
- },
- "409": {
-  "g": "Pokémon Cabeçada",
-  "f": "Se dois batessem a cabeça um no outro, seus crânios de 30 cm de espessura impediriam que desmaiassem."
- },
- "410": {
-  "g": "Pokémon Escudo",
-  "f": "Este Pokémon vivia em selvas primitivas. Acredita-se que Shieldon tinha poucos inimigos graças ao rosto resistente."
- }
+  "206": {
+    "g": "Pokémon Cobra Terrestre",
+    "f": "Se for avistado, foge cavando com a cauda. Consegue flutuar só um pouquinho usando as asas."
+  },
+  "207": {
+    "g": "Pokémon Escorpião Voador",
+    "f": "Plana como se estivesse deslizando. Assusta os inimigos agarrando-se ao rosto deles e depois os pica com seu ferrão venenoso."
+  },
+  "208": {
+    "g": "Pokémon Cobra de Ferro",
+    "f": "Abre caminho através de rochas mastigando-as com suas mandíbulas resistentes. Seus olhos enxergam na escuridão subterrânea."
+  },
+  "209": {
+    "g": "Pokémon Fada",
+    "f": "Seus rosnados deixam os oponentes inquietos. Este Pokémon tranquilo costuma dormir metade do dia."
+  },
+  "210": {
+    "g": "Pokémon Fada",
+    "f": "Consegue fazer quase qualquer Pokémon fugir ao abrir sua bocarra e mostrar suas presas grossas."
+  },
+  "211": {
+    "g": "Pokémon Balão",
+    "f": "Pescadores experientes dizem que tentam pegar Qwilfish no breve momento em que ficam indefesos, logo após lançarem seus espinhos venenosos."
+  },
+  "212": {
+    "g": "Pokémon Pinça",
+    "f": "Tem o corpo duro como aço. Intimida os inimigos erguendo suas pinças com desenhos de olhos."
+  },
+  "213": {
+    "g": "Pokémon Mofo",
+    "f": "Guarda Berries dentro da carapaça. As Berries se misturam aos fluidos do corpo e viram sucos deliciosos."
+  },
+  "214": {
+    "g": "Pokémon Chifre Único",
+    "f": "Este Pokémon poderoso enfia seu precioso chifre sob a barriga dos inimigos, depois os ergue e os arremessa."
+  },
+  "215": {
+    "g": "Pokémon Garra Afiada",
+    "f": "É um Pokémon esperto e sorrateiro. Uma dupla pode trabalhar junta para roubar ovos: um atrai os pais para longe enquanto o outro age."
+  },
+  "216": {
+    "g": "Pokémon Ursinho",
+    "f": "Suas patas são encharcadas de mel. Quando fica nervoso, Teddiursa lambe as patas e logo volta a sorrir."
+  },
+  "217": {
+    "g": "Pokémon Hibernante",
+    "f": "É muito habilidoso em escalar árvores. Se encontrar um Primeape enquanto procura Berries nas copas, com certeza vai dar confusão."
+  },
+  "218": {
+    "g": "Pokémon Lava",
+    "f": "Dizem que, nos tempos antigos, quando os vulcões eram mais ativos, havia muito mais Slugma do que hoje."
+  },
+  "219": {
+    "g": "Pokémon Lava",
+    "f": "Segundo o folclore, um aumento repentino na população de Magcargo selvagens anuncia uma erupção vulcânica."
+  },
+  "220": {
+    "g": "Pokémon Porco",
+    "f": "Esfrega o focinho no chão, cavando a terra em busca de comida. Às vezes acaba descobrindo fontes termais."
+  },
+  "221": {
+    "g": "Pokémon Suíno",
+    "f": "Como os pelos longos que cobrem todo o seu corpo atrapalham a visão, ele simplesmente continua investindo sem parar."
+  },
+  "222": {
+    "g": "Pokémon Coral",
+    "f": "Muitos vivem nos mares limpos do sul. Aparentemente, não conseguem viver em águas poluídas."
+  },
+  "223": {
+    "g": "Pokémon Jato",
+    "f": "Cospe água pela boca com uma precisão incrível. Captura Burmy derrubando-os dos galhos onde ficam pendurados."
+  },
+  "224": {
+    "g": "Pokémon Jato",
+    "f": "Octillery ainda dispara água pela boca, mas a enorme diferença anatômica entre ele e Remoraid fez com que, por muito tempo, ninguém acreditasse que um evoluía do outro."
+  },
+  "225": {
+    "g": "Pokémon Entrega",
+    "f": "Carrega comida enrolada na cauda. Tem o hábito de compartilhar comida com pessoas perdidas nas montanhas."
+  },
+  "226": {
+    "g": "Pokémon Pipa",
+    "f": "Este Pokémon calmo e gentil nada com graça pelo mar. Depois de ganhar velocidade, consegue saltar para fora da água. Por isso, muitas vezes é confundido com um Pokémon pássaro."
+  },
+  "227": {
+    "g": "Pokémon Pássaro Blindado",
+    "f": "Como faz o ninho em arbustos espinhosos, as penas de seus filhotes ficam duras de tanto serem arranhadas pelos espinhos."
+  },
+  "228": {
+    "g": "Pokémon Sombrio",
+    "f": "Por volta do amanhecer, seus uivos sinistros ecoam pela região para anunciar seu território."
+  },
+  "229": {
+    "g": "Pokémon Sombrio",
+    "f": "As chamas que solta quando está com raiva contêm toxinas. Se causarem uma queimadura, ela vai doer para sempre."
+  },
+  "230": {
+    "g": "Pokémon Dragão",
+    "f": "Dizem que este Pokémon dorme no fundo do mar, mais fundo do que qualquer outra forma de vida consegue descer, acumulando energia."
+  },
+  "231": {
+    "g": "Pokémon Nariz Longo",
+    "f": "É muito mais forte do que parece. Se um Phanpy estiver balançando a tromba e ela acertar seu braço, o osso vai se partir."
+  },
+  "232": {
+    "g": "Pokémon Armadura",
+    "f": "Donphan costuma ser um Pokémon calmo, mas, quando se enfurece, enrola o corpo como uma bola e investe rolando contra você."
+  },
+  "233": {
+    "g": "Pokémon Virtual",
+    "f": "Porygon foi atualizado para se tornar capaz de desenvolver planetas. Porém, esta versão atualizada ainda nem consegue voar."
+  },
+  "234": {
+    "g": "Pokémon Chifre Grande",
+    "f": "Dizem que, há muito tempo, quando tinha muitos inimigos, este Pokémon era mais forte e conseguia até evoluir por conta própria."
+  },
+  "235": {
+    "g": "Pokémon Pintor",
+    "f": "A cor do misterioso fluido secretado pela ponta da cauda já vem predeterminada em cada Smeargle."
+  },
+  "236": {
+    "g": "Pokémon Briga",
+    "f": "Seu desejo intenso de ficar cada vez mais forte o leva a treinar o corpo de forma imprudente e a desafiar qualquer oponente que encontrar."
+  },
+  "237": {
+    "g": "Pokémon Parada de Mão",
+    "f": "Gira sobre o chifre enquanto distribui chutes elegantes. Seu chifre cresce continuamente ao longo da vida."
+  },
+  "238": {
+    "g": "Pokémon Beijo",
+    "f": "Testa tudo tocando com os lábios, que memorizam do que ele gosta e do que não gosta."
+  },
+  "239": {
+    "g": "Pokémon Elétrico",
+    "f": "Gira os braços para gerar eletricidade, mas se cansa fácil, então só consegue se carregar um pouquinho."
+  },
+  "240": {
+    "g": "Pokémon Brasa Viva",
+    "f": "Um sangue parecido com magma circula pelo corpo deste Pokémon, elevando sua temperatura corporal a até 600 °C."
+  },
+  "241": {
+    "g": "Pokémon Vaca Leiteira",
+    "f": "Dizem que as crianças que bebem o leite de Miltank crescem e se tornam adultos fortes e saudáveis."
+  },
+  "242": {
+    "g": "Pokémon Felicidade",
+    "f": "Os ovos que bota são cheios de felicidade. Basta uma mordida para arrancar um sorriso de qualquer um."
+  },
+  "243": {
+    "g": "Pokémon Trovão",
+    "f": "Dizem que ele caiu junto com um raio. Consegue disparar raios das nuvens de chuva em suas costas."
+  },
+  "244": {
+    "g": "Pokémon Vulcão",
+    "f": "Dizem que, quando ele ruge, um vulcão entra em erupção em algum lugar do mundo."
+  },
+  "245": {
+    "g": "Pokémon Aurora",
+    "f": "Corre pelo mundo purificando águas poluídas. Parte em disparada junto com o vento norte."
+  },
+  "246": {
+    "g": "Pokémon Pele de Pedra",
+    "f": "Alimenta-se de terra. Depois de comer uma montanha inteira, adormece para poder crescer."
+  },
+  "247": {
+    "g": "Pokémon Casca Dura",
+    "f": "Seu corpo é duro como rocha maciça. Ao liberar gás pressurizado, consegue se lançar como um foguete."
+  },
+  "248": {
+    "g": "Pokémon Armadura",
+    "f": "Quando se descontrola, derruba montanhas e soterra rios. Depois, os mapas precisam ser refeitos."
+  },
+  "249": {
+    "g": "Pokémon Mergulho",
+    "f": "Dorme em uma fossa no fundo do mar. Dizem que, se bater as asas, causa uma tempestade de 40 dias."
+  },
+  "250": {
+    "g": "Pokémon Arco-Íris",
+    "f": "Suas penas têm sete cores. Dizem que quem o vê tem a promessa de felicidade eterna."
+  },
+  "251": {
+    "g": "Pokémon Viajante do Tempo",
+    "f": "Tem o poder de viajar através do tempo, mas dizem que só aparece em tempos de paz."
+  },
+  "252": {
+    "g": "Pokémon Lagartixa da Floresta",
+    "f": "Treecko escala rapidamente até superfícies verticais. Sente a umidade com a cauda para prever o tempo do dia seguinte."
+  },
+  "253": {
+    "g": "Pokémon Lagartixa da Floresta",
+    "f": "Grovyle salta de galho em galho em árvores grandes, movendo-se com facilidade. Impulsiona-se com velocidade e força impressionantes."
+  },
+  "254": {
+    "g": "Pokémon Floresta",
+    "f": "As folhas em seus braços são afiadas como espadas. Salta com agilidade pelos galhos das árvores para atacar os inimigos."
+  },
+  "255": {
+    "g": "Pokémon Pintinho",
+    "f": "Na barriga, tem uma bolsa cheia de fogo ardente, então Torchic é quentinho como uma bolsa de água quente quando você o abraça."
+  },
+  "256": {
+    "g": "Pokémon Frango Jovem",
+    "f": "Quando entra em batalha, a chama dentro de seu corpo arde com mais força. Seus chutes têm um poder destrutivo excepcional."
+  },
+  "257": {
+    "g": "Pokémon Labareda",
+    "f": "Seu salto é tão poderoso que ele passa por cima de um prédio de 30 andares de uma vez só. Seus socos flamejantes queimam os oponentes."
+  },
+  "258": {
+    "g": "Pokémon Peixe de Lama",
+    "f": "Quando usa sua grande nadadeira caudal, ganha velocidade rapidamente na água. É forte apesar do tamanho pequeno."
+  },
+  "259": {
+    "g": "Pokémon Peixe de Lama",
+    "f": "Fica no seu melhor em terrenos lamacentos e escorregadios. Domina rapidamente oponentes que ficam atolados e sem conseguir se mover."
+  },
+  "260": {
+    "g": "Pokémon Peixe de Lama",
+    "f": "Os braços de Swampert são duros como pedra. Com um só golpe, derrubam seus inimigos. Este Pokémon faz o ninho em praias bonitas."
+  },
+  "261": {
+    "g": "Pokémon Mordida",
+    "f": "Poochyena perseguem suas presas em bando. Quando a presa se cansa, o bando acaba com ela. Mas às vezes a presa revida, e o bando foge."
+  },
+  "262": {
+    "g": "Pokémon Mordida",
+    "f": "Assim que sente o cheiro de uma presa distante, o líder dá um sinal e todo o bando parte."
+  },
+  "263": {
+    "g": "Pokémon Guaxinim Pequeno",
+    "f": "Anda em zigue-zague. É bom em encontrar itens na grama e até debaixo da terra."
+  },
+  "264": {
+    "g": "Pokémon Disparada",
+    "f": "Investe contra as presas a mais de 100 km/h. Porém, como só consegue correr em linha reta, muitas vezes falha."
+  },
+  "265": {
+    "g": "Pokémon Minhoca",
+    "f": "Gosta de seiva e é abundante na natureza. Não se sabe por que evolui em formas diferentes. Não dá para saber pela aparência de um Wurmple qual forma ele vai assumir ao evoluir."
+  },
+  "266": {
+    "g": "Pokémon Casulo",
+    "f": "Envolve-se em fios finos de seda enquanto acumula energia para evoluir. Não consegue esticar os membros e se move devagar, mas seus olhos vigiam com atenção: Silcoon está sempre alerta."
+  },
+  "267": {
+    "g": "Pokémon Borboleta",
+    "f": "Um Pokémon colorido e incrivelmente bonito, mas também ganancioso. Para manter sua comida favorita só para si, espanta os Combee que tentam coletar néctar."
+  },
+  "268": {
+    "g": "Pokémon Casulo",
+    "f": "A seda que cobre seu corpo é fina, mas resistente o suficiente. A seda de Cascoon tem brilho e textura superiores à de Silcoon, e roupas feitas com ela são consideradas de altíssima qualidade."
+  },
+  "269": {
+    "g": "Pokémon Mariposa Venenosa",
+    "f": "Costuma ser atraído por fogueiras em noites escuras. É difícil expulsá-lo dos povoados, pois espalha escamas altamente tóxicas."
+  },
+  "270": {
+    "g": "Pokémon Planta Aquática",
+    "f": "Lotad se reúnem em lagos com água de boa qualidade. Às vezes, a superfície desses lagos fica coberta de folhas de Lotad."
+  },
+  "271": {
+    "g": "Pokémon Alegre",
+    "f": "Prefere margens de rios e lagos com bastante comida. Tornou-se noturno para não ter que disputar comida com Pokémon pássaros."
+  },
+  "272": {
+    "g": "Pokémon Despreocupado",
+    "f": "Dançar num ritmo animado o enche de energia e coragem, permitindo que enfrente qualquer inimigo sem medo."
+  },
+  "273": {
+    "g": "Pokémon Bolota",
+    "f": "Seedot vivem em árvores, pendurados nos galhos e sugando umidade. Fileiras deles podem ser vistas penduradas em árvores grandes e jovens."
+  },
+  "274": {
+    "g": "Pokémon Astuto",
+    "f": "Suas funções sensoriais se concentram no nariz pontudo, que ele usa para perceber o ambiente. O nariz também é seu ponto fraco."
+  },
+  "275": {
+    "g": "Pokémon Perverso",
+    "f": "Lendas contam sobre um Pokémon pássaro que recebeu um castigo divino por suas más ações e teve o bico e as asas substituídos."
+  },
+  "276": {
+    "g": "Pokémon Andorinha Pequena",
+    "f": "Tem um espírito corajoso que o faz enfrentar inimigos fortes com bravura. Voa em busca de climas quentes."
+  },
+  "277": {
+    "g": "Pokémon Andorinha",
+    "f": "Circula pelo céu em busca de presas e mergulha bruscamente para capturar o alvo."
+  },
+  "278": {
+    "g": "Pokémon Gaivota",
+    "f": "Plana nos ventos do oceano como se fosse um planador. No inverno, esconde comida ao redor do ninho."
+  },
+  "279": {
+    "g": "Pokémon Ave Aquática",
+    "f": "Protege os filhotes dentro do bico. Nos dias em que o mar está calmo, descansa boiando sobre as ondas."
+  },
+  "280": {
+    "g": "Pokémon Sentimento",
+    "f": "Se seus chifres vermelhos captam os sentimentos calorosos de pessoas ou Pokémon, seu corpo se aquece levemente."
+  },
+  "281": {
+    "g": "Pokémon Emoção",
+    "f": "O espírito alegre de seu Treinador dá energia ao seu poder psicocinético. Quando está feliz, gira e dança."
+  },
+  "282": {
+    "g": "Pokémon Abraço",
+    "f": "Tem o poder de prever o futuro. Seu poder atinge o auge quando está protegendo seu Treinador."
+  },
+  "283": {
+    "g": "Pokémon Patinador",
+    "f": "Secreta um xarope grosso e de cheiro doce pela ponta da cabeça. Vive em lagoas cheias de plantas."
+  },
+  "284": {
+    "g": "Pokémon Globo Ocular",
+    "f": "Suas antenas têm padrões marcantes que parecem olhos. Quando chove, elas ficam pesadas e ele não consegue voar."
+  },
+  "285": {
+    "g": "Pokémon Cogumelo",
+    "f": "Se pressente perigo, espalha esporos do topo da cabeça para se proteger."
+  },
+  "286": {
+    "g": "Pokémon Cogumelo",
+    "f": "As sementes em sua cauda são feitas de esporos tóxicos. Nocauteia os inimigos com socos rápidos e praticamente invisíveis."
+  },
+  "287": {
+    "g": "Pokémon Preguiçoso",
+    "f": "O jeito largado de Slakoth faz qualquer um que o observe ter vontade de fazer o mesmo."
+  },
+  "288": {
+    "g": "Pokémon Macaco Selvagem",
+    "f": "Está sempre com fome porque não para de se agitar. Mesmo enquanto come, não consegue ficar parado."
+  },
+  "289": {
+    "g": "Pokémon Preguiça",
+    "f": "Este Pokémon vive deitado de lado. Só rola e se move quando não há mais grama para comer."
+  },
+  "290": {
+    "g": "Pokémon Aprendiz",
+    "f": "Cresce debaixo da terra, percebendo o ambiente com as antenas em vez dos olhos, que são praticamente cegos."
+  },
+  "291": {
+    "g": "Pokémon Ninja",
+    "f": "Como se movem muito rápido, às vezes ficam impossíveis de ver. Reúnem-se ao redor da seiva das árvores."
+  },
+  "292": {
+    "g": "Pokémon Muda",
+    "f": "É uma casca de inseto descartada que ganhou vida. Dizem que espiar pela rachadura em suas costas rouba a alma de quem olha."
+  },
+  "293": {
+    "g": "Pokémon Sussurro",
+    "f": "Normalmente, seus gritos são como murmúrios baixos. Se ficar assustado, berra tão alto quanto um avião a jato."
+  },
+  "294": {
+    "g": "Pokémon Vozeirão",
+    "f": "As ondas de choque de seus gritos conseguem tombar caminhões. Ele bate os pés para ganhar força."
+  },
+  "295": {
+    "g": "Pokémon Barulho Alto",
+    "f": "Seus uivos podem ser ouvidos a mais de 10 km de distância. Emite todo tipo de ruído pelas aberturas do corpo."
+  },
+  "296": {
+    "g": "Pokémon Coragem",
+    "f": "Fortalece-se batendo repetidamente contra árvores grossas. Assim ganha um corpo resistente e um espírito destemido."
+  },
+  "297": {
+    "g": "Pokémon Empurrão",
+    "f": "Pisa forte no chão para acumular força. Consegue mandar pelos ares um caminhão de 10 toneladas com um soco de braço esticado."
+  },
+  "298": {
+    "g": "Pokémon Bolinhas",
+    "f": "Sua cauda é repleta dos nutrientes de que ele precisa para crescer."
+  },
+  "299": {
+    "g": "Pokémon Bússola",
+    "f": "Quando está em perigo, pode se proteger aumentando seu magnetismo e atraindo objetos de ferro próximos para o corpo."
+  },
+  "300": {
+    "g": "Pokémon Gatinho",
+    "f": "Não consegue resistir a perseguir coisas que se movem e fica correndo em círculos atrás da própria cauda."
+  },
+  "301": {
+    "g": "Pokémon Elegante",
+    "f": "É muito popular entre Treinadores por sua pelagem sublime. Não mantém um ninho."
+  },
+  "302": {
+    "g": "Pokémon Escuridão",
+    "f": "Esconde-se na escuridão das cavernas. Sua dieta de gemas transformou seus olhos em pedras preciosas."
+  },
+  "303": {
+    "g": "Pokémon Enganador",
+    "f": "Preso à sua cabeça há um enorme par de mandíbulas formado por chifres. Consegue mastigar vigas de ferro."
+  },
+  "304": {
+    "g": "Pokémon Armadura de Ferro",
+    "f": "Quando evolui, descarta a carapaça de aço que cobria todo o seu corpo e desenvolve uma nova."
+  },
+  "305": {
+    "g": "Pokémon Armadura de Ferro",
+    "f": "Adora minério de ferro. Grupos deles disputam território chocando seus corpos de aço uns contra os outros."
+  },
+  "306": {
+    "g": "Pokémon Armadura de Ferro",
+    "f": "Reivindica uma montanha inteira como sua. Quanto mais cicatrizes tem, mais batalhas já enfrentou, então não o subestime."
+  },
+  "307": {
+    "g": "Pokémon Meditação",
+    "f": "Medita para acumular energia mental. Come apenas uma Berry por dia."
+  },
+  "308": {
+    "g": "Pokémon Meditação",
+    "f": "Com o treino de ioga, adquiriu o poder psíquico de prever os movimentos do inimigo."
+  },
+  "309": {
+    "g": "Pokémon Relâmpago",
+    "f": "Armazena eletricidade estática na pelagem para descarregá-la. O corpo inteiro deste Pokémon solta faíscas quando uma tempestade se aproxima."
+  },
+  "310": {
+    "g": "Pokémon Descarga",
+    "f": "Descarrega eletricidade pela juba. Este Pokémon cria uma nuvem de tempestade acima da cabeça para lançar raios dela."
+  },
+  "311": {
+    "g": "Pokémon Torcida",
+    "f": "Este Pokémon absorve eletricidade de postes de energia. Provoca curtos-circuitos na eletricidade armazenada no corpo para criar ruídos."
+  },
+  "312": {
+    "g": "Pokémon Torcida",
+    "f": "Por não gostar de água, abriga-se sob os beirais das casas quando chove. Usa pompons feitos de faíscas para torcer."
+  },
+  "313": {
+    "g": "Pokémon Vaga-lume",
+    "f": "Pisca a luz da parte traseira para se comunicar com outros Volbeat. Adora o aroma doce que Illumise exala."
+  },
+  "314": {
+    "g": "Pokémon Vaga-lume",
+    "f": "Guia os Volbeat para desenhar símbolos no céu noturno. Há estudiosos que pesquisam o significado desses símbolos."
+  },
+  "315": {
+    "g": "Pokémon Espinho",
+    "f": "Ao atacar, usa separadamente os venenos diferentes de cada mão. Quanto mais forte seu aroma, mais saudável ele está."
+  },
+  "316": {
+    "g": "Pokémon Estômago",
+    "f": "Tem coração e cérebro pequenos. O estômago ocupa a maior parte do corpo e tem enzimas capazes de dissolver qualquer coisa."
+  },
+  "317": {
+    "g": "Pokémon Bolsa de Veneno",
+    "f": "Consegue engolir um pneu inteiro de uma só vez. Secreta um fluido terrivelmente tóxico pelos poros do corpo."
+  },
+  "318": {
+    "g": "Pokémon Selvagem",
+    "f": "Vivem em rios enormes que atravessam as selvas. Cardumes destes Pokémon atacam qualquer presa que entre em seu território."
+  },
+  "319": {
+    "g": "Pokémon Brutal",
+    "f": "Consegue nadar a 120 km/h expelindo água do mar pelo corpo. É o bandido dos mares."
+  },
+  "320": {
+    "g": "Pokémon Baleia Bola",
+    "f": "Em dias de sol, vai para as praias quicar como uma bola e brincar. Esguicha água pelas narinas."
+  },
+  "321": {
+    "g": "Pokémon Baleia Flutuante",
+    "f": "É o maior de todos os Pokémon. Consegue mergulhar a quase 3.000 metros de profundidade com um único fôlego."
+  },
+  "322": {
+    "g": "Pokémon Dormente",
+    "f": "O magma em seu corpo chega a 1.200 °C. Sua corcova diminui quando ele usa golpes do tipo Fogo."
+  },
+  "323": {
+    "g": "Pokémon Erupção",
+    "f": "Os vulcões em suas costas têm uma grande erupção a cada 10 anos, ou sempre que ele fica muito irritado."
+  },
+  "324": {
+    "g": "Pokémon Carvão",
+    "f": "O carvão é a fonte de energia de Torkoal. Grandes quantidades de carvão podem ser encontradas nas montanhas onde eles vivem."
+  },
+  "325": {
+    "g": "Pokémon Pulo",
+    "f": "Usando a cauda como uma mola, mantém o coração batendo ao quicar sem parar. Se parar, morre."
+  },
+  "326": {
+    "g": "Pokémon Manipulação",
+    "f": "Usa pérolas negras para amplificar seu poder psíquico. Faz uma dança estranha para controlar a mente dos inimigos."
+  },
+  "327": {
+    "g": "Pokémon Panda Pintado",
+    "f": "Não existem dois Spinda com o mesmo padrão de manchas. Seus passos cambaleantes atrapalham a mira dos inimigos."
+  },
+  "328": {
+    "g": "Pokémon Formigueiro",
+    "f": "Enquanto cava a areia, suas mandíbulas gigantes esmagam qualquer pedra no caminho. Constrói um ninho em forma de funil."
+  },
+  "329": {
+    "g": "Pokémon Vibração",
+    "f": "Gera ondas ultrassônicas vibrando as asas com força. Depois de fazer a presa desmaiar, dissolve-a com seus sucos digestivos."
+  },
+  "330": {
+    "g": "Pokémon Místico",
+    "f": "O som do bater de suas asas lembra um canto. Quem fica encantado por esse som é atraído para uma tempestade de areia e vira presa de Flygon."
+  },
+  "331": {
+    "g": "Pokémon Cacto",
+    "f": "Vive em lugares áridos. Suas flores amarelas desabrocham uma vez por ano."
+  },
+  "332": {
+    "g": "Pokémon Espantalho",
+    "f": "Vive em desertos. Fica ativo à noite, quando caça presas exaustas pelo calor do deserto."
+  },
+  "333": {
+    "g": "Pokémon Pássaro Algodão",
+    "f": "Por algum motivo, gosta de pousar suavemente na cabeça das pessoas e fingir que é um chapéu."
+  },
+  "334": {
+    "g": "Pokémon Cantarolante",
+    "f": "Voa graciosamente pelo céu. Seu cantarolar melodioso faz você se sentir dentro de um sonho."
+  },
+  "335": {
+    "g": "Pokémon Gato Furão",
+    "f": "Se encontra um Seviper, seus pelos se eriçam e ele assume a pose de batalha. Suas garras afiadas são sua melhor arma."
+  },
+  "336": {
+    "g": "Pokémon Cobra Presa",
+    "f": "Por ser polida constantemente, a lâmina da ponta da cauda é extremamente afiada. É o arqui-inimigo de Zangoose."
+  },
+  "337": {
+    "g": "Pokémon Meteorito",
+    "f": "Fica ativo nas noites de lua cheia, por isso dizem que tem alguma ligação com as fases da lua."
+  },
+  "338": {
+    "g": "Pokémon Meteorito",
+    "f": "Há rumores de que esta nova espécie de Pokémon seja uma encarnação do sol. Ele emite luz enquanto gira."
+  },
+  "339": {
+    "g": "Pokémon Bigodes",
+    "f": "Sonda o leito lamacento dos rios com seus dois bigodes longos. Uma película viscosa protege seu corpo."
+  },
+  "340": {
+    "g": "Pokémon Bigodes",
+    "f": "Acredita-se que avistar um Whiscash saltando da água seja o prenúncio de um terremoto."
+  },
+  "341": {
+    "g": "Pokémon Rufião",
+    "f": "Consegue viver em águas poluídas, onde não precisa disputar comida com outros Pokémon aquáticos, por isso sua população aumentou constantemente."
+  },
+  "342": {
+    "g": "Pokémon Malandro",
+    "f": "Um sujeito encrenqueiro que agita descontroladamente suas garras gigantes. Dizem que é extremamente difícil de criar."
+  },
+  "343": {
+    "g": "Pokémon Boneco de Argila",
+    "f": "Locomove-se girando sobre o pé. É um Pokémon raro que foi descoberto em ruínas antigas."
+  },
+  "344": {
+    "g": "Pokémon Boneco de Argila",
+    "f": "Uma antiga estatueta de argila foi exposta a um misterioso raio de luz e ganhou vida como Pokémon."
+  },
+  "345": {
+    "g": "Pokémon Lírio-do-mar",
+    "f": "Viveu no fundo do mar há 100 milhões de anos e foi trazido de volta à vida pela ciência."
+  },
+  "346": {
+    "g": "Pokémon Craca",
+    "f": "Vive nas águas rasas de mares quentes. Quando a maré baixa, desenterra presas nas praias."
+  },
+  "347": {
+    "g": "Pokémon Camarão Antigo",
+    "f": "Este Pokémon ancestral foi revivido a partir de um fóssil. Vivia no mar e caçava com as garras."
+  },
+  "348": {
+    "g": "Pokémon Placa",
+    "f": "Foi para a terra firme depois de evoluir. Todo o seu corpo é revestido por uma armadura resistente."
+  },
+  "349": {
+    "g": "Pokémon Peixe",
+    "f": "É o Pokémon mais maltrapilho de todos. Vive em cardumes no fundo de rios repletos de plantas."
+  },
+  "350": {
+    "g": "Pokémon Terno",
+    "f": "Vive no fundo de lagos cristalinos. Em tempos de guerra, aparece e acalma a mente e o coração das pessoas."
+  },
+  "351": {
+    "g": "Pokémon Clima",
+    "f": "Sua aparência muda de acordo com o clima. Recentemente, descobriu-se que suas moléculas são iguais às da água."
+  },
+  "352": {
+    "g": "Pokémon Troca de Cor",
+    "f": "Consegue mudar livremente a cor do corpo. O padrão em zigue-zague da barriga, porém, não muda."
+  },
+  "353": {
+    "g": "Pokémon Fantoche",
+    "f": "Dizem que usa o chifre para se alimentar de inveja e maldade. É muito ativo à noite."
+  },
+  "354": {
+    "g": "Pokémon Marionete",
+    "f": "Uma boneca guardou rancor por ter sido jogada fora e se tornou um Pokémon. Procura a criança que a abandonou."
+  },
+  "355": {
+    "g": "Pokémon Réquiem",
+    "f": "As vítimas de Duskull sentem um frio intenso enquanto o Pokémon suga sua energia vital, encarando-as o tempo todo com seu olho vermelho brilhante."
+  },
+  "356": {
+    "g": "Pokémon Chamado",
+    "f": "Dizem que a verdadeira forma de Dusclops é um olho vermelho brilhante queimando dentro do corpo, mas ninguém jamais viu tal coisa."
+  },
+  "357": {
+    "g": "Pokémon Fruta",
+    "f": "Frutas deliciosas cresceram ao redor de seu pescoço porque ele sempre comia o mesmo tipo de fruta."
+  },
+  "358": {
+    "g": "Pokémon Sino de Vento",
+    "f": "Seus gritos ecoam dentro do corpo oco e saem como notas bonitas, usadas para assustar e afastar inimigos."
+  },
+  "359": {
+    "g": "Pokémon Desastre",
+    "f": "Pressente desastres que estão por vir e só aparece diante das pessoas para alertá-las do perigo iminente."
+  },
+  "360": {
+    "g": "Pokémon Radiante",
+    "f": "Ficam fortes empurrando uns aos outros em grandes grupos. Adoram comer frutas doces."
+  },
+  "361": {
+    "g": "Pokémon Chapéu de Neve",
+    "f": "Em algumas terras nevadas, o folclore diz que uma casa vai prosperar se um Snorunt viver nela."
+  },
+  "362": {
+    "g": "Pokémon Rosto",
+    "f": "Para se proteger, reveste o corpo com uma armadura de gelo, feita congelando a umidade do ar."
+  },
+  "363": {
+    "g": "Pokémon Palmas",
+    "f": "Na época em que o gelo flutuante se aproxima da costa, Spheal prefere viver sobre o gelo, onde há menos predadores, em vez de em terra. Seu pelo retém muito bem o calor e resiste ao frio intenso."
+  },
+  "364": {
+    "g": "Pokémon Rolar Bola",
+    "f": "Seus bigodes brancos são muito sensíveis. Sealeo equilibra Spheal na ponta do nariz, verificando o cheiro e a textura para ter certeza de que está saudável."
+  },
+  "365": {
+    "g": "Pokémon Quebra-Gelo",
+    "f": "Suas presas grossas são fortes o bastante para despedaçar o gelo flutuante. Elas às vezes quebram, mas crescem de novo até o ano seguinte. A região de Hisui é famosa por essas presas quebradas."
+  },
+  "366": {
+    "g": "Pokémon Bivalve",
+    "f": "Produz uma única pérola durante a vida. Dizem que essa pérola amplifica o poder psíquico."
+  },
+  "367": {
+    "g": "Pokémon Mar Profundo",
+    "f": "Vive nas profundezas do mar. Com a cauda em forma de peixinho, atrai presas desavisadas."
+  },
+  "368": {
+    "g": "Pokémon Mar do Sul",
+    "f": "Vive no fundo do mar. Na primavera, seu corpo rosa fica mais vivo por algum motivo."
+  },
+  "369": {
+    "g": "Pokémon Longevidade",
+    "f": "Este Pokémon raro foi descoberto durante uma exploração no fundo do mar. Não mudou em mais de 100 milhões de anos."
+  },
+  "370": {
+    "g": "Pokémon Encontro",
+    "f": "Na época da desova, incontáveis Luvdisc se reúnem nos recifes de coral, deixando as águas cor-de-rosa."
+  },
+  "371": {
+    "g": "Pokémon Cabeça de Pedra",
+    "f": "Os músculos bem desenvolvidos do pescoço e a cabeça dura como ferro conseguem despedaçar rochas."
+  },
+  "372": {
+    "g": "Pokémon Resistência",
+    "f": "Dentro de sua carapaça áspera, as células começaram a mudar. A carapaça se solta no instante em que o Pokémon evolui."
+  },
+  "373": {
+    "g": "Pokémon Dragão",
+    "f": "Fica incontrolável quando está furioso. Voa por aí soltando chamas e queimando campos e montanhas."
+  },
+  "374": {
+    "g": "Pokémon Bola de Ferro",
+    "f": "Comunicam-se entre si usando pulsos magnéticos. Em enxame, movem-se em perfeita sincronia."
+  },
+  "375": {
+    "g": "Pokémon Garra de Ferro",
+    "f": "É formado pela união de dois Beldum. Seu corpo de aço não arranha nem se colidir com um jato."
+  },
+  "376": {
+    "g": "Pokémon Perna de Ferro",
+    "f": "É formado pela união de Metang. Com quatro cérebros, tem a inteligência de um supercomputador."
+  },
+  "377": {
+    "g": "Pokémon Pico Rochoso",
+    "f": "Todo o seu corpo é feito de rocha. Se alguma parte lascar em batalha, Regirock gruda pedras para se reparar."
+  },
+  "378": {
+    "g": "Pokémon Iceberg",
+    "f": "Seu corpo é feito de gelo da era glacial. Controla ar gélido a −200 °C."
+  },
+  "379": {
+    "g": "Pokémon Ferro",
+    "f": "Temperado pela pressão subterrânea ao longo de dezenas de milhares de anos, seu corpo não pode ser arranhado."
+  },
+  "380": {
+    "g": "Pokémon Eon",
+    "f": "Seu corpo é coberto por uma penugem capaz de refratar a luz de tal forma que ele fica invisível."
+  },
+  "381": {
+    "g": "Pokémon Eon",
+    "f": "É um Pokémon extremamente inteligente. Ao dobrar as patas dianteiras durante o voo, consegue ultrapassar aviões a jato."
+  },
+  "382": {
+    "g": "Pokémon Bacia Marinha",
+    "f": "Dizem que ampliou os mares provocando chuvas torrenciais. Estava adormecido em uma fossa marinha."
+  },
+  "383": {
+    "g": "Pokémon Continente",
+    "f": "Estava adormecido no magma subterrâneo desde que lutou ferozmente contra Kyogre, há muito tempo."
+  },
+  "384": {
+    "g": "Pokémon Céu Alto",
+    "f": "Vive na camada de ozônio, muito acima das nuvens, e não pode ser visto do chão."
+  },
+  "385": {
+    "g": "Pokémon Desejo",
+    "f": "Dizem que desperta por apenas sete dias a cada 1.000 anos e usa seu poder para realizar qualquer desejo."
+  },
+  "386": {
+    "g": "Pokémon DNA",
+    "f": "Um vírus alienígena que caiu na Terra em um meteorito sofreu uma mutação no DNA e se tornou este Pokémon."
+  },
+  "387": {
+    "g": "Pokémon Folhinha",
+    "f": "Usa o corpo inteiro para fazer fotossíntese quando exposto à luz do sol. Seu casco é feito de terra endurecida."
+  },
+  "388": {
+    "g": "Pokémon Bosque",
+    "f": "Sabe onde brota água pura. Leva outros Pokémon até lá nas costas."
+  },
+  "389": {
+    "g": "Pokémon Continente",
+    "f": "Alguns Pokémon nascem nas costas de um Torterra e passam a vida inteira ali."
+  },
+  "390": {
+    "g": "Pokémon Chimpanzé",
+    "f": "O gás produzido em sua barriga queima no traseiro. O fogo fica fraco quando ele está doente."
+  },
+  "391": {
+    "g": "Pokémon Brincalhão",
+    "f": "Um fogo maior na cauda e um padrão azul mais brilhante no rosto indicam uma posição mais alta em seu bando."
+  },
+  "392": {
+    "g": "Pokémon Chama",
+    "f": "Usa golpes de luta únicos com fogo nas mãos e nos pés. Enfrenta qualquer oponente."
+  },
+  "393": {
+    "g": "Pokémon Pinguim",
+    "f": "Não gosta que cuidem dele. É difícil criar laços com ele, já que não obedece ao seu Treinador."
+  },
+  "394": {
+    "g": "Pokémon Pinguim",
+    "f": "Como cada Prinplup se considera o mais importante, eles nunca conseguem formar um grupo."
+  },
+  "395": {
+    "g": "Pokémon Imperador",
+    "f": "Evita disputas desnecessárias, mas destrói sem piedade qualquer coisa que ameace a segurança de sua colônia."
+  },
+  "396": {
+    "g": "Pokémon Estorninho",
+    "f": "Como são fracos sozinhos, formam grupos. Porém, brigam entre si se o grupo fica grande demais."
+  },
+  "397": {
+    "g": "Pokémon Estorninho",
+    "f": "Vivem em bandos enormes, embora aconteçam brigas ferozes entre bandos diferentes."
+  },
+  "398": {
+    "g": "Pokémon Predador",
+    "f": "Nunca para de atacar, mesmo ferido. É muito vaidoso com o formato de sua crista."
+  },
+  "399": {
+    "g": "Pokémon Rato Rechonchudo",
+    "f": "Bidoof tem uma cara simplória e raramente se abala com alguma coisa. Já houve casos de Bidoof entrando tranquilamente em vilarejos e roendo as casas sem a menor preocupação."
+  },
+  "400": {
+    "g": "Pokémon Castor",
+    "f": "O pelo de Bibarel repele água e também é um material fantástico para reter calor. Estes Pokémon constroem represas nos rios para morar."
+  },
+  "401": {
+    "g": "Pokémon Grilo",
+    "f": "Quando suas antenas batem uma na outra, o som lembra a música de um xilofone."
+  },
+  "402": {
+    "g": "Pokémon Grilo",
+    "f": "Existe um vilarejo que realiza um concurso baseado nos gritos incrivelmente variados deste Pokémon."
+  },
+  "403": {
+    "g": "Pokémon Lampejo",
+    "f": "A extensão e a contração de seus músculos geram eletricidade. Sua pelagem brilha quando ele está em apuros."
+  },
+  "404": {
+    "g": "Pokémon Faísca",
+    "f": "Juntando as caudas, geram coletivamente uma eletricidade poderosa pelas garras."
+  },
+  "405": {
+    "g": "Pokémon Olhos Brilhantes",
+    "f": "A capacidade de Luxray de enxergar através de objetos é muito útil quando ele está vigiando em busca de perigos."
+  },
+  "406": {
+    "g": "Pokémon Botão",
+    "f": "Quando sente o toque quente do sol, abre seu botão para liberar pólen. Vive à beira de lagoas limpas."
+  },
+  "407": {
+    "g": "Pokémon Buquê",
+    "f": "Atrai as presas com um aroma doce e depois acaba com elas usando os chicotes venenosos dos braços, seja apertando-as ou perfurando-as."
+  },
+  "408": {
+    "g": "Pokémon Cabeçada",
+    "f": "Cranidos fortalecem a cabeça, que já é resistente, dando cabeçadas uns nos outros."
+  },
+  "409": {
+    "g": "Pokémon Cabeçada",
+    "f": "Se dois batessem a cabeça um no outro, seus crânios de 30 cm de espessura impediriam que desmaiassem."
+  },
+  "410": {
+    "g": "Pokémon Escudo",
+    "f": "Este Pokémon vivia em selvas primitivas. Acredita-se que Shieldon tinha poucos inimigos graças ao rosto resistente."
+  }
 }

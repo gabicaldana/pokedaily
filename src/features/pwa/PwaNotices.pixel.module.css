@@ -1,0 +1,52 @@
+.stack {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 100px);
+  translate: -50% 0;
+  width: min(440px, calc(100% - 38px));
+  display: grid;
+  gap: 12px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.notice {
+  composes: dialog from '../../styles/pixel.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  pointer-events: auto;
+  animation: pop 240ms steps(3, end) both;
+}
+
+.notice > span {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.offline {
+  background: var(--paper-2);
+}
+
+.text {
+  flex: 1;
+  min-width: 60%;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}

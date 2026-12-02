@@ -1,7 +1,9 @@
 import { PageHeader } from '@/components/ui/PageHeader';
-import { Card } from '@/components/ui/primitives';
+import { Button, Card } from '@/components/ui/primitives';
 import { SproutMark } from '@/components/brand/LogoPastel';
 import { PokeBallMark } from '@/components/brand/LogoPixel';
+import { promptInstall } from '@/features/pwa/installPrompt';
+import { useInstallState } from '@/features/pwa/usePwa';
 import type { Skin } from '@/theme/skins';
 import { useSkin, useSkinStyles } from '@/theme/useSkin';
 import pastelStyles from './SettingsPage.pastel.module.css';
@@ -23,6 +25,7 @@ const OPTIONS: { skin: Skin; name: string; description: string }[] = [
 export function SettingsPage() {
   const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
   const { skin, setSkin } = useSkin();
+  const install = useInstallState();
 
   return (
     <>
@@ -55,6 +58,36 @@ export function SettingsPage() {
           ))}
         </div>
         <p className={styles.note}>A escolha fica salva neste aparelho.</p>
+      </Card>
+
+      <Card className={styles.group}>
+        <h2 className={styles.legend}>Instalar no celular</h2>
+        <div className={styles.install}>
+          {install.kind === 'installed' && <p>O PokéDaily já está instalado neste aparelho.</p>}
+          {install.kind === 'available' && (
+            <>
+              <p>Adicione o PokéDaily à tela inicial e abra como um app, até sem internet.</p>
+              <Button onClick={() => void promptInstall()}>Instalar app</Button>
+            </>
+          )}
+          {install.kind === 'ios' && (
+            <ol className={styles.steps}>
+              <li>Abra este site no Safari.</li>
+              <li>
+                Toque em <strong>Compartilhar</strong> (o quadrado com a seta para cima).
+              </li>
+              <li>
+                Escolha <strong>Adicionar à Tela de Início</strong>.
+              </li>
+            </ol>
+          )}
+          {install.kind === 'manual' && (
+            <p>
+              No menu do navegador, toque em <strong>Instalar app</strong> ou{' '}
+              <strong>Adicionar à tela inicial</strong>.
+            </p>
+          )}
+        </div>
       </Card>
     </>
   );

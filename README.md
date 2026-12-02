@@ -2,17 +2,27 @@
 
 PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje é…") e monta uma Pokédex pessoal. Dados da [PokéAPI](https://pokeapi.co/).
 
+**Acesse:** https://gabicaldana.github.io/pokedaily/ (instalável no celular pelo menu do navegador ou em Ajustes).
+
 > Projeto de fã, sem fins comerciais. Pokémon e seus nomes são marcas da Nintendo/Game Freak/The Pokémon Company.
 
 ## Scripts
 
-| Comando | O que faz |
-|---|---|
-| `npm run dev` | Servidor de desenvolvimento. Em dev, `?date=AAAA-MM-DD` simula outro dia. |
-| `npm run build` | Typecheck + build de produção em `dist/` |
-| `npm test` | Testes unitários (Vitest) |
-| `npm run lint` / `npm run typecheck` | Qualidade de código |
-| `npm run build:index` | Regenera `src/data/species-index.json` a partir da PokéAPI (cache em `.cache/`) |
+| Comando                              | O que faz                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------- |
+| `npm run dev`                        | Servidor de desenvolvimento. Em dev, `?date=AAAA-MM-DD` simula outro dia.       |
+| `npm run build`                      | Typecheck + build de produção em `dist/`                                        |
+| `npm test`                           | Testes unitários (Vitest)                                                       |
+| `npm run lint` / `npm run typecheck` | Qualidade de código                                                             |
+| `npm run build:icons`                | Gera os ícones do app (PNG) e o favicon a partir do sprite da Poké Bola         |
+| `npm run build:index`                | Regenera `src/data/species-index.json` a partir da PokéAPI (cache em `.cache/`) |
+
+## PWA e publicação
+
+- Publicado no GitHub Pages pelo workflow `.github/workflows/deploy.yml` a cada push na `main` (roda typecheck, lint e testes antes).
+- Service worker (vite-plugin-pwa/Workbox): app pré-carregado para uso offline; dados da PokéAPI em _stale-while-revalidate_ e sprites/artes em _cache-first_.
+- Quando sai uma versão nova, o app mostra um aviso com o botão **Atualizar**.
+- Os dados (Pokémon do dia, histórico) ficam no aparelho, então cada dispositivo tem a própria sequência.
 
 ## Como funciona o Pokémon do dia
 

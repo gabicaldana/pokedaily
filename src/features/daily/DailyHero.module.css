@@ -1,0 +1,220 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 20px 26px;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(120% 70% at 50% 0%, var(--tint-bg), transparent 70%),
+    var(--surface);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.hidden {
+  background:
+    radial-gradient(120% 70% at 50% 0%, var(--c-lavender-100), transparent 70%),
+    var(--surface);
+}
+
+/* ---------- Stage & artwork ---------- */
+
+.stage {
+  position: relative;
+  width: min(260px, 72vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--tint-glow) 55%, transparent 72%);
+  opacity: 0.85;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.hidden .glow {
+  background: radial-gradient(circle, #fff 0%, var(--c-lavender-200) 55%, transparent 72%);
+}
+
+.art {
+  position: relative;
+  width: 88%;
+  height: 88%;
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+.artReady {
+  opacity: 1;
+}
+
+.revealed .art {
+  animation: float 5s ease-in-out infinite;
+}
+
+.hidden .art img {
+  filter: brightness(0) saturate(0);
+  opacity: 0.72;
+  animation: wobble 2.6s ease-in-out infinite;
+}
+
+.animate .art img {
+  animation: reveal 900ms var(--ease-bounce) both;
+}
+
+/* ---------- Sparkle burst ---------- */
+
+.sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  color: var(--accent);
+  opacity: 0;
+  --angle: calc(var(--i) * 36deg);
+  animation: burst 900ms var(--ease-out) calc(var(--i) * 25ms) both;
+}
+
+.sparkle:nth-child(even) {
+  color: var(--c-lavender-300);
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+}
+
+/* ---------- Identity ---------- */
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.revealed.animate .identity {
+  animation: rise 600ms var(--ease-out) 350ms both;
+}
+
+.number {
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--tint-ink);
+  opacity: 0.8;
+}
+
+.name {
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  color: var(--text);
+}
+
+.category {
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.badges {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.mystery {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--c-lavender-300);
+}
+
+.hint {
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.revealButton {
+  min-width: 180px;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes reveal {
+  0% {
+    filter: brightness(0) saturate(0);
+    transform: scale(0.85);
+  }
+  45% {
+    filter: brightness(2.2) saturate(0.4);
+    transform: scale(1.1);
+  }
+  100% {
+    filter: none;
+    transform: scale(1);
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(0) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-130px) scale(1.1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.04);
+  }
+}

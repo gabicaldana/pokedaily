@@ -1,0 +1,100 @@
+.heading {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+/* ---------- Quick facts ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 6px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.factIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: var(--bubble-bg);
+  margin-bottom: 4px;
+}
+
+.factValue {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.factLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  order: 3;
+}
+
+/* ---------- Flavor text ---------- */
+
+.flavor {
+  background:
+    linear-gradient(135deg, var(--c-pink-100), transparent 60%),
+    var(--surface);
+}
+
+.quote {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  position: relative;
+  padding-left: 14px;
+  border-left: 4px solid var(--c-pink-200);
+}
+
+.note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+/* ---------- Curiosities ---------- */
+
+.curiosities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.curiosity {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.curiosityIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--bubble-bg);
+}

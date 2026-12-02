@@ -1,0 +1,39 @@
+# PokéDaily
+
+PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje é…") e monta uma Pokédex pessoal. Dados da [PokéAPI](https://pokeapi.co/).
+
+> Projeto de fã, sem fins comerciais. Pokémon e seus nomes são marcas da Nintendo/Game Freak/The Pokémon Company.
+
+## Scripts
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento. Em dev, `?date=AAAA-MM-DD` simula outro dia. |
+| `npm run build` | Typecheck + build de produção em `dist/` |
+| `npm test` | Testes unitários (Vitest) |
+| `npm run lint` / `npm run typecheck` | Qualidade de código |
+| `npm run build:index` | Regenera `src/data/species-index.json` a partir da PokéAPI (cache em `.cache/`) |
+
+## Como funciona o Pokémon do dia
+
+1. Cada aparelho recebe um ID anônimo (IndexedDB).
+2. `seed = hash(userId + data local)` alimenta um PRNG determinístico.
+3. O sorteio é ponderado pela `capture_rate` oficial (3–255); lendários e míticos têm peso ×0,25.
+4. Pokémon de dias anteriores são excluídos até a Pokédex inteira ser vista.
+5. O resultado é salvo no histórico na primeira abertura, então não muda ao recarregar.
+
+Código: [`src/features/daily/`](src/features/daily/).
+
+## Estrutura
+
+```
+src/
+  app/          providers, rotas, layout
+  pages/        páginas (finas)
+  features/     daily, pokemon, collection, history
+  components/ui primitivos visuais
+  services/     pokeapi (cliente tipado + mappers), storage (IndexedDB; futuro Supabase)
+  domain/       modelos, raridade, curiosidades, índice de espécies
+  lib/          random, datas, formatação, textos PT-BR
+  styles/       tokens e temas (pastel; pixel em breve)
+```

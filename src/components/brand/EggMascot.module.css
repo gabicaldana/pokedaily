@@ -1,0 +1,45 @@
+.mascot {
+  overflow: visible;
+}
+
+.body {
+  transform-origin: 24px 42px;
+  animation: wiggle 4.5s ease-in-out infinite;
+}
+
+.shadow {
+  transform-origin: 24px 44.5px;
+  animation: shadow 4.5s ease-in-out infinite;
+}
+
+.eyes {
+  transform-origin: 24px 31.5px;
+  animation: blink 5s infinite;
+}
+
+.sparkle {
+  transform-origin: 40px 9px;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  66% { transform: rotate(-7deg); }
+  72% { transform: rotate(6deg); }
+  78% { transform: rotate(-3deg); }
+  84% { transform: rotate(0deg); }
+}
+
+@keyframes shadow {
+  66%, 78% { transform: scaleX(0.85); }
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.55) rotate(45deg); opacity: 0.6; }
+}

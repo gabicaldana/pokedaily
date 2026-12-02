@@ -1,0 +1,822 @@
+{
+ "821": {
+  "g": "Pokémon Passarinho",
+  "f": "As fêmeas são mais exigentes que os machos. Se outra criatura sujar as asas de uma Rookidee fêmea, ela bicará o infrator sem parar, tomada por uma fúria ardente."
+ },
+ "822": {
+  "g": "Pokémon Corvo",
+  "f": "Este Pokémon inteligente aprende rapidamente a usar qualquer ferramenta que consiga segurar com o bico ou com as garras."
+ },
+ "823": {
+  "g": "Pokémon Corvo",
+  "f": "Embora suas asas tenham se tornado parcialmente de aço e, por isso, pesadas, este Pokémon voa pelos céus com facilidade."
+ },
+ "824": {
+  "g": "Pokémon Larva",
+  "f": "Frequentemente encontrado em jardins, este Pokémon tem pelos pelo corpo que usa para avaliar o ambiente ao redor."
+ },
+ "825": {
+  "g": "Pokémon Radome",
+  "f": "Enquanto cresce dentro da carapaça, usa suas habilidades psíquicas para monitorar o mundo exterior e se preparar para a evolução."
+ },
+ "826": {
+  "g": "Pokémon Sete Pintas",
+  "f": "Emite energia psíquica para observar e estudar o que está ao seu redor, o que pode incluir coisas a mais de 10 km de distância."
+ },
+ "827": {
+  "g": "Pokémon Raposa",
+  "f": "Astuto e cauteloso, este Pokémon sobrevive roubando comida dos outros. Apaga seus rastros com a cauda enquanto foge com o saque."
+ },
+ "828": {
+  "g": "Pokémon Raposa",
+  "f": "Com corpo ágil e garras afiadas, anda por aí roubando comida e ovos. Boltund é seu inimigo natural."
+ },
+ "829": {
+  "g": "Pokémon Florido",
+  "f": "Rodopia ao vento enquanto canta uma canção alegre. Essa exibição encantadora já convenceu muitos a criar este Pokémon."
+ },
+ "830": {
+  "g": "Pokémon Flor de Algodão",
+  "f": "O algodão da cabeça deste Pokémon pode ser fiado em um fio brilhante e lindo, uma especialidade regional de Galar."
+ },
+ "831": {
+  "g": "Pokémon Ovelha",
+  "f": "Se sua lã crescer demais, Wooloo não consegue se mexer. O tecido feito com a lã deste Pokémon é surpreendentemente resistente."
+ },
+ "832": {
+  "g": "Pokémon Ovelha",
+  "f": "Seus chifres majestosos servem apenas para impressionar o sexo oposto. Nunca são usados em batalha."
+ },
+ "833": {
+  "g": "Pokémon Mordedor",
+  "f": "Uma brincadeira popular entre as crianças é levantar gravetos mordidos por Chewtle para ver qual deles aguenta pendurado por mais tempo."
+ },
+ "834": {
+  "g": "Pokémon Mordida",
+  "f": "Drednaw espreita ao longo da costa. Quando presas vêm beber água, ele estica o pescoço e as abocanha."
+ },
+ "835": {
+  "g": "Pokémon Filhote",
+  "f": "Este Pokémon guloso só ajuda as pessoas no trabalho porque quer petiscos. Enquanto corre, solta estalos de eletricidade."
+ },
+ "836": {
+  "g": "Pokémon Cão",
+  "f": "Envia eletricidade pelas pernas para aumentar sua força. Na velocidade máxima, passa facilmente dos 80 km/h."
+ },
+ "837": {
+  "g": "Pokémon Carvão",
+  "f": "Pedaços da superfície do corpo deste Pokémon que envelheceram e se soltaram são usados há muito tempo como combustível no lugar do carvão."
+ },
+ "838": {
+  "g": "Pokémon Carvão",
+  "f": "Graças ao alcatrão produzido em seu interior, o monte de carvão nas costas de Carkol nunca se desfaz, mesmo quando ele rola em alta velocidade."
+ },
+ "839": {
+  "g": "Pokémon Carvão",
+  "f": "Costuma ser gentil, mas é temível quando irritado. Com um corpo que queima a mais de 1.480 °C, esmaga os inimigos e os reduz a cinzas."
+ },
+ "840": {
+  "g": "Pokémon Miolo de Maçã",
+  "f": "Applin vive dentro de uma maçã. Quando é separado dela, seu corpo perde umidade e ele fica fraco."
+ },
+ "841": {
+  "g": "Pokémon Asa de Maçã",
+  "f": "Usa o próprio fluido corporal para consertar sua maçã. Flapple fortes que venceram muitas batalhas têm maçãs inteiramente cor de argila."
+ },
+ "842": {
+  "g": "Pokémon Néctar de Maçã",
+  "f": "Quando alguns Lechonk aparecem para lamber o néctar doce das costas de Appletun, ele cospe néctar pegajoso neles para afastá-los."
+ },
+ "843": {
+  "g": "Pokémon Cobra de Areia",
+  "f": "As grandes narinas de Silicobra são especializadas em lançar areia, por isso este Pokémon não é muito bom em distinguir cheiros."
+ },
+ "844": {
+  "g": "Pokémon Cobra de Areia",
+  "f": "A areia que expele contém cascalho afiado e pontudo, que na verdade é apenas areia endurecida em formas irregulares pela saliva de Sandaconda."
+ },
+ "845": {
+  "g": "Pokémon Engolidor",
+  "f": "Aprende muito mal, pois usa o mínimo possível de energia no cérebro. Em vez disso, concentra-se em batalhar."
+ },
+ "846": {
+  "g": "Pokémon Investida",
+  "f": "Derruba as presas avançando contra elas com sua mandíbula dura e pontuda. Mas Arrokuda enxerga mal, então essa tática raramente dá certo."
+ },
+ "847": {
+  "g": "Pokémon Espeto",
+  "f": "Nada a mais de 185 km/h e luta ferozmente contra grupos de Finizen por presas."
+ },
+ "848": {
+  "g": "Pokémon Bebê",
+  "f": "Este Pokémon egoísta e carente de atenção armazena veneno e eletricidade em duas bolsas diferentes dentro do corpo."
+ },
+ "849": {
+  "g": "Pokémon Punk",
+  "f": "As descargas elétricas que lança ao dedilhar violentamente as protuberâncias do peito passam facilmente dos 15.000 volts."
+ },
+ "850": {
+  "g": "Pokémon Radiador",
+  "f": "Enrola as presas com seu corpo aquecido, cozinhando-as entre suas voltas. Quando estão bem passadas, devora-as com voracidade até o último pedaço."
+ },
+ "851": {
+  "g": "Pokémon Radiador",
+  "f": "Seu corpo em chamas já é perigoso por si só, mas este Pokémon extremamente hostil também tem presas grandes e muito afiadas."
+ },
+ "852": {
+  "g": "Pokémon Birra",
+  "f": "Seus tentáculos se soltam com facilidade, mas ele não se assusta quando isso acontece, pois sabe que vão crescer de novo. É mais ou menos tão inteligente quanto uma criança de três anos."
+ },
+ "853": {
+  "g": "Pokémon Jiu-Jítsu",
+  "f": "Sobe para a terra em busca de um oponente para testar suas habilidades. Quando a batalha termina, volta para o mar."
+ },
+ "854": {
+  "g": "Pokémon Chá Preto",
+  "f": "Sinistea entra no seu corpo quando você o bebe e então rouba sua vitalidade por dentro. Além disso, tem um gosto horrível."
+ },
+ "855": {
+  "g": "Pokémon Chá Preto",
+  "f": "Estes Pokémon se multiplicam entrando em bules e se despejando no chá que sobrou."
+ },
+ "856": {
+  "g": "Pokémon Calmo",
+  "f": "Sente as emoções de outros seres vivos. Cuidado para não expô-lo a emoções fortes por muito tempo, ou ele ficará exausto."
+ },
+ "857": {
+  "g": "Pokémon Sereno",
+  "f": "Assim que encontra alguém emitindo emoções fortes, este Pokémon o golpeia com suas tranças até deixá-lo atordoado, para silenciá-lo."
+ },
+ "858": {
+  "g": "Pokémon Silencioso",
+  "f": "Cuidado com florestas sem nenhum sinal de vida. Você pode ter entrado no território de Hatterene."
+ },
+ "859": {
+  "g": "Pokémon Astuto",
+  "f": "Vivem em grupos, importunando e pregando peças uns nos outros para aperfeiçoar suas habilidades de travessura."
+ },
+ "860": {
+  "g": "Pokémon Ardiloso",
+  "f": "Este Pokémon absorve emoções negativas e as transforma em energia. É popular entre pessoas que costumam ter pensamentos sombrios."
+ },
+ "861": {
+  "g": "Pokémon Musculoso",
+  "f": "Vive nas profundezas da floresta. Mesmo depois de evoluir para esta forma esplêndida, não desistiu de suas pequenas maldades e travessuras."
+ },
+ "862": {
+  "g": "Pokémon Bloqueio",
+  "f": "Evoluiu depois de passar por inúmeras brigas. Com os braços cruzados, solta um grito capaz de fazer qualquer oponente recuar."
+ },
+ "863": {
+  "g": "Pokémon Viking",
+  "f": "Após muitas batalhas, desenvolveu garras perigosas que se juntam formando adagas quando estendidas."
+ },
+ "864": {
+  "g": "Pokémon Coral",
+  "f": "Cuidado com o corpo ectoplásmico que envolve sua alma. Quem o toca fica rígido como pedra."
+ },
+ "865": {
+  "g": "Pokémon Pato Selvagem",
+  "f": "Depois de desviar ataques com seu escudo de folha resistente, contra-ataca com seu talo de alho-poró afiado. O talo é ao mesmo tempo arma e alimento."
+ },
+ "866": {
+  "g": "Pokémon Comediante",
+  "f": "Seus movimentos engraçados o tornam muito popular. Libera seu poder psíquico pelo desenho em sua barriga."
+ },
+ "867": {
+  "g": "Pokémon Rancor",
+  "f": "Nunca toque em seu corpo sombrio, ou você verá as memórias terríveis por trás da imagem gravada nele."
+ },
+ "868": {
+  "g": "Pokémon Creme",
+  "f": "Quando atacado, investe contra o inimigo e o cobre de creme. Com o inimigo cego ou maravilhado com o sabor delicioso, Milcery foge."
+ },
+ "869": {
+  "g": "Pokémon Creme",
+  "f": "Alcremie tratados com carinho produzem um creme requintado, por isso os Treinadores sempre os criam com muito amor."
+ },
+ "870": {
+  "g": "Pokémon Formação",
+  "f": "Cinco deles são soldados, e um é o comandante. As ordens do comandante são absolutas."
+ },
+ "871": {
+  "g": "Pokémon Ouriço-do-Mar",
+  "f": "Este Pokémon é tão tímido que até roçar em algas o faz descarregar eletricidade de susto. Seus lábios não conduzem eletricidade."
+ },
+ "872": {
+  "g": "Pokémon Minhoca",
+  "f": "Em seus órgãos internos, Snom amplifica o ar gelado que obtém ao comer neve e usa esse ar para criar espinhos parecidos com pingentes de gelo."
+ },
+ "873": {
+  "g": "Pokémon Mariposa Gélida",
+  "f": "Provoca nevascas ao voar com suas enormes asas que emanam frio. Água limpa de neve derretida é sua bebida favorita."
+ },
+ "874": {
+  "g": "Pokémon Pedra Grande",
+  "f": "Este Pokémon passa a vida contemplando o pôr do sol. Caminha tranquilamente por campos gramados com pernas de pedra que pesam mais de 180 kg cada."
+ },
+ "875": {
+  "g": "Pokémon Pinguim",
+  "f": "Se você lamber o gelo que cobre seu rosto, vai notar um gosto levemente salgado. Esta espécie chegou aqui pelas correntes marítimas, vinda de uma terra fria e distante."
+ },
+ "876": {
+  "g": "Pokémon Emoção",
+  "f": "Este Pokémon nunca sai do lado de seu Treinador. Prevê suas ações com seu poder psíquico e cuida de suas necessidades do dia a dia."
+ },
+ "877": {
+  "g": "Pokémon Duas Faces",
+  "f": "Tem um estômago pequeno. Se não comer constantemente as sementes que guarda nos bolsos, fica com fome na hora."
+ },
+ "878": {
+  "g": "Pokémon Pele de Cobre",
+  "f": "Cufant consegue levantar cargas de 5 toneladas. De manhã, entra em cavernas com sua manada em busca do minério de que esses Pokémon se alimentam."
+ },
+ "879": {
+  "g": "Pokémon Pele de Cobre",
+  "f": "Copperajah são Pokémon orgulhosos e rabugentos. Os indivíduos com pele de um verde vibrante conquistam o respeito dos outros de sua espécie."
+ },
+ "880": {
+  "g": "Pokémon Fóssil",
+  "f": "Os músculos poderosos de sua cauda geram eletricidade. Comparada à parte inferior do corpo, a metade superior é pequena demais."
+ },
+ "881": {
+  "g": "Pokémon Fóssil",
+  "f": "Este Pokémon vivia em litorais pré-históricos e conseguia conservar alimentos com o gelo do corpo. Foi extinto por se mover muito devagar."
+ },
+ "882": {
+  "g": "Pokémon Fóssil",
+  "f": "Suas pernas poderosas conseguem correr a mais de 65 km/h, mas este Pokémon só consegue respirar debaixo d'água."
+ },
+ "883": {
+  "g": "Pokémon Fóssil",
+  "f": "A pele de seu rosto é imune a ataques, mas dificuldades para respirar levaram este Pokémon à extinção mesmo assim."
+ },
+ "884": {
+  "g": "Pokémon Liga Metálica",
+  "f": "Seu corpo de metal é resistente, mas tende a reter calor. Ele libera esse calor pelas fendas da cauda."
+ },
+ "885": {
+  "g": "Pokémon Persistente",
+  "f": "Tem o hábito de morder Clauncher, embora não se alimente deles. Dizem que é um comportamento remanescente da época em que Dreepy estava vivo."
+ },
+ "886": {
+  "g": "Pokémon Cuidador",
+  "f": "Este Pokémon acumula energia nos pulmões e depois a dispara. Cuida dos Dreepy e luta ao lado deles até que cresçam."
+ },
+ "887": {
+  "g": "Pokémon Furtivo",
+  "f": "O Dragapult mais rápido do grupo está sempre cercado de Dreepy que querem voar em velocidade supersônica."
+ },
+ "888": {
+  "g": "Pokémon Guerreiro",
+  "f": "Este Pokémon dormiu por muitos anos. Alguns dizem que é a irmã mais velha de Zamazenta; outros dizem que os dois são rivais."
+ },
+ "889": {
+  "g": "Pokémon Guerreiro",
+  "f": "Este Pokémon dormiu por eras na forma de uma estátua. Ficou adormecido por tanto tempo que as pessoas esqueceram que ele existia."
+ },
+ "890": {
+  "g": "Pokémon Gigantesco",
+  "f": "Estava dentro de um meteorito que caiu há 20.000 anos. Parece haver uma ligação entre este Pokémon e o fenômeno Dynamax."
+ },
+ "891": {
+  "g": "Pokémon Wushu",
+  "f": "Se Kubfu puxa o longo pelo branco da cabeça, seu espírito de luta se intensifica e uma força brota das profundezas de sua barriga."
+ },
+ "892": {
+  "g": "Pokémon Wushu",
+  "f": "Habitante das montanhas de uma região distante, este Pokémon corre por penhascos íngremes, treinando as pernas e aprimorando seus golpes."
+ },
+ "893": {
+  "g": "Pokémon Macaco Rebelde",
+  "f": "Quando as vinhas do corpo de Zarude se soltam, viram nutrientes para o solo. Isso ajuda as plantas da floresta a crescer."
+ },
+ "894": {
+  "g": "Pokémon Elétron",
+  "f": "Seu corpo inteiro é formado por um único órgão que gera energia elétrica. Regieleki é capaz de produzir toda a eletricidade de Galar."
+ },
+ "895": {
+  "g": "Pokémon Orbe Dragão",
+  "f": "Seu corpo é composto de energia dracônica cristalizada. Dizem que Regidrago tem os poderes de todos os Pokémon do tipo Dragão."
+ },
+ "896": {
+  "g": "Pokémon Cavalo Selvagem",
+  "f": "Glastrier tem uma força física tremenda, e a máscara de gelo que cobre seu rosto é 100 vezes mais dura que diamante."
+ },
+ "897": {
+  "g": "Pokémon Cavalo Veloz",
+  "f": "Enquanto galopa pela noite, Spectrier absorve a força vital de criaturas adormecidas. Anseia por silêncio e solidão."
+ },
+ "898": {
+  "g": "Pokémon Rei",
+  "f": "Nas lendas, Calyrex é conhecido como um rei que governou Galar em tempos antigos. Tem o poder de curar corações e fazer as plantas brotarem."
+ },
+ "899": {
+  "g": "Pokémon Chifre Grande",
+  "f": "As esferas negras brilham com uma luz misteriosa quando o Pokémon ergue barreiras invisíveis. O pelo que cai de sua barba retém bem o calor e é um material muito útil para roupas de inverno."
+ },
+ "900": {
+  "g": "Pokémon Machado",
+  "f": "Este Pokémon é bruto, rude e violento. Brande seus machados de pedra grandes e pesados para acabar com suas presas."
+ },
+ "901": {
+  "g": "Pokémon Turfa",
+  "f": "Este Ursaluna especial enxerga no escuro com o olho esquerdo e se protege com lama tão dura quanto ferro."
+ },
+ "902": {
+  "g": "Pokémon Peixe Grande",
+  "f": "Consegue saltar com uma força incrível. Partes de seu corpo são tingidas de vermelho pela fúria de seus companheiros caídos."
+ },
+ "903": {
+  "g": "Pokémon Escalada Livre",
+  "f": "Graças ao veneno virulento e à força física impressionante de Sneasler, nenhuma outra espécie conseguiria superá-lo nos planaltos congelados. Prefere a solidão e não forma bandos."
+ },
+ "904": {
+  "g": "Pokémon Feixe de Agulhas",
+  "f": "É feroz e tem pavio curto. As pontas de seus espinhos têm farpas e não saem facilmente depois de perfurar algo."
+ },
+ "905": {
+  "g": "Pokémon Amor e Ódio",
+  "f": "Quando voa até esta terra vindo do outro lado do mar, o inverno rigoroso chega ao fim. Segundo a lenda, o amor deste Pokémon faz brotar nova vida por toda Hisui."
+ },
+ "906": {
+  "g": "Pokémon Gato de Planta",
+  "f": "O aroma doce que seu corpo exala hipnotiza quem está por perto. O aroma fica mais forte quando este Pokémon está ao sol."
+ },
+ "907": {
+  "g": "Pokémon Gato de Planta",
+  "f": "A dureza do pelo de Floragato depende do humor do Pokémon. Quando Floragato está pronto para lutar, seu pelo fica pontudo e afiado como agulhas."
+ },
+ "908": {
+  "g": "Pokémon Mágico",
+  "f": "Com distrações habilidosas, instala nos inimigos bombas de flor cheias de pólen. Meowscarada detona as bombas antes que os inimigos percebam o que está acontecendo."
+ },
+ "909": {
+  "g": "Pokémon Croco de Fogo",
+  "f": "Sua bolsa de chamas é pequena, então está sempre vazando energia. Essa energia sai pelo afundamento no topo da cabeça de Fuecoco e tremula de um lado para o outro."
+ },
+ "910": {
+  "g": "Pokémon Croco de Fogo",
+  "f": "A válvula da bolsa de chamas de Crocalor está intimamente ligada às suas cordas vocais. Este Pokémon solta um grito gutural enquanto cospe chamas para todos os lados."
+ },
+ "911": {
+  "g": "Pokémon Cantor",
+  "f": "O canto suave de Skeledirge acalma a alma de todos que o ouvem. Ele torra os inimigos com chamas de mais de 2.980 °C."
+ },
+ "912": {
+  "g": "Pokémon Patinho",
+  "f": "Suas pernas fortes permitem que nade com facilidade até em rios de correnteza rápida. Gosta de manter tudo arrumado e tende a pensar demais nas coisas."
+ },
+ "913": {
+  "g": "Pokémon Treino",
+  "f": "O esforçado Quaxwell observa pessoas e Pokémon de várias regiões e incorpora os movimentos deles às suas próprias coreografias."
+ },
+ "914": {
+  "g": "Pokémon Dançarino",
+  "f": "Dançando de formas que evocam lugares distantes, este Pokémon hipnotiza todos que o veem. Os floreios de suas penas decorativas de água cortam os inimigos."
+ },
+ "915": {
+  "g": "Pokémon Porco",
+  "f": "Este Pokémon rejeita tudo que não seja a melhor comida. Seu corpo exala um aroma de ervas que os Pokémon do tipo Inseto detestam."
+ },
+ "916": {
+  "g": "Pokémon Porco",
+  "f": "Encanta Pokémon fêmeas com o aroma doce e sedutor que exala de todo o corpo."
+ },
+ "917": {
+  "g": "Pokémon Novelo",
+  "f": "O fio que secreta pela parte traseira é tão forte quanto arame. O segredo da resistência do fio é tema de pesquisas em andamento."
+ },
+ "918": {
+  "g": "Pokémon Armadilha",
+  "f": "Spidops cobre seu território com fios resistentes e pegajosos para armar armadilhas para invasores."
+ },
+ "919": {
+  "g": "Pokémon Gafanhoto",
+  "f": "É muito habilidoso em um estilo de luta no qual usa sua capacidade de salto para desviar de ataques enquanto causa dano aos oponentes."
+ },
+ "920": {
+  "g": "Pokémon Gafanhoto",
+  "f": "Usa seu terceiro par de pernas, normalmente dobrado, quando está no Modo Confronto. Isso sobrecarrega muito o corpo, então não consegue ficar nesse modo por muito tempo."
+ },
+ "921": {
+  "g": "Pokémon Rato",
+  "f": "As almofadinhas das patas são órgãos que descarregam eletricidade. Pawmi dispara eletricidade pelas patas dianteiras enquanto se equilibra desajeitado nas patas traseiras."
+ },
+ "922": {
+  "g": "Pokémon Rato",
+  "f": "Pawmo usa uma técnica de luta única, na qual golpeia os inimigos com as patas dianteiras e, ao mesmo tempo, os eletrocuta com as almofadinhas das patas."
+ },
+ "923": {
+  "g": "Pokémon Mão na Massa",
+  "f": "O pelo fofo de Pawmot funciona como uma bateria. Consegue armazenar a mesma quantidade de eletricidade que um carro elétrico."
+ },
+ "924": {
+  "g": "Pokémon Casal",
+  "f": "A dupla fica sempre junta, não importa o que aconteça. Divide toda comida que encontra exatamente ao meio e come junta."
+ },
+ "925": {
+  "g": "Pokémon Família",
+  "f": "O pequenino simplesmente apareceu um dia. Todos vivem juntos como uma família, mas a relação entre os três ainda não é clara."
+ },
+ "926": {
+  "g": "Pokémon Filhote",
+  "f": "O fermento no hálito de Fidough é útil na cozinha, por isso este Pokémon é protegido pelas pessoas desde tempos antigos."
+ },
+ "927": {
+  "g": "Pokémon Cão",
+  "f": "A superfície da pele deste Pokémon endurece quando exposta a calor intenso, e seu corpo tem um aroma apetitoso."
+ },
+ "928": {
+  "g": "Pokémon Azeitona",
+  "f": "Este Pokémon converte nutrientes em óleo, que armazena no fruto da cabeça. Consegue ficar facilmente uma semana inteira sem comer nem beber."
+ },
+ "929": {
+  "g": "Pokémon Azeitona",
+  "f": "Toma sol à vontade até os frutos da cabeça amadurecerem. Depois disso, Dolliv deixa os povoados humanos e parte em viagem."
+ },
+ "930": {
+  "g": "Pokémon Azeitona",
+  "f": "Este Pokémon afasta os inimigos lançando neles seu óleo rico e aromático com força suficiente para despedaçar uma rocha."
+ },
+ "931": {
+  "g": "Pokémon Papagaio",
+  "f": "Os bandos de penas verdes são os que têm mais influência. Quando saem em busca de comida de manhã e à tarde, fazem muito barulho."
+ },
+ "932": {
+  "g": "Pokémon Sal-Gema",
+  "f": "O chão raspa seu corpo enquanto se desloca, fazendo-o deixar sal pelo caminho. O sal é criado e reposto constantemente dentro do corpo de Nacli."
+ },
+ "933": {
+  "g": "Pokémon Sal-Gema",
+  "f": "Comprime sal-gema dentro do corpo e dispara pelotas de sal endurecido com força suficiente para perfurar uma chapa de ferro."
+ },
+ "934": {
+  "g": "Pokémon Sal-Gema",
+  "f": "Muitos Pokémon se reúnem ao redor de Garganacl na esperança de lamber seu sal rico em minerais."
+ },
+ "935": {
+  "g": "Pokémon Criança de Fogo",
+  "f": "Seu poder de fogo aumenta quando luta, passando de 980 °C. Gosta de Berries ricas em gordura."
+ },
+ "936": {
+  "g": "Pokémon Guerreiro de Fogo",
+  "f": "Este Pokémon se veste com uma armadura fortalecida por energia psíquica e de fogo, e dispara bolas de fogo ardentes."
+ },
+ "937": {
+  "g": "Pokémon Lâminas de Fogo",
+  "f": "Uma velha armadura impregnada de rancor causou a evolução deste Pokémon. Ceruledge corta os inimigos em pedaços sem piedade."
+ },
+ "938": {
+  "g": "Pokémon Eletrogirino",
+  "f": "Flutua usando a eletricidade armazenada no corpo. Quando há nuvens de tempestade por perto, Tadbulb flutua mais alto."
+ },
+ "939": {
+  "g": "Pokémon Eletrossapo",
+  "f": "O que parecem ser olhos são, na verdade, órgãos que descarregam a eletricidade gerada pelo dínamo do umbigo de Bellibolt."
+ },
+ "940": {
+  "g": "Pokémon Petrel",
+  "f": "Estes Pokémon fazem ninhos em penhascos costeiros. Os ninhos têm uma textura estranha e crocante, e são uma iguaria popular."
+ },
+ "941": {
+  "g": "Pokémon Fragata",
+  "f": "Usa a bolsa da garganta para armazenar a eletricidade gerada pelas asas. Quase não há óleo em suas penas, por isso nada mal."
+ },
+ "942": {
+  "g": "Pokémon Malandro",
+  "f": "Sua mandíbula e presas bem desenvolvidas são fortes o bastante para triturar rochas, e sua gordura espessa é uma excelente defesa."
+ },
+ "943": {
+  "g": "Pokémon Chefe",
+  "f": "Mabosstiff adora brincar com crianças. Embora costume ser gentil, assume uma aparência intimidadora quando protege sua família."
+ },
+ "944": {
+  "g": "Pokémon Rato Tóxico",
+  "f": "Para manter inimigos longe de seu território, pinta marcas ao redor do ninho com um líquido venenoso de odor acre."
+ },
+ "945": {
+  "g": "Pokémon Macaco Tóxico",
+  "f": "Cada Grafaiai pinta seu próprio padrão individual e repete esse mesmo padrão inúmeras vezes ao longo da vida."
+ },
+ "946": {
+  "g": "Pokémon Planta Rolante",
+  "f": "Nem mesmo Bramblin sabe para onde vai enquanto rola pela natureza selvagem, levado pelo vento. Detesta ficar molhado."
+ },
+ "947": {
+  "g": "Pokémon Planta Rolante",
+  "f": "Brambleghast vagueia por regiões áridas. Em raras ocasiões, surtos em massa destes Pokémon chegam a soterrar uma cidade inteira."
+ },
+ "948": {
+  "g": "Pokémon Orelha-de-Pau",
+  "f": "Embora se pareça com Tentacool, Toedscool é uma espécie completamente diferente. Suas pernas podem ser finas, mas ele corre a 50 km/h."
+ },
+ "949": {
+  "g": "Pokémon Orelha-de-Pau",
+  "f": "Enrola seus 10 tentáculos ao redor das presas e suga seus nutrientes, causando-lhes dor. As dobras na borda de sua cabeça são uma iguaria popular."
+ },
+ "950": {
+  "g": "Pokémon Emboscada",
+  "f": "Este Pokémon vive em penhascos íngremes. Desvia de lado dos ataques dos oponentes e então avança com as garras contra seus pontos fracos."
+ },
+ "951": {
+  "g": "Pokémon Pimenta",
+  "f": "Pratos tradicionais de Paldea podem ser extremamente picantes porque levam entre os ingredientes os dentes da frente que Capsakid perde."
+ },
+ "952": {
+  "g": "Pokémon Pimenta",
+  "f": "A cabeça verde ficou feroz por causa das substâncias picantes que estimulam seu cérebro. Quando começa a causar destruição, não há como pará-lo."
+ },
+ "953": {
+  "g": "Pokémon Rolador",
+  "f": "Rola sua bola de lama enquanto a energia necessária para evoluir amadurece. Com o tempo, chega a hora de evoluir."
+ },
+ "954": {
+  "g": "Pokémon Rolador",
+  "f": "Um filhote dorme dentro da bola. Rabsca rola a bola suavemente com as pernas para garantir que o filhote durma confortável."
+ },
+ "955": {
+  "g": "Pokémon Babado",
+  "f": "Passa o tempo correndo por terras áridas. Se alguém roubar suas amadas Berries, persegue o ladrão e se vinga."
+ },
+ "956": {
+  "g": "Pokémon Avestruz",
+  "f": "Emite poder psíquico pelos espaços entre seus babados multicoloridos e corre a mais de 190 km/h."
+ },
+ "957": {
+  "g": "Pokémon Ferreiro",
+  "f": "Este Pokémon martela restos de ferro para fazer um martelo. Refaz o martelo várias vezes até ficar satisfeito com o resultado."
+ },
+ "958": {
+  "g": "Pokémon Martelo",
+  "f": "Estes Pokémon fazem suas casas em pilhas de sucata. Testam a resistência dos martelos uns dos outros batendo-os entre si."
+ },
+ "959": {
+  "g": "Pokémon Martelo",
+  "f": "O martelo passa de 100 kg, mas Tinkaton o gira com facilidade enquanto rouba o que quiser e leva o saque para casa."
+ },
+ "960": {
+  "g": "Pokémon Enguia-de-Jardim",
+  "f": "Embora se pareça com Diglett, Wiglett é uma espécie totalmente diferente. A semelhança parece ser um resultado casual da adaptação ao ambiente."
+ },
+ "961": {
+  "g": "Pokémon Enguia-de-Jardim",
+  "f": "Um tipo de Pokémon peixe, Wugtrio já foi considerado uma forma regional de Dugtrio."
+ },
+ "962": {
+  "g": "Pokémon Lança-Itens",
+  "f": "Bombirdier usa o avental do peito para embrulhar comida, que leva de volta ao ninho. Gosta de soltar coisas que fazem barulho alto."
+ },
+ "963": {
+  "g": "Pokémon Golfinho",
+  "f": "Seu anel de água é feito de água do mar misturada a um fluido pegajoso que Finizen secreta pelo espiráculo."
+ },
+ "964": {
+  "g": "Pokémon Golfinho",
+  "f": "Suas capacidades físicas não são diferentes das de um Finizen, mas, quando seus aliados estão em perigo, ele se transforma e se fortalece."
+ },
+ "965": {
+  "g": "Pokémon Monocilindro",
+  "f": "A parte de aço é o verdadeiro corpo de Varoom. Este Pokémon se agarra a rochas e converte os minerais nelas em energia para suas atividades."
+ },
+ "966": {
+  "g": "Pokémon Multicilindro",
+  "f": "Revavroom ameaça os outros de forma cruel com o ronco de seu escapamento. Põe a língua para fora da boca cilíndrica e borrifa fluidos tóxicos."
+ },
+ "967": {
+  "g": "Pokémon Montaria",
+  "f": "Consegue correr a mais de 110 km/h carregando um humano. O calor do corpo do cavaleiro aquece as costas de Cyclizar e anima o Pokémon."
+ },
+ "968": {
+  "g": "Pokémon Minhoca",
+  "f": "Este Pokémon vive em desertos áridos. Mantém seu corpo de metal consumindo ferro do solo."
+ },
+ "969": {
+  "g": "Pokémon Minério",
+  "f": "Os cristais minerais tóxicos de Glimmet parecem pétalas de flor. Este Pokémon espalha pó venenoso como pólen para se proteger."
+ },
+ "970": {
+  "g": "Pokémon Minério",
+  "f": "As pétalas de Glimmora são feitas de energia venenosa cristalizada. Recentemente ficou evidente que essas pétalas se parecem com Joias Tera."
+ },
+ "971": {
+  "g": "Pokémon Cão Fantasma",
+  "f": "Este Pokémon amigável não gosta de ficar sozinho. Dê a ele a mínima atenção e ele vai seguir você para sempre."
+ },
+ "972": {
+  "g": "Pokémon Cão Fantasma",
+  "f": "Um Pokémon pranteado com amor renasceu como Houndstone. Ele não gosta que ninguém toque na protuberância do topo de sua cabeça."
+ },
+ "973": {
+  "g": "Pokémon Sincronia",
+  "f": "Graças a um comportamento conhecido como \"sincronização\", um bando inteiro destes Pokémon consegue atacar ao mesmo tempo em perfeita harmonia."
+ },
+ "974": {
+  "g": "Pokémon Baleia Terrestre",
+  "f": "Vive em regiões gélidas em grupos de cerca de cinco indivíduos. Adora os minerais encontrados na neve e no gelo."
+ },
+ "975": {
+  "g": "Pokémon Baleia Terrestre",
+  "f": "Energia de gelo se acumula no chifre da mandíbula superior, fazendo-o atingir temperaturas criogênicas que congelam tudo ao redor."
+ },
+ "976": {
+  "g": "Pokémon Descarte",
+  "f": "Veluza tem excelente capacidade de regeneração. Descarta a carne excedente do corpo para ganhar agilidade e então avança contra a presa."
+ },
+ "977": {
+  "g": "Pokémon Bagre Grande",
+  "f": "Trata Tatsugiri como seu chefe e o segue com lealdade. Embora poderoso, Dondozo aparentemente não é muito inteligente."
+ },
+ "978": {
+  "g": "Pokémon Mimetismo",
+  "f": "Tatsugiri é um Pokémon extremamente astuto. Finge fraqueza para atrair presas e então ordena que seu parceiro ataque."
+ },
+ "979": {
+  "g": "Pokémon Macaco Furioso",
+  "f": "Imbui os punhos com o poder da fúria que guardava escondida no coração. Oponentes atingidos por esses punhos são abalados até o âmago."
+ },
+ "980": {
+  "g": "Pokémon Peixe Espinhoso",
+  "f": "Vive no fundo de lagoas e pântanos. Carrega Wooper nas costas e os transporta pela água de uma margem à outra."
+ },
+ "981": {
+  "g": "Pokémon Pescoço Longo",
+  "f": "A cabeça endurecida da cauda protege a cabeça do corpo principal enquanto Farigiraf gira o longo pescoço para dar cabeçadas nos inimigos."
+ },
+ "982": {
+  "g": "Pokémon Cobra Terrestre",
+  "f": "Expulsa os inimigos do ninho aspirando ar suficiente para encher seus pulmões longos e estreitos e depois soltando esse ar em uma rajada intensa."
+ },
+ "983": {
+  "g": "Pokémon Grande Lâmina",
+  "f": "Embora comande um exército enorme em batalha, não é bom em elaborar estratégias complexas. Apenas usa força bruta para continuar avançando."
+ },
+ "984": {
+  "g": "Pokémon Paradoxo",
+  "f": "Esta criatura se parece com um Pokémon misterioso que, segundo uma revista paranormal, vive desde tempos antigos."
+ },
+ "985": {
+  "g": "Pokémon Paradoxo",
+  "f": "Parece-se com um Pokémon misterioso descrito em uma revista paranormal como um Jigglypuff de um bilhão de anos atrás."
+ },
+ "986": {
+  "g": "Pokémon Paradoxo",
+  "f": "Tem uma leve semelhança com um Pokémon descrito em uma revista duvidosa como um cruzamento entre dinossauro e cogumelo."
+ },
+ "987": {
+  "g": "Pokémon Paradoxo",
+  "f": "Tem características semelhantes às de um pterossauro fantasmagórico mostrado em uma revista paranormal, mas os dois têm pouco mais em comum."
+ },
+ "988": {
+  "g": "Pokémon Paradoxo",
+  "f": "Este Pokémon lembra um pouco uma forma antiga de Volcarona apresentada em uma revista duvidosa."
+ },
+ "989": {
+  "g": "Pokémon Paradoxo",
+  "f": "Lembra levemente um Magneton que viveu por 10.000 anos e apareceu em um artigo de uma revista paranormal."
+ },
+ "990": {
+  "g": "Pokémon Paradoxo",
+  "f": "Avistamentos deste Pokémon ocorreram nos últimos anos. Ele se parece com um objeto misterioso descrito em um antigo diário de expedição."
+ },
+ "991": {
+  "g": "Pokémon Paradoxo",
+  "f": "Parece-se com um objeto misterioso mencionado em um livro antigo. Há apenas dois avistamentos registrados deste Pokémon."
+ },
+ "992": {
+  "g": "Pokémon Paradoxo",
+  "f": "Este Pokémon tem muitas semelhanças com Iron Hands, um objeto mencionado em um certo diário de expedição."
+ },
+ "993": {
+  "g": "Pokémon Paradoxo",
+  "f": "É possível que Iron Jugulis, um objeto descrito em um livro antigo, seja na verdade este Pokémon."
+ },
+ "994": {
+  "g": "Pokémon Paradoxo",
+  "f": "Não há registros de captura desta espécie. Faltam dados, mas as características do Pokémon correspondem às de um objeto descrito em um livro antigo."
+ },
+ "995": {
+  "g": "Pokémon Paradoxo",
+  "f": "Algumas de suas características marcantes correspondem às de um objeto chamado Iron Thorns em um certo diário de expedição."
+ },
+ "996": {
+  "g": "Pokémon Barbatana de Gelo",
+  "f": "Este Pokémon vive em florestas e áreas rochosas. Usando o poder de sua barbatana dorsal, resfria o interior do ninho como uma geladeira."
+ },
+ "997": {
+  "g": "Pokémon Barbatana de Gelo",
+  "f": "Ataca com a lâmina de sua barbatana dorsal congelada dando uma cambalhota para a frente no ar. As costas e pernas fortes de Arctibax permitem que execute essa técnica."
+ },
+ "998": {
+  "g": "Pokémon Dragão de Gelo",
+  "f": "Lança-se à batalha virando de cabeça para baixo e expelindo ar gélido pela boca. Acaba com os oponentes usando sua lâmina dorsal."
+ },
+ "999": {
+  "g": "Pokémon Baú de Moedas",
+  "f": "Vive dentro de um velho baú de tesouro. Às vezes acaba esquecido em cantos de lojas, pois ninguém percebe que é, na verdade, um Pokémon."
+ },
+ "1000": {
+  "g": "Pokémon Entidade de Moedas",
+  "f": "Tem um corpo robusto formado por moedas empilhadas. Gholdengo domina os inimigos disparando moeda após moeda em rápida sucessão."
+ },
+ "1001": {
+  "g": "Pokémon Calamidade",
+  "f": "Drena a força vital da vegetação, fazendo florestas próximas murcharem instantaneamente e campos se tornarem estéreis."
+ },
+ "1002": {
+  "g": "Pokémon Calamidade",
+  "f": "O ódio daqueles que pereceram pela espada há muito tempo se revestiu de neve e se tornou um Pokémon."
+ },
+ "1003": {
+  "g": "Pokémon Calamidade",
+  "f": "Baixa lentamente sua cabeça extremamente pesada até o chão, rachando a terra com enormes fendas de mais de 50 metros de profundidade."
+ },
+ "1004": {
+  "g": "Pokémon Calamidade",
+  "f": "A inveja acumulada em contas curvas que provocaram vários conflitos se revestiu de fogo e se tornou um Pokémon."
+ },
+ "1005": {
+  "g": "Pokémon Paradoxo",
+  "f": "Segundo um artigo de uma revista duvidosa, este Pokémon tem alguma ligação com um fenômeno que ocorre em uma certa região."
+ },
+ "1006": {
+  "g": "Pokémon Paradoxo",
+  "f": "É possível que este seja o objeto listado como Iron Valiant em um certo diário de expedição."
+ },
+ "1007": {
+  "g": "Pokémon Paradoxo",
+  "f": "Este Pokémon se parece com Cyclizar, mas é muito mais robusto e feroz. Nada se sabe sobre sua ecologia ou outras características."
+ },
+ "1008": {
+  "g": "Pokémon Paradoxo",
+  "f": "Este parece ser a Serpente de Ferro mencionada em um livro antigo. Dizem que a Serpente de Ferro transformou a terra em cinzas com seus raios."
+ },
+ "1009": {
+  "g": "Pokémon Paradoxo",
+  "f": "Parece-se com uma ilustração publicada em uma revista paranormal, que seria a representação de um Suicune superantigo."
+ },
+ "1010": {
+  "g": "Pokémon Paradoxo",
+  "f": "Segundo os poucos relatos de testemunhas que existem, usou suas lâminas brilhantes para fatiar em tiras árvores grandes e rochas."
+ },
+ "1011": {
+  "g": "Pokémon Maçã do Amor",
+  "f": "A cabeça que fica para fora pertence à serpe dianteira, e a cauda pertence à serpe central. As duas dividem uma maçã e se ajudam."
+ },
+ "1012": {
+  "g": "Pokémon Matcha",
+  "f": "Poltchageist parece uma forma regional de Sinistea, mas recentemente se descobriu que os dois Pokémon não têm nenhuma relação."
+ },
+ "1013": {
+  "g": "Pokémon Matcha",
+  "f": "Prefere lugares frescos e escuros, como o fundo de uma prateleira ou o espaço sob o assoalho de uma casa. Vagueia em busca de presas depois do pôr do sol."
+ },
+ "1014": {
+  "g": "Pokémon Vassalo",
+  "f": "Okidogi é um brigão de pavio curto. Consegue pulverizar qualquer coisa girando a corrente do pescoço."
+ },
+ "1015": {
+  "g": "Pokémon Vassalo",
+  "f": "Munkidori fica em um lugar seguro enquanto brinca com os inimigos, usando psicocinese para causar tontura intensa."
+ },
+ "1016": {
+  "g": "Pokémon Vassalo",
+  "f": "Fezandipiti bate suas asas lustrosas para espalhar feromônios que cativam pessoas e Pokémon."
+ },
+ "1017": {
+  "g": "Pokémon Máscara",
+  "f": "Este Pokémon adora travessuras e é cheio de curiosidade. Luta extraindo a energia de tipo contida em suas máscaras."
+ },
+ "1018": {
+  "g": "Pokémon Liga Metálica",
+  "f": "Cava buracos nas montanhas em busca de comida. É tão resistente que nem um desabamento o abala."
+ },
+ "1019": {
+  "g": "Pokémon Hidra de Maçã",
+  "f": "Estas serpes caprichosas se uniram. Nas raras ocasiões em que seus humores se alinham, seu verdadeiro poder é liberado."
+ },
+ "1020": {
+  "g": "Pokémon Paradoxo",
+  "f": "Parece-se com um Pokémon sinistro mostrado certa vez em uma revista paranormal. Dizia-se que aquele Pokémon era um Entei regenerado a partir de um fóssil."
+ },
+ "1021": {
+  "g": "Pokémon Paradoxo",
+  "f": "Lembra um Pokémon que virou assunto por um curto período depois que uma revista paranormal o apresentou como ancestral de Raikou."
+ },
+ "1022": {
+  "g": "Pokémon Paradoxo",
+  "f": "Recebeu o nome de um objeto misterioso registrado em um livro antigo. Seu corpo parece ser metálico."
+ },
+ "1023": {
+  "g": "Pokémon Paradoxo",
+  "f": "Supostamente houve um incidente em que lançou lâminas brilhantes que cortaram em pedaços tudo ao seu redor. Pouco mais se sabe sobre ele."
+ },
+ "1024": {
+  "g": "Pokémon Tera",
+  "f": "Acredita-se que este Pokémon vivia na antiga Paldea até ser pego por movimentos sísmicos e entrar em extinção."
+ },
+ "1025": {
+  "g": "Pokémon Subjugação",
+  "f": "Sua carapaça em forma de pêssego serve para armazenar um veneno potente. Ele faz mochi venenosos e os serve a pessoas e Pokémon."
+ }
+}

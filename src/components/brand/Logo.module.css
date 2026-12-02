@@ -1,0 +1,73 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mascot {
+  flex-shrink: 0;
+  transform: rotate(-8deg);
+  margin-right: -2px;
+}
+
+.word {
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  /* Sticker outline + soft drop shadow */
+  -webkit-text-stroke: 6px #fff;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 rgb(90 63 176 / 0.12)) drop-shadow(0 6px 10px rgb(90 63 176 / 0.12));
+}
+
+.poke {
+  color: var(--primary-strong);
+}
+
+.daily {
+  color: var(--accent);
+  margin-left: 1px;
+}
+
+.letter {
+  display: inline-block;
+  /* Alternate small rotations/offsets for a hand-placed, bouncy feel. */
+  --tilt: calc((mod(var(--i), 2) * 2 - 1) * 4deg);
+  --lift: calc((mod(var(--i), 3) - 1) * 2px);
+  transform: translateY(var(--lift)) rotate(var(--tilt));
+  animation: pop 520ms var(--ease-bounce) calc(var(--i) * 45ms) both;
+}
+
+/* Fallback when CSS mod() is unsupported: alternate via nth-child */
+@supports not (width: calc(mod(3, 2) * 1px)) {
+  .letter {
+    transform: rotate(-4deg);
+  }
+  .letter:nth-child(even) {
+    transform: translateY(-2px) rotate(4deg);
+  }
+}
+
+.logo:hover .letter,
+.logo:active .letter {
+  animation: wave 700ms var(--ease-out) calc(var(--i) * 40ms);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+  }
+}
+
+@keyframes wave {
+  40% {
+    transform: translateY(-6px) rotate(0deg);
+  }
+}

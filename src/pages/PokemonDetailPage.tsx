@@ -1,0 +1,128 @@
+import { useMemo, type CSSProperties } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { buildCuriosities } from '@/domain/curiosities';
+import { getIndexEntry } from '@/domain/speciesIndex';
+import { TYPE_COLORS } from '@/domain/typeColors';
+import { formatDexNumber } from '@/lib/format';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { Card, Skeleton } from '@/components/ui/primitives';
+import { EmptyState, ErrorState } from '@/components/ui/states';
+import { ArrowLeftIcon } from '@/components/ui/icons';
+import { CuteIcon } from '@/components/ui/CuteIcon';
+import { PokemonArtwork } from '@/features/pokemon/PokemonArtwork';
+import { RarityBadge, TypeBadges } from '@/features/pokemon/badges';
+import { CuriosityList, FlavorTextCard, QuickFacts } from '@/features/pokemon/InfoCards';
+import { StatBars } from '@/features/pokemon/StatBars';
+import { usePokemon, useSpecies } from '@/features/pokemon/queries';
+import styles from './PokemonDetailPage.module.css';
+
+/**
+ * First version of the detail page. Abilities, moves, evolution chain and
+ * per-game Pokédex entries arrive in Stage 5.
+ */
+export function PokemonDetailPage() {
+  const params = useParams();
+  const navigate = useNavigate();
+  const id = Number(params.id);
+  const valid = Number.isInteger(id) && getIndexEntry(id) !== undefined;
+
+  const pokemon = usePokemon(valid ? id : undefined);
+  const species = useSpecies(valid ? id : undefined);
+  const curiosities = useMemo(
+    () => (pokemon.data && species.data ? buildCuriosities(pokemon.data, species.data) : []),
+    [pokemon.data, species.data],
+  );
+
+  const back = (
+    <button
+      type="button"
+      className={styles.back}
+      onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
+      aria-label="Voltar"
+    >
+      <ArrowLeftIcon width={20} height={20} />
+    </button>
+  );
+
+  if (!valid) {
+    return (
+      <>
+        <PageHeader leading={back} title="Ops!" />
+        <EmptyState icon="search" title="Pokémon não encontrado">
+          Esse número não existe na Pokédex.
+        </EmptyState>
+      </>
+    );
+  }
+
+  const error = pokemon.error ?? species.error;
+  if (error) {
+    return (
+      <>
+        <PageHeader leading={back} title={formatDexNumber(id)} />
+        <ErrorState
+          error={error}
+          onRetry={() => {
+            void pokemon.refetch();
+            void species.refetch();
+          }}
+        />
+      </>
+    );
+  }
+
+  if (!pokemon.data || !species.data) {
+    return (
+      <>
+        <PageHeader leading={back} title={formatDexNumber(id)} />
+        <div className={styles.loading} aria-busy="true">
+          <Skeleton width="100%" height={280} radius={34} />
+          <Skeleton width="100%" height={90} radius={18} />
+          <Skeleton width="100%" height={220} radius={26} />
+        </div>
+      </>
+    );
+  }
+
+  const p = pokemon.data;
+  const s = species.data;
+  const colors = TYPE_COLORS[p.types[0] ?? 'normal'];
+
+  return (
+    <>
+      <PageHeader leading={back} eyebrow={formatDexNumber(p.id)} title={p.displayName} />
+      <div className={styles.stack}>
+        <section
+          className={styles.hero}
+          style={{ '--tint-bg': colors.bg, '--tint-glow': colors.glow } as CSSProperties}
+        >
+          <div className={styles.art}>
+            <PokemonArtwork pokemon={p} />
+          </div>
+          {s.category && (
+            <p className={styles.category} lang={s.category.lang}>
+              {s.category.text}
+            </p>
+          )}
+          <TypeBadges types={p.types} />
+          <RarityBadge captureRate={s.captureRate} legendary={s.legendary} mythical={s.mythical} />
+        </section>
+
+        <QuickFacts pokemon={p} species={s} />
+        <FlavorTextCard text={s.flavorText} />
+
+        <Card>
+          <h3 className={styles.heading}>Atributos base</h3>
+          <StatBars stats={p.stats} />
+        </Card>
+
+        <CuriosityList items={curiosities} />
+
+        <p className={styles.soon}>
+          <CuteIcon name="sparkles" size={18} />
+          Em breve: habilidades, golpes e linha evolutiva.
+        </p>
+      </div>
+    </>
+  );
+}

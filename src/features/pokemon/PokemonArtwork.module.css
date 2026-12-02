@@ -1,0 +1,16 @@
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: var(--image-rendering);
+  user-select: none;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--c-lavender-300);
+  --icon-tint: var(--c-lavender-50);
+}

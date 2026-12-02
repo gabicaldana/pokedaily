@@ -37,3 +37,16 @@ src/
   lib/          random, datas, formatação, textos PT-BR
   styles/       tokens e temas (pastel; pixel em breve)
 ```
+
+## Textos em português (PT-BR)
+
+A PokéAPI quase não tem textos em português. O app usa, nesta ordem:
+
+1. **Textos oficiais em PT-BR do Pokémon GO** (localizado oficialmente no Brasil), extraídos do repositório [PokeMiners/pogo_assets](https://github.com/PokeMiners/pogo_assets): categoria e descrição da Pokédex de 999 espécies.
+2. **Tradução própria** apenas para as espécies que ainda não existem no GO (26, a maioria da 9ª geração), marcadas como tradução no código (`s: "pd"`).
+
+Termos oficiais seguem as mídias brasileiras (ex.: "Poké Bola", "Fruta"). Nomes de golpes e habilidades virão das fontes oficiais (Pokémon GO, glossário oficial usado no TCG/anime) na etapa da ficha completa.
+
+`npm run i18n:build` regenera `src/data/i18n/species-pt-BR.json`.
+
+Textos, nomes e imagens de Pokémon são © Nintendo / Creatures / GAME FREAK / The Pokémon Company / Niantic. Projeto de fã, sem fins comerciais.

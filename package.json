@@ -15,7 +15,7 @@
     "build:index": "tsx scripts/build-species-index.ts",
     "i18n:export": "tsx scripts/export-species-texts.ts",
     "i18n:check": "tsx scripts/export-species-texts.ts --check",
-    "i18n:merge": "tsx scripts/export-species-texts.ts --merge"
+    "i18n:build": "tsx scripts/build-species-pt.ts"
   },
   "dependencies": {
     "@fontsource/fredoka": "^5.1.0",

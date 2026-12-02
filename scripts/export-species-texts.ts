@@ -1,10 +1,11 @@
 /**
  * Exports the English category ("genus") and latest Pokédex entry of every species,
- * so they can be translated into src/data/i18n/species-pt-BR.json.
+ * so gaps in the official PT-BR texts can be translated (scripts/i18n/pt-chunk-*.json).
+ * The final table is built by scripts/build-species-pt.ts (npm run i18n:build).
  *
  * Usage: npm run i18n:export   (requires `npm run build:index` to have populated .cache/)
  * Output: scripts/i18n/species-en.json  — [{ id, name, genus, flavor }]
- * Then:   npm run i18n:check   — reports missing/extra translations.
+ * Check:  npm run i18n:check   — reports missing/extra entries in the final table.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -61,29 +62,7 @@ async function check() {
   if (missing.length || extra.length) process.exit(1);
 }
 
-/** Merges scripts/i18n/pt-chunk-*.json (translator output) into the app's translation table. */
-async function merge() {
-  const { readdir } = await import('node:fs/promises');
-  const files = (await readdir(OUT_DIR)).filter((f) => /^pt-chunk-\d+\.json$/.test(f)).sort();
-  const merged: Record<string, { g: string; f: string }> = {};
-  for (const file of files) {
-    Object.assign(merged, JSON.parse(await readFile(path.join(OUT_DIR, file), 'utf8')));
-  }
-  const sorted = Object.fromEntries(
-    Object.entries(merged).sort(([a], [b]) => Number(a) - Number(b)),
-  );
-  await mkdir(path.dirname(PT_FILE), { recursive: true });
-  await writeFile(PT_FILE, JSON.stringify(sorted));
-  console.log(
-    `Merged ${files.length} chunks (${Object.keys(sorted).length} entries) into ${path.relative(process.cwd(), PT_FILE)}`,
-  );
-}
-
-const mode = process.argv.includes('--check')
-  ? check
-  : process.argv.includes('--merge')
-    ? merge
-    : exportTexts;
+const mode = process.argv.includes('--check') ? check : exportTexts;
 mode().catch((err) => {
   console.error(err);
   process.exit(1);

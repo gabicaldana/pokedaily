@@ -1,73 +1,137 @@
 .logo {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
   text-decoration: none;
-  border-radius: var(--radius-pill);
-  -webkit-tap-highlight-color: transparent;
+  border-radius: var(--radius-md);
 }
 
-.mascot {
+.art {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mark {
   flex-shrink: 0;
-  transform: rotate(-8deg);
-  margin-right: -2px;
+  overflow: visible;
 }
 
 .word {
-  display: inline-flex;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.6rem;
+  font-size: 1.45rem;
   line-height: 1;
-  letter-spacing: -0.01em;
-  /* Sticker outline + soft drop shadow */
-  -webkit-text-stroke: 6px #fff;
-  paint-order: stroke fill;
-  filter: drop-shadow(0 3px 0 rgb(90 63 176 / 0.12)) drop-shadow(0 6px 10px rgb(90 63 176 / 0.12));
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
 }
 
-.poke {
-  color: var(--primary-strong);
+.secondary {
+  color: var(--brand-500);
 }
 
-.daily {
-  color: var(--accent);
-  margin-left: 1px;
+/* ---------- A: sprout ---------- */
+
+.sprout .mark {
+  border-radius: 11px;
+  box-shadow: 0 4px 12px rgb(38 74 52 / 0.16);
 }
 
-.letter {
+.accentHost {
+  position: relative;
   display: inline-block;
-  /* Alternate small rotations/offsets for a hand-placed, bouncy feel. */
-  --tilt: calc((mod(var(--i), 2) * 2 - 1) * 4deg);
-  --lift: calc((mod(var(--i), 3) - 1) * 2px);
-  transform: translateY(var(--lift)) rotate(var(--tilt));
-  animation: pop 520ms var(--ease-bounce) calc(var(--i) * 45ms) both;
 }
 
-/* Fallback when CSS mod() is unsupported: alternate via nth-child */
-@supports not (width: calc(mod(3, 2) * 1px)) {
-  .letter {
-    transform: rotate(-4deg);
+.accentLeaf {
+  position: absolute;
+  width: 0.36em;
+  height: 0.36em;
+  left: 52%;
+  top: -0.2em;
+  transform-origin: 0 100%;
+  animation: sway 3.6s ease-in-out infinite;
+}
+
+.sunDot {
+  animation: glow 3.6s ease-in-out infinite;
+}
+
+/* ---------- B: sun ---------- */
+
+.sun .word {
+  color: var(--brand-700);
+}
+
+.iHost {
+  position: relative;
+  display: inline-block;
+}
+
+.iDot {
+  position: absolute;
+  width: 0.42em;
+  height: 0.42em;
+  left: 50%;
+  top: -0.32em;
+  transform: translateX(-50%);
+}
+
+.rays {
+  transform-origin: 18px 20px;
+  animation: spin 18s linear infinite;
+}
+
+/* ---------- C: seal ---------- */
+
+.seal {
+  gap: 6px;
+  padding: 7px 14px 7px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-500);
+  box-shadow: 0 6px 16px rgb(38 74 52 / 0.18);
+}
+
+.seal .word {
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.seal .secondary {
+  color: var(--highlight-200);
+}
+
+.sealStar {
+  width: 18px;
+  height: 18px;
+  fill: var(--highlight-200);
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
   }
-  .letter:nth-child(even) {
-    transform: translateY(-2px) rotate(4deg);
+  50% {
+    transform: rotate(-14deg);
   }
 }
 
-.logo:hover .letter,
-.logo:active .letter {
-  animation: wave 700ms var(--ease-out) calc(var(--i) * 40ms);
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.6);
+@keyframes glow {
+  50% {
+    opacity: 0.7;
   }
 }
 
-@keyframes wave {
-  40% {
-    transform: translateY(-6px) rotate(0deg);
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    transform: scale(0.8) rotate(20deg);
   }
 }

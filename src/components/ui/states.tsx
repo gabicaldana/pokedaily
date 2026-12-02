@@ -13,11 +13,17 @@ function describeError(error: unknown): { title: string; message: string } {
           message: 'Parece que você está offline. Conecte-se e tente de novo!',
         };
       case 'timeout':
-        return { title: 'Demorou demais…', message: 'A PokéAPI está lenta agora. Tente novamente.' };
+        return {
+          title: 'Demorou demais…',
+          message: 'A PokéAPI está lenta agora. Tente novamente.',
+        };
       case 'not-found':
         return { title: 'Não encontrado', message: 'Esse Pokémon fugiu da Pokédex.' };
       default:
-        return { title: 'Algo deu errado', message: 'A PokéAPI respondeu com um erro. Tente de novo.' };
+        return {
+          title: 'Algo deu errado',
+          message: 'A PokéAPI respondeu com um erro. Tente de novo.',
+        };
     }
   }
   return { title: 'Algo deu errado', message: 'Ocorreu um erro inesperado. Tente novamente.' };

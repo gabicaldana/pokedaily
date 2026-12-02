@@ -8,10 +8,10 @@ import styles from './InfoCards.module.css';
 
 /** Rotating pastel pairs (bubble background / icon tint / icon ink). */
 const BUBBLES = [
-  { bg: 'var(--c-lavender-50)', tint: 'var(--c-lavender-200)', ink: 'var(--c-lavender-700)' },
-  { bg: 'var(--c-pink-100)', tint: 'var(--c-pink-200)', ink: '#a33a6b' },
-  { bg: 'var(--c-blue-100)', tint: 'var(--c-blue-200)', ink: '#2b5c8f' },
-  { bg: '#e9f8f0', tint: 'var(--c-mint-200)', ink: '#2f7a55' },
+  { bg: 'var(--brand-50)', tint: 'var(--brand-200)', ink: 'var(--brand-700)' },
+  { bg: 'var(--highlight-100)', tint: 'var(--highlight-200)', ink: '#80600f' },
+  { bg: 'var(--accent-100)', tint: 'var(--accent-200)', ink: '#256579' },
+  { bg: '#fdf0e6', tint: '#fbd3b5', ink: '#99502a' },
 ];
 
 const bubbleStyle = (i: number) => {

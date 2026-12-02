@@ -35,7 +35,10 @@ describe('mapPokemon', () => {
       ],
       stats: [{ base_stat: 40, stat: res('hp') }],
       abilities: [{ is_hidden: true, slot: 3, ability: res('technician') }],
-      sprites: { front_default: 's.png', other: { 'official-artwork': { front_default: 'a.png' } } },
+      sprites: {
+        front_default: 's.png',
+        other: { 'official-artwork': { front_default: 'a.png' } },
+      },
     };
     const p = mapPokemon(api);
     expect(p.displayName).toBe('Mr. Mime');
@@ -67,7 +70,11 @@ describe('mapSpecies', () => {
       evolution_chain: { url: 'https://pokeapi.co/api/v2/evolution-chain/10/' },
       genera: [{ genus: 'Mouse Pokémon', language: lang('en') }],
       flavor_text_entries: [
-        { flavor_text: 'When several of\nthese POKéMON\fgather...', language: lang('en'), version: res('red') },
+        {
+          flavor_text: 'When several of\nthese POKéMON\fgather...',
+          language: lang('en'),
+          version: res('red'),
+        },
       ],
     };
     const s = mapSpecies(api);

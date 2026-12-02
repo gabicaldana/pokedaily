@@ -43,9 +43,17 @@ export function buildCuriosities(pokemon: Pokemon, species: Species): Curiosity[
   const facts: Curiosity[] = [];
 
   if (species.mythical) {
-    facts.push({ id: 'mythical', icon: 'sparkles', text: 'É um Pokémon mítico, raríssimo de encontrar!' });
+    facts.push({
+      id: 'mythical',
+      icon: 'sparkles',
+      text: 'É um Pokémon mítico, raríssimo de encontrar!',
+    });
   } else if (species.legendary) {
-    facts.push({ id: 'legendary', icon: 'crown', text: 'É um Pokémon lendário, cercado de mistérios.' });
+    facts.push({
+      id: 'legendary',
+      icon: 'crown',
+      text: 'É um Pokémon lendário, cercado de mistérios.',
+    });
   }
 
   if (species.baby) {
@@ -111,7 +119,11 @@ export function buildCuriosities(pokemon: Pokemon, species: Species): Curiosity[
 
   const color = COLOR_LABELS[species.color];
   if (color) {
-    facts.push({ id: 'color', icon: 'palette', text: `Na Pokédex, é classificado como um Pokémon ${color}.` });
+    facts.push({
+      id: 'color',
+      icon: 'palette',
+      text: `Na Pokédex, é classificado como um Pokémon ${color}.`,
+    });
   }
 
   return facts;

@@ -35,7 +35,8 @@ export async function fetchJson<T>(path: string, signal?: AbortSignal): Promise<
   }
 
   if (response.status === 404) throw new PokeApiError('not-found', `Não encontrado: ${url}`, 404);
-  if (!response.ok) throw new PokeApiError('http', `Erro ${response.status} em ${url}`, response.status);
+  if (!response.ok)
+    throw new PokeApiError('http', `Erro ${response.status} em ${url}`, response.status);
 
   try {
     return (await response.json()) as T;

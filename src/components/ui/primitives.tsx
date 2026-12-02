@@ -10,7 +10,12 @@ type CardProps<T extends ElementType> = {
   children: ReactNode;
 } & Omit<ComponentProps<T>, 'as' | 'className' | 'children'>;
 
-export function Card<T extends ElementType = 'section'>({ as, className, children, ...rest }: CardProps<T>) {
+export function Card<T extends ElementType = 'section'>({
+  as,
+  className,
+  children,
+  ...rest
+}: CardProps<T>) {
   const Tag = as ?? 'section';
   return (
     <Tag className={cx(styles.card, className)} {...rest}>
@@ -26,10 +31,16 @@ export function Button({
   className,
   ...rest
 }: ComponentProps<'button'> & { variant?: Variant }) {
-  return <button type="button" className={cx(styles.button, styles[variant], className)} {...rest} />;
+  return (
+    <button type="button" className={cx(styles.button, styles[variant], className)} {...rest} />
+  );
 }
 
-export function ButtonLink({ variant = 'primary', className, ...rest }: LinkProps & { variant?: Variant }) {
+export function ButtonLink({
+  variant = 'primary',
+  className,
+  ...rest
+}: LinkProps & { variant?: Variant }) {
   return <Link className={cx(styles.button, styles[variant], className)} {...rest} />;
 }
 

@@ -41,5 +41,9 @@ export interface ApiPokemonSpecies {
   evolves_from_species: ApiNamedResource | null;
   evolution_chain: { url: string } | null;
   genera: { genus: string; language: ApiNamedResource }[];
-  flavor_text_entries: { flavor_text: string; language: ApiNamedResource; version: ApiNamedResource }[];
+  flavor_text_entries: {
+    flavor_text: string;
+    language: ApiNamedResource;
+    version: ApiNamedResource;
+  }[];
 }

@@ -27,7 +27,10 @@ export function getTodayKey(now: Date = new Date()): string {
 }
 
 /** "2 de dezembro de 2026" */
-export function formatDateKey(key: string, options: Intl.DateTimeFormatOptions = { dateStyle: 'long' }): string {
+export function formatDateKey(
+  key: string,
+  options: Intl.DateTimeFormatOptions = { dateStyle: 'long' },
+): string {
   const [y, m, d] = key.split('-').map(Number) as [number, number, number];
   const text = new Intl.DateTimeFormat('pt-BR', options).format(new Date(y, m - 1, d));
   return text.charAt(0).toUpperCase() + text.slice(1);

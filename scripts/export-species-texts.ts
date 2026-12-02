@@ -28,10 +28,12 @@ async function exportTexts() {
   const rows = [];
   for (const { id, name } of index) {
     const file = path.join(CACHE_DIR, `_pokemon_species_${id}_.json`);
-    if (!existsSync(file)) throw new Error(`Missing cache for species ${id}; run npm run build:index`);
+    if (!existsSync(file))
+      throw new Error(`Missing cache for species ${id}; run npm run build:index`);
     const s = JSON.parse(await readFile(file, 'utf8')) as Species;
     const genus = last(s.genera.filter((g) => g.language.name === 'en'))?.genus ?? '';
-    const flavorRaw = last(s.flavor_text_entries.filter((f) => f.language.name === 'en'))?.flavor_text ?? '';
+    const flavorRaw =
+      last(s.flavor_text_entries.filter((f) => f.language.name === 'en'))?.flavor_text ?? '';
     rows.push({ id, name, genus, flavor: cleanFlavorText(flavorRaw) });
   }
   await mkdir(OUT_DIR, { recursive: true });
@@ -45,8 +47,13 @@ async function check() {
     genus: string;
     flavor: string;
   }[];
-  const pt = JSON.parse(await readFile(PT_FILE, 'utf8')) as Record<string, { g: string; f: string }>;
-  const missing = en.filter((e) => !pt[e.id] || (e.genus && !pt[e.id]!.g) || (e.flavor && !pt[e.id]!.f));
+  const pt = JSON.parse(await readFile(PT_FILE, 'utf8')) as Record<
+    string,
+    { g: string; f: string }
+  >;
+  const missing = en.filter(
+    (e) => !pt[e.id] || (e.genus && !pt[e.id]!.g) || (e.flavor && !pt[e.id]!.f),
+  );
   const extra = Object.keys(pt).filter((id) => !en.some((e) => String(e.id) === id));
   console.log(`Translated: ${en.length - missing.length}/${en.length}`);
   if (missing.length) console.log('Missing ids:', missing.map((m) => m.id).join(', '));
@@ -62,13 +69,21 @@ async function merge() {
   for (const file of files) {
     Object.assign(merged, JSON.parse(await readFile(path.join(OUT_DIR, file), 'utf8')));
   }
-  const sorted = Object.fromEntries(Object.entries(merged).sort(([a], [b]) => Number(a) - Number(b)));
+  const sorted = Object.fromEntries(
+    Object.entries(merged).sort(([a], [b]) => Number(a) - Number(b)),
+  );
   await mkdir(path.dirname(PT_FILE), { recursive: true });
   await writeFile(PT_FILE, JSON.stringify(sorted));
-  console.log(`Merged ${files.length} chunks (${Object.keys(sorted).length} entries) into ${path.relative(process.cwd(), PT_FILE)}`);
+  console.log(
+    `Merged ${files.length} chunks (${Object.keys(sorted).length} entries) into ${path.relative(process.cwd(), PT_FILE)}`,
+  );
 }
 
-const mode = process.argv.includes('--check') ? check : process.argv.includes('--merge') ? merge : exportTexts;
+const mode = process.argv.includes('--check')
+  ? check
+  : process.argv.includes('--merge')
+    ? merge
+    : exportTexts;
 mode().catch((err) => {
   console.error(err);
   process.exit(1);

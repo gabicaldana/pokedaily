@@ -1,11 +1,14 @@
-import { useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import type { Pokemon, Species } from '@/domain/models';
+import { resolveHabitat } from '@/domain/habitat';
 import { TYPE_COLORS } from '@/domain/typeColors';
 import { formatDexNumber } from '@/lib/format';
 import { Button } from '@/components/ui/primitives';
 import { SparkleIcon } from '@/components/ui/icons';
 import { PokemonArtwork } from '@/features/pokemon/PokemonArtwork';
 import { RarityBadge, TypeBadges } from '@/features/pokemon/badges';
+import { HabitatScene } from '@/features/habitat/HabitatScene';
+import { HabitatChips } from '@/features/habitat/HabitatChips';
 import styles from './DailyHero.module.css';
 
 interface Props {
@@ -23,6 +26,10 @@ export function DailyHero({ pokemon, species, revealed, revealing, onReveal }: P
   const [animate, setAnimate] = useState(false);
   const [imageReady, setImageReady] = useState(false);
   const primary = TYPE_COLORS[pokemon.types[0] ?? 'normal'];
+  const habitat = useMemo(
+    () => resolveHabitat(species.habitat, pokemon.types),
+    [species.habitat, pokemon.types],
+  );
 
   const handleReveal = () => {
     setAnimate(true);
@@ -41,12 +48,20 @@ export function DailyHero({ pokemon, species, revealed, revealing, onReveal }: P
       style={tint}
       aria-live="polite"
     >
+      <div className={styles.backdrop}>
+        {revealed && <HabitatScene biome={habitat.biome} className={styles.scene} />}
+      </div>
+
       <div className={styles.stage}>
-        <div className={styles.glow} aria-hidden="true" />
+        {!revealed && <div className={styles.glow} aria-hidden="true" />}
         {animate && (
           <div className={styles.sparkles} aria-hidden="true">
             {SPARKLES.map((i) => (
-              <SparkleIcon key={i} className={styles.sparkle} style={{ '--i': i } as CSSProperties} />
+              <SparkleIcon
+                key={i}
+                className={styles.sparkle}
+                style={{ '--i': i } as CSSProperties}
+              />
             ))}
           </div>
         )}
@@ -74,6 +89,11 @@ export function DailyHero({ pokemon, species, revealed, revealing, onReveal }: P
               captureRate={species.captureRate}
               legendary={species.legendary}
               mythical={species.mythical}
+            />
+            <HabitatChips
+              habitat={habitat}
+              rawHabitat={species.habitat}
+              generation={species.generation}
             />
           </div>
         </div>

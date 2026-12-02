@@ -46,21 +46,21 @@
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 800;
-  background: var(--c-lavender-50);
+  background: var(--brand-50);
   color: var(--text-muted);
   border: var(--border-width) solid var(--border);
 }
 
 .rarity-rare,
 .rarity-very-rare {
-  background: var(--c-blue-100);
+  background: var(--accent-100);
   color: #2b5c8f;
-  border-color: var(--c-blue-200);
+  border-color: var(--accent-200);
 }
 
 .rarity-legendary,
 .rarity-mythical {
-  background: linear-gradient(135deg, var(--c-butter-200), var(--c-pink-100));
+  background: linear-gradient(135deg, var(--highlight-200), var(--highlight-100));
   color: #8a5300;
   border-color: #ffd98a;
 }

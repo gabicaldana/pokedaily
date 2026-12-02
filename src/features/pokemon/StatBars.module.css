@@ -33,7 +33,7 @@
 .track {
   height: 10px;
   border-radius: var(--radius-pill);
-  background: var(--c-lavender-50);
+  background: var(--brand-50);
   overflow: hidden;
 }
 
@@ -45,12 +45,24 @@
   animation: grow 700ms var(--ease-out) both;
 }
 
-.hp { background: #ffb3c6; }
-.attack { background: #ffc8a2; }
-.defense { background: #ffe39f; }
-.special-attack { background: #b9d8ff; }
-.special-defense { background: #bfeccf; }
-.speed { background: #d9c7ff; }
+.hp {
+  background: #ffb3c6;
+}
+.attack {
+  background: #ffc8a2;
+}
+.defense {
+  background: #ffe39f;
+}
+.special-attack {
+  background: #b9d8ff;
+}
+.special-defense {
+  background: #bfeccf;
+}
+.speed {
+  background: #d9c7ff;
+}
 
 .totalRow {
   padding-top: 6px;

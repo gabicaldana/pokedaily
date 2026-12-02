@@ -7,14 +7,27 @@ import type { CSSProperties, ReactNode } from 'react';
 const T = 'var(--icon-tint, #ece4ff)';
 
 const ICONS = {
-  heart: <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z" fill={T} />,
+  heart: (
+    <path
+      d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"
+      fill={T}
+    />
+  ),
   hearts: (
     <>
-      <path d="M10 20s-6.5-4-6.5-8.8A3.7 3.7 0 0 1 10 8.8a3.7 3.7 0 0 1 6.5 2.4C16.5 16 10 20 10 20z" fill={T} />
-      <path d="M17.6 9.4s-3.1-1.9-3.1-4.2a1.8 1.8 0 0 1 3.1-1.1 1.8 1.8 0 0 1 3.1 1.1c0 2.3-3.1 4.2-3.1 4.2z" fill={T} />
+      <path
+        d="M10 20s-6.5-4-6.5-8.8A3.7 3.7 0 0 1 10 8.8a3.7 3.7 0 0 1 6.5 2.4C16.5 16 10 20 10 20z"
+        fill={T}
+      />
+      <path
+        d="M17.6 9.4s-3.1-1.9-3.1-4.2a1.8 1.8 0 0 1 3.1-1.1 1.8 1.8 0 0 1 3.1 1.1c0 2.3-3.1 4.2-3.1 4.2z"
+        fill={T}
+      />
     </>
   ),
-  star: <path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill={T} />,
+  star: (
+    <path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill={T} />
+  ),
   sparkles: (
     <>
       <path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z" fill={T} />
@@ -46,7 +59,15 @@ const ICONS = {
   flower: (
     <>
       {[0, 72, 144, 216, 288].map((deg) => (
-        <ellipse key={deg} cx="12" cy="6.8" rx="3" ry="3.6" fill={T} transform={`rotate(${deg} 12 12)`} />
+        <ellipse
+          key={deg}
+          cx="12"
+          cy="6.8"
+          rx="3"
+          ry="3.6"
+          fill={T}
+          transform={`rotate(${deg} 12 12)`}
+        />
       ))}
       <circle cx="12" cy="12" r="2.3" fill="#fff" />
     </>
@@ -83,7 +104,11 @@ const ICONS = {
     <>
       <rect x="3.5" y="5" width="17" height="15.5" rx="4" fill={T} />
       <path d="M3.5 10h17M8 3v4M16 3v4" />
-      <path d="M12 18s-2.6-1.6-2.6-3.3a1.3 1.3 0 0 1 2.6-.6 1.3 1.3 0 0 1 2.6.6c0 1.7-2.6 3.3-2.6 3.3z" fill="currentColor" stroke="none" />
+      <path
+        d="M12 18s-2.6-1.6-2.6-3.3a1.3 1.3 0 0 1 2.6-.6 1.3 1.3 0 0 1 2.6.6c0 1.7-2.6 3.3-2.6 3.3z"
+        fill="currentColor"
+        stroke="none"
+      />
     </>
   ),
   target: (
@@ -101,7 +126,10 @@ const ICONS = {
   ),
   palette: (
     <>
-      <path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z" fill={T} />
+      <path
+        d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"
+        fill={T}
+      />
       <circle cx="7.5" cy="11.5" r="1.2" fill="currentColor" stroke="none" />
       <circle cx="9.5" cy="7.3" r="1.2" fill="currentColor" stroke="none" />
       <circle cx="14.5" cy="7.3" r="1.2" fill="currentColor" stroke="none" />
@@ -118,7 +146,10 @@ const ICONS = {
   ),
   cloud: (
     <>
-      <path d="M7 18.5a4.2 4.2 0 0 1-.6-8.4 5.7 5.7 0 0 1 11.1 1.3 3.6 3.6 0 0 1-.3 7.1z" fill={T} />
+      <path
+        d="M7 18.5a4.2 4.2 0 0 1-.6-8.4 5.7 5.7 0 0 1 11.1 1.3 3.6 3.6 0 0 1-.3 7.1z"
+        fill={T}
+      />
       <circle cx="10" cy="13.4" r="0.9" fill="currentColor" stroke="none" />
       <circle cx="14" cy="13.4" r="0.9" fill="currentColor" stroke="none" />
       <path d="M10.6 16.3q1.4-1 2.8 0" />
@@ -128,7 +159,11 @@ const ICONS = {
     <>
       <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15.5H6.5A1.5 1.5 0 0 0 5 20z" fill={T} />
       <path d="M5 20a1.5 1.5 0 0 0 1.5 1.5H19" />
-      <path d="M12 13.5s-2.6-1.6-2.6-3.3a1.3 1.3 0 0 1 2.6-.6 1.3 1.3 0 0 1 2.6.6c0 1.7-2.6 3.3-2.6 3.3z" fill="currentColor" stroke="none" />
+      <path
+        d="M12 13.5s-2.6-1.6-2.6-3.3a1.3 1.3 0 0 1 2.6-.6 1.3 1.3 0 0 1 2.6.6c0 1.7-2.6 3.3-2.6 3.3z"
+        fill="currentColor"
+        stroke="none"
+      />
     </>
   ),
   search: (
@@ -139,6 +174,13 @@ const ICONS = {
     </>
   ),
   moon: <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill={T} />,
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="8.5" fill={T} />
+      <path d="M14.8 9.2l-1.6 4-4 1.6 1.6-4z" fill="#fff" />
+      <circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type CuteIconName = keyof typeof ICONS;

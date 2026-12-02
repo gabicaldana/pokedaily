@@ -7,8 +7,8 @@ export function PokedexPage() {
     <>
       <PageHeader title="Minha Pokédex" />
       <EmptyState icon="book" title="Em construção">
-        Em breve você verá aqui todos os Pokémon que já descobriu, poderá marcar capturados e favoritos e
-        acompanhar seu progresso.
+        Em breve você verá aqui todos os Pokémon que já descobriu, poderá marcar capturados e
+        favoritos e acompanhar seu progresso.
       </EmptyState>
     </>
   );

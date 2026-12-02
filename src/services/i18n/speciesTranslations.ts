@@ -23,7 +23,8 @@ const isPortuguese = (lang: string | undefined) => lang?.toLowerCase().startsWit
  * PokéAPI has no official Portuguese text. Falls back silently to the original.
  */
 export async function localizeSpecies(species: Species): Promise<Species> {
-  if (isPortuguese(species.category?.lang) && isPortuguese(species.flavorText?.lang)) return species;
+  if (isPortuguese(species.category?.lang) && isPortuguese(species.flavorText?.lang))
+    return species;
   let t: { g: string; f: string } | undefined;
   try {
     t = (await loadTable())[species.id];

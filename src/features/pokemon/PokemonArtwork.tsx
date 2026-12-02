@@ -19,7 +19,11 @@ export function PokemonArtwork({ pokemon, className, decorative, onLoad }: Props
 
   if (!src) {
     return (
-      <div className={`${styles.placeholder} ${className ?? ''}`} role="img" aria-label="Imagem indisponível">
+      <div
+        className={`${styles.placeholder} ${className ?? ''}`}
+        role="img"
+        aria-label="Imagem indisponível"
+      >
         <CuteIcon name="egg" size={96} />
       </div>
     );

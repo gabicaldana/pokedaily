@@ -30,10 +30,15 @@ export function mulberry32(seed: number): () => number {
 }
 
 /** Picks an item with probability proportional to its weight. Items with weight <= 0 never win. */
-export function weightedPick<T>(items: readonly T[], weight: (item: T) => number, rng: () => number): T {
+export function weightedPick<T>(
+  items: readonly T[],
+  weight: (item: T) => number,
+  rng: () => number,
+): T {
   let total = 0;
   for (const item of items) total += Math.max(0, weight(item));
-  if (items.length === 0 || total <= 0) throw new Error('weightedPick: no items with positive weight');
+  if (items.length === 0 || total <= 0)
+    throw new Error('weightedPick: no items with positive weight');
 
   let target = rng() * total;
   for (const item of items) {

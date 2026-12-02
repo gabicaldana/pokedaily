@@ -53,9 +53,7 @@
 /* ---------- Flavor text ---------- */
 
 .flavor {
-  background:
-    linear-gradient(135deg, var(--c-pink-100), transparent 60%),
-    var(--surface);
+  background: linear-gradient(135deg, var(--brand-100), transparent 60%), var(--surface);
 }
 
 .quote {
@@ -64,7 +62,7 @@
   line-height: 1.6;
   position: relative;
   padding-left: 14px;
-  border-left: 4px solid var(--c-pink-200);
+  border-left: 4px solid var(--brand-200);
 }
 
 .note {

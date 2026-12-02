@@ -44,7 +44,16 @@ interface IndexEntry {
 }
 
 const ROMAN: Record<string, number> = {
-  i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10,
+  i: 1,
+  ii: 2,
+  iii: 3,
+  iv: 4,
+  v: 5,
+  vi: 6,
+  vii: 7,
+  viii: 8,
+  ix: 9,
+  x: 10,
 };
 
 async function getJson<T>(url: string, attempt = 1): Promise<T> {
@@ -66,7 +75,11 @@ async function getJson<T>(url: string, attempt = 1): Promise<T> {
   }
 }
 
-async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+async function mapLimit<T, R>(
+  items: T[],
+  limit: number,
+  fn: (item: T) => Promise<R>,
+): Promise<R[]> {
   const results = new Array<R>(items.length);
   let next = 0;
   let done = 0;
@@ -108,7 +121,11 @@ async function main() {
 
   entries.sort((a, b) => a.id - b.id);
   const invalid = entries.filter((e) => e.captureRate <= 0 || e.types.length === 0);
-  if (invalid.length) console.warn('Entries with suspicious data:', invalid.map((e) => e.name));
+  if (invalid.length)
+    console.warn(
+      'Entries with suspicious data:',
+      invalid.map((e) => e.name),
+    );
 
   await writeFile(OUTPUT, JSON.stringify(entries));
   console.log(`Wrote ${entries.length} entries to ${path.relative(process.cwd(), OUTPUT)}`);

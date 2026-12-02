@@ -4,6 +4,10 @@ import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
   plugins: [react()],
+  server: {
+    // Native fs events occasionally miss rapid successive saves on Windows; polling is reliable.
+    watch: { usePolling: true, interval: 250 },
+  },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

@@ -43,7 +43,10 @@ const RARITY_ICON: Record<RarityTier, CuteIconName> = {
 export function RarityBadge(props: { captureRate: number; legendary: boolean; mythical: boolean }) {
   const tier = rarityTier(props);
   return (
-    <span className={`${styles.rarity} ${styles[`rarity-${tier}`]}`} title={`Taxa de captura: ${props.captureRate}/255`}>
+    <span
+      className={`${styles.rarity} ${styles[`rarity-${tier}`]}`}
+      title={`Taxa de captura: ${props.captureRate}/255`}
+    >
       <CuteIcon name={RARITY_ICON[tier]} size={18} />
       {RARITY_LABELS[tier]}
     </span>

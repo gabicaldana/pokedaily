@@ -44,7 +44,7 @@
 }
 
 .active {
-  background: var(--c-lavender-100);
+  background: var(--brand-100);
   color: var(--primary-strong);
 }
 

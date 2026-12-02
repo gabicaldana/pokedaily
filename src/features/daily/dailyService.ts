@@ -35,7 +35,10 @@ export async function ensureDailyEntry(
   return entry;
 }
 
-export async function markRevealed(storage: AppStorage, entry: HistoryEntry): Promise<HistoryEntry> {
+export async function markRevealed(
+  storage: AppStorage,
+  entry: HistoryEntry,
+): Promise<HistoryEntry> {
   if (entry.revealedAt) return entry;
   const updated: HistoryEntry = { ...entry, revealedAt: new Date().toISOString() };
   await storage.saveHistoryEntry(updated);

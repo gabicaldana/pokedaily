@@ -38,20 +38,20 @@
 .primary {
   background: linear-gradient(135deg, var(--primary), var(--accent));
   color: var(--primary-ink);
-  box-shadow: 0 8px 20px rgb(143 116 224 / 0.35);
+  box-shadow: 0 8px 20px rgb(78 154 102 / 0.35);
 }
 
 .primary:hover {
-  box-shadow: 0 10px 26px rgb(143 116 224 / 0.45);
+  box-shadow: 0 10px 26px rgb(78 154 102 / 0.45);
 }
 
 .soft {
-  background: var(--c-lavender-100);
+  background: var(--brand-100);
   color: var(--primary-strong);
 }
 
 .soft:hover {
-  background: var(--c-lavender-200);
+  background: var(--brand-200);
 }
 
 .ghost {
@@ -62,12 +62,7 @@
 .skeleton {
   display: block;
   border-radius: var(--radius-sm);
-  background: linear-gradient(
-    90deg,
-    var(--c-lavender-50) 0%,
-    var(--c-lavender-100) 40%,
-    var(--c-lavender-50) 80%
-  );
+  background: linear-gradient(90deg, var(--brand-50) 0%, var(--brand-100) 40%, var(--brand-50) 80%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }

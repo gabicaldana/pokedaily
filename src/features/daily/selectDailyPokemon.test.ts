@@ -28,7 +28,11 @@ describe('selectDailyPokemon', () => {
     );
     const byDay = new Set(
       Array.from({ length: 30 }, (_, i) =>
-        selectDailyPokemon({ userId: 'ash', dateKey: `2026-01-${String(i + 1).padStart(2, '0')}`, index: speciesIndex }),
+        selectDailyPokemon({
+          userId: 'ash',
+          dateKey: `2026-01-${String(i + 1).padStart(2, '0')}`,
+          index: speciesIndex,
+        }),
       ),
     );
     expect(byUser.size).toBeGreaterThan(20);
@@ -51,8 +55,15 @@ describe('selectDailyPokemon', () => {
 
   it('skips excluded ids and restarts the cycle when everything was seen', () => {
     const index = [entry(1, 255), entry(2, 255)];
-    expect(selectDailyPokemon({ userId: 'a', dateKey: '2026-12-02', index, excludeIds: new Set([1]) })).toBe(2);
-    const all = selectDailyPokemon({ userId: 'a', dateKey: '2026-12-02', index, excludeIds: new Set([1, 2]) });
+    expect(
+      selectDailyPokemon({ userId: 'a', dateKey: '2026-12-02', index, excludeIds: new Set([1]) }),
+    ).toBe(2);
+    const all = selectDailyPokemon({
+      userId: 'a',
+      dateKey: '2026-12-02',
+      index,
+      excludeIds: new Set([1, 2]),
+    });
     expect([1, 2]).toContain(all);
   });
 });

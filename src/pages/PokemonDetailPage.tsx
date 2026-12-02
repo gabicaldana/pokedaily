@@ -12,6 +12,9 @@ import { CuteIcon } from '@/components/ui/CuteIcon';
 import { PokemonArtwork } from '@/features/pokemon/PokemonArtwork';
 import { RarityBadge, TypeBadges } from '@/features/pokemon/badges';
 import { CuriosityList, FlavorTextCard, QuickFacts } from '@/features/pokemon/InfoCards';
+import { HabitatScene } from '@/features/habitat/HabitatScene';
+import { HabitatChips } from '@/features/habitat/HabitatChips';
+import { resolveHabitat } from '@/domain/habitat';
 import { StatBars } from '@/features/pokemon/StatBars';
 import { usePokemon, useSpecies } from '@/features/pokemon/queries';
 import styles from './PokemonDetailPage.module.css';
@@ -87,6 +90,7 @@ export function PokemonDetailPage() {
   const p = pokemon.data;
   const s = species.data;
   const colors = TYPE_COLORS[p.types[0] ?? 'normal'];
+  const habitat = resolveHabitat(s.habitat, p.types);
 
   return (
     <>
@@ -96,6 +100,9 @@ export function PokemonDetailPage() {
           className={styles.hero}
           style={{ '--tint-bg': colors.bg, '--tint-glow': colors.glow } as CSSProperties}
         >
+          <div className={styles.backdrop}>
+            <HabitatScene biome={habitat.biome} />
+          </div>
           <div className={styles.art}>
             <PokemonArtwork pokemon={p} />
           </div>
@@ -106,6 +113,7 @@ export function PokemonDetailPage() {
           )}
           <TypeBadges types={p.types} />
           <RarityBadge captureRate={s.captureRate} legendary={s.legendary} mythical={s.mythical} />
+          <HabitatChips habitat={habitat} rawHabitat={s.habitat} generation={s.generation} />
         </section>
 
         <QuickFacts pokemon={p} species={s} />

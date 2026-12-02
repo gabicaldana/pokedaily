@@ -5,6 +5,7 @@ import { PokedexPage } from '@/pages/PokedexPage';
 import { HistoryPage } from '@/pages/HistoryPage';
 import { PokemonDetailPage } from '@/pages/PokemonDetailPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { BrandLabPage } from '@/pages/BrandLabPage';
 
 export const router = createBrowserRouter(
   [
@@ -15,6 +16,7 @@ export const router = createBrowserRouter(
         { path: 'pokedex', element: <PokedexPage /> },
         { path: 'historico', element: <HistoryPage /> },
         { path: 'pokemon/:id', element: <PokemonDetailPage /> },
+        ...(import.meta.env.DEV ? [{ path: 'marca', element: <BrandLabPage /> }] : []),
         { path: '*', element: <NotFoundPage /> },
       ],
     },

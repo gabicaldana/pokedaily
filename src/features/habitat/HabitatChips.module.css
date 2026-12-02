@@ -1,0 +1,23 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-50);
+  border: var(--border-width) solid var(--border);
+  color: var(--brand-700);
+  font-size: 0.8rem;
+  font-weight: 700;
+  --icon-tint: var(--brand-200);
+}

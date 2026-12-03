@@ -5,19 +5,12 @@
  * Usage: npm run build:index
  * Responses are cached in .cache/pokeapi so re-runs are fast and polite to the API.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { API, getJson, mapLimit, type NamedResource } from './lib/pokeapi';
 
-const API = 'https://pokeapi.co/api/v2';
-const CACHE_DIR = path.resolve('.cache/pokeapi');
 const OUTPUT = path.resolve('src/data/species-index.json');
 const CONCURRENCY = 8;
-
-interface NamedResource {
-  name: string;
-  url: string;
-}
 
 interface SpeciesResponse {
   id: number;
@@ -56,47 +49,7 @@ const ROMAN: Record<string, number> = {
   x: 10,
 };
 
-async function getJson<T>(url: string, attempt = 1): Promise<T> {
-  const key = url.replace(API, '').replace(/[^a-z0-9]+/gi, '_') + '.json';
-  const cacheFile = path.join(CACHE_DIR, key);
-  if (existsSync(cacheFile)) {
-    return JSON.parse(await readFile(cacheFile, 'utf8')) as T;
-  }
-  try {
-    const res = await fetch(url, { headers: { 'User-Agent': 'pokedaily-index-builder' } });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-    const data = (await res.json()) as T;
-    await writeFile(cacheFile, JSON.stringify(data));
-    return data;
-  } catch (err) {
-    if (attempt >= 4) throw err;
-    await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
-    return getJson<T>(url, attempt + 1);
-  }
-}
-
-async function mapLimit<T, R>(
-  items: T[],
-  limit: number,
-  fn: (item: T) => Promise<R>,
-): Promise<R[]> {
-  const results = new Array<R>(items.length);
-  let next = 0;
-  let done = 0;
-  async function worker() {
-    while (next < items.length) {
-      const i = next++;
-      results[i] = await fn(items[i] as T);
-      done++;
-      if (done % 100 === 0) console.log(`  ${done}/${items.length}`);
-    }
-  }
-  await Promise.all(Array.from({ length: limit }, worker));
-  return results;
-}
-
 async function main() {
-  await mkdir(CACHE_DIR, { recursive: true });
   console.log('Fetching species list...');
   const list = await getJson<{ results: NamedResource[] }>(`${API}/pokemon-species?limit=2000`);
   console.log(`Found ${list.results.length} species. Fetching details...`);

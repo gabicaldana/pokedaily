@@ -1,8 +1,8 @@
-import type { Pokemon, Species } from '@/domain/models';
+import type { EvolutionNode, Pokemon, Species } from '@/domain/models';
 import { localizeSpecies } from '@/services/i18n/speciesTranslations';
 import { fetchJson } from './client';
-import { mapPokemon, mapSpecies } from './mappers';
-import type { ApiPokemon, ApiPokemonSpecies } from './types';
+import { mapEvolutionChain, mapPokemon, mapSpecies } from './mappers';
+import type { ApiEvolutionChain, ApiPokemon, ApiPokemonSpecies } from './types';
 
 export async function getPokemon(id: number, signal?: AbortSignal): Promise<Pokemon> {
   return mapPokemon(await fetchJson<ApiPokemon>(`/pokemon/${id}`, signal));
@@ -11,4 +11,8 @@ export async function getPokemon(id: number, signal?: AbortSignal): Promise<Poke
 export async function getSpecies(id: number, signal?: AbortSignal): Promise<Species> {
   const species = mapSpecies(await fetchJson<ApiPokemonSpecies>(`/pokemon-species/${id}`, signal));
   return localizeSpecies(species);
+}
+
+export async function getEvolutionChain(id: number, signal?: AbortSignal): Promise<EvolutionNode> {
+  return mapEvolutionChain(await fetchJson<ApiEvolutionChain>(`/evolution-chain/${id}`, signal));
 }

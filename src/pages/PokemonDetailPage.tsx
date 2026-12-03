@@ -17,14 +17,16 @@ import { HabitatChips } from '@/features/habitat/HabitatChips';
 import { resolveHabitat } from '@/domain/habitat';
 import { StatBars } from '@/features/pokemon/StatBars';
 import { usePokemon, useSpecies } from '@/features/pokemon/queries';
+import { TypeMatchups } from '@/features/pokemon/details/TypeMatchups';
+import { AbilityList } from '@/features/pokemon/details/AbilityList';
+import { EvolutionChain } from '@/features/pokemon/details/EvolutionChain';
+import { MoveList } from '@/features/pokemon/details/MoveList';
+import { GameEntries } from '@/features/pokemon/details/GameEntries';
 import pastelStyles from './PokemonDetailPage.pastel.module.css';
 import pixelStyles from './PokemonDetailPage.pixel.module.css';
 import { useSkinStyles } from '@/theme/useSkin';
 
-/**
- * First version of the detail page. Abilities, moves, evolution chain and
- * per-game Pokédex entries arrive in Stage 5.
- */
+/** Full Pokémon page: overview, battle data, evolution line, moves and game texts. */
 export function PokemonDetailPage() {
   const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
   const { skin } = useSkin();
@@ -139,12 +141,12 @@ export function PokemonDetailPage() {
           <StatBars stats={p.stats} />
         </Card>
 
+        <TypeMatchups types={p.types} />
+        <AbilityList abilities={p.abilities} />
+        <EvolutionChain chainId={s.evolutionChainId} currentId={p.id} />
+        <MoveList key={p.id} learnset={p.learnset} />
+        <GameEntries entries={s.gameEntries} />
         <CuriosityList items={curiosities} />
-
-        <p className={styles.soon}>
-          <Icon name="sparkles" size={32} />
-          Em breve: habilidades, golpes e linha evolutiva.
-        </p>
       </div>
     </>
   );

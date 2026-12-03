@@ -58,14 +58,3 @@
   font-size: 1.15rem;
   margin-bottom: 14px;
 }
-
-.soon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-align: center;
-  color: var(--text-soft);
-  font-weight: 600;
-  font-size: 0.9rem;
-}

@@ -1,2 +1,5 @@
 dist
 src/data/species-index.json
+.cache
+src/data/moves.json
+src/data/abilities.json

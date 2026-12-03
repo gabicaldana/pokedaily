@@ -1,0 +1,2274 @@
+{
+  "absorb": {
+    "n": "Absorção",
+    "s": "go"
+  },
+  "accelerock": {
+    "n": "Rocha Veloz",
+    "s": "tcgdex"
+  },
+  "acid": {
+    "n": "Ácido",
+    "s": "go"
+  },
+  "acid-spray": {
+    "n": "Spray Ácido",
+    "s": "go"
+  },
+  "acrobatics": {
+    "n": "Acrobático",
+    "s": "go"
+  },
+  "aerial-ace": {
+    "n": "Ás dos Ares",
+    "s": "go"
+  },
+  "aeroblast": {
+    "n": "Explosão Aérea",
+    "s": "go"
+  },
+  "agility": {
+    "n": "Agilidade",
+    "s": "tcgdex"
+  },
+  "air-cutter": {
+    "n": "Cortador de Ar",
+    "s": "go"
+  },
+  "air-slash": {
+    "n": "Golpe de Ar",
+    "s": "go"
+  },
+  "amnesia": {
+    "n": "Amnésia",
+    "s": "tcgdex"
+  },
+  "anchor-shot": {
+    "n": "Tiro de Âncora",
+    "s": "tcgp"
+  },
+  "ancient-power": {
+    "n": "Poder Ancestral",
+    "s": "go"
+  },
+  "aqua-jet": {
+    "n": "Aqua Jato",
+    "s": "go"
+  },
+  "aqua-ring": {
+    "n": "Aqua Arco",
+    "s": "tcgdex"
+  },
+  "aqua-step": {
+    "n": "Passo Aquático",
+    "s": "go"
+  },
+  "aqua-tail": {
+    "n": "Aqua Cauda",
+    "s": "go"
+  },
+  "arm-thrust": {
+    "n": "Golpe de Braço",
+    "s": "tcgdex"
+  },
+  "armor-cannon": {
+    "n": "Canhão de Armadura",
+    "s": "tcgdex"
+  },
+  "aromatherapy": {
+    "n": "Aromaterapia",
+    "s": "tcgdex"
+  },
+  "astonish": {
+    "n": "Abismar",
+    "s": "go"
+  },
+  "astral-barrage": {
+    "n": "Barricada Astral",
+    "s": "tcgdex"
+  },
+  "aura-sphere": {
+    "n": "Aura Esférica",
+    "s": "go"
+  },
+  "aura-wheel": {
+    "n": "Roda de Aura",
+    "s": "go"
+  },
+  "aurora-beam": {
+    "n": "Raio Aurora",
+    "s": "go"
+  },
+  "avalanche": {
+    "n": "Avalanche",
+    "s": "go"
+  },
+  "baby-doll-eyes": {
+    "n": "Olhos Ternos",
+    "s": "tcgdex"
+  },
+  "barrier": {
+    "n": "Barreira",
+    "s": "tcgdex"
+  },
+  "beak-blast": {
+    "n": "Bico Explosivo",
+    "s": "go"
+  },
+  "beat-up": {
+    "n": "Espancar",
+    "s": "tcgdex"
+  },
+  "behemoth-bash": {
+    "n": "Pancada Colossal",
+    "s": "go"
+  },
+  "behemoth-blade": {
+    "n": "Espada Colossal",
+    "s": "go"
+  },
+  "bide": {
+    "n": "Aguardar",
+    "s": "tcgdex"
+  },
+  "bind": {
+    "n": "Ligação",
+    "s": "tcgdex"
+  },
+  "bite": {
+    "n": "Mordida",
+    "s": "go"
+  },
+  "blast-burn": {
+    "n": "Queimadura Explosiva",
+    "s": "go"
+  },
+  "blaze-kick": {
+    "n": "Chute Labareda",
+    "s": "go"
+  },
+  "bleakwind-storm": {
+    "n": "Tempestade Álgida",
+    "s": "go"
+  },
+  "blizzard": {
+    "n": "Nevasca",
+    "s": "go"
+  },
+  "blood-moon": {
+    "n": "Luar de Sangue",
+    "s": "tcgdex"
+  },
+  "body-slam": {
+    "n": "Pancada Corporal",
+    "s": "go"
+  },
+  "bolt-strike": {
+    "n": "Ataque de Raios",
+    "s": "tcgdex"
+  },
+  "bone-club": {
+    "n": "Bastão de Osso",
+    "s": "go"
+  },
+  "bone-rush": {
+    "n": "Fúria de Ossos",
+    "s": "tcgdex"
+  },
+  "bonemerang": {
+    "n": "Ossomerangue",
+    "s": "tcgp"
+  },
+  "boomburst": {
+    "n": "Rajada Explosiva",
+    "s": "go"
+  },
+  "bounce": {
+    "n": "Ricochete",
+    "s": "tcgdex"
+  },
+  "branch-poke": {
+    "n": "Cutucada com Galho",
+    "s": "tcgdex"
+  },
+  "brave-bird": {
+    "n": "Pássaro Bravo",
+    "s": "go"
+  },
+  "breaking-swipe": {
+    "n": "Golpe Deslizante",
+    "s": "go"
+  },
+  "brick-break": {
+    "n": "Quebra-telha",
+    "s": "go"
+  },
+  "brine": {
+    "n": "Salmoura",
+    "s": "go"
+  },
+  "brutal-swing": {
+    "n": "Balanço Violento",
+    "s": "go"
+  },
+  "bubble": {
+    "n": "Bolha",
+    "s": "go"
+  },
+  "bubble-beam": {
+    "n": "Jato de Bolhas",
+    "s": "go"
+  },
+  "bug-bite": {
+    "n": "Picada",
+    "s": "go"
+  },
+  "bug-buzz": {
+    "n": "Zumbido de Inseto",
+    "s": "go"
+  },
+  "bulldoze": {
+    "n": "Tremor",
+    "s": "go"
+  },
+  "bullet-punch": {
+    "n": "Soco Projétil",
+    "s": "go"
+  },
+  "bullet-seed": {
+    "n": "Projétil de Semente",
+    "s": "go"
+  },
+  "calm-mind": {
+    "n": "Mente Calma",
+    "s": "tcgdex"
+  },
+  "captivate": {
+    "n": "Cativar",
+    "s": "tcgdex"
+  },
+  "charge": {
+    "n": "Carga",
+    "s": "tcgp"
+  },
+  "charge-beam": {
+    "n": "Carga de Raio",
+    "s": "go"
+  },
+  "charm": {
+    "n": "Encantar",
+    "s": "go"
+  },
+  "chilling-water": {
+    "n": "Água Fria",
+    "s": "go"
+  },
+  "chip-away": {
+    "n": "Lapidar",
+    "s": "tcgdex"
+  },
+  "clamp": {
+    "n": "Capturar",
+    "s": "tcgdex"
+  },
+  "clanging-scales": {
+    "n": "Batida de Escamas",
+    "s": "go"
+  },
+  "close-combat": {
+    "n": "Corpo-a-corpo",
+    "s": "go"
+  },
+  "coil": {
+    "n": "Enroscar",
+    "s": "tcgdex"
+  },
+  "collision-course": {
+    "n": "Nitrocolisão",
+    "s": "tcgdex"
+  },
+  "comet-punch": {
+    "n": "Soco de Cometa",
+    "s": "tcgdex"
+  },
+  "comeuppance": {
+    "n": "Punição Justa",
+    "s": "tcgdex"
+  },
+  "confuse-ray": {
+    "n": "Raio da Confusão",
+    "s": "tcgp"
+  },
+  "confusion": {
+    "n": "Confusão",
+    "s": "go"
+  },
+  "constrict": {
+    "n": "Contrair",
+    "s": "tcgdex"
+  },
+  "copycat": {
+    "n": "Imitador",
+    "s": "tcgdex"
+  },
+  "core-enforcer": {
+    "n": "Núcleo Executor",
+    "s": "tcgdex"
+  },
+  "cotton-guard": {
+    "n": "Proteção de Algodão",
+    "s": "tcgdex"
+  },
+  "counter": {
+    "n": "Contra-atacar",
+    "s": "go"
+  },
+  "covet": {
+    "n": "Cobiça",
+    "s": "tcgdex"
+  },
+  "crabhammer": {
+    "n": "Martelo Caranguejo",
+    "s": "go"
+  },
+  "cross-chop": {
+    "n": "Golpe Cruzado",
+    "s": "go"
+  },
+  "cross-poison": {
+    "n": "Corte-veneno",
+    "s": "go"
+  },
+  "crunch": {
+    "n": "Mastigada",
+    "s": "go"
+  },
+  "crush-claw": {
+    "n": "Garra Esmagadora",
+    "s": "go"
+  },
+  "crush-grip": {
+    "n": "Aperto Esmagador",
+    "s": "go"
+  },
+  "cut": {
+    "n": "Cortar",
+    "s": "go"
+  },
+  "dark-pulse": {
+    "n": "Pulso Sombrio",
+    "s": "go"
+  },
+  "dark-void": {
+    "n": "Vácuo da Escuridão",
+    "s": "tcgp"
+  },
+  "darkest-lariat": {
+    "n": "Lariat Escuro",
+    "s": "go"
+  },
+  "dazzling-gleam": {
+    "n": "Clarão Deslumbrante",
+    "s": "go"
+  },
+  "decorate": {
+    "n": "Decorar",
+    "s": "tcgdex"
+  },
+  "defense-curl": {
+    "n": "Espiral de Defesa",
+    "s": "tcgdex"
+  },
+  "detect": {
+    "n": "Detectar",
+    "s": "tcgdex"
+  },
+  "diamond-storm": {
+    "n": "Tempestade Diamante",
+    "s": "tcgdex"
+  },
+  "dig": {
+    "n": "Cavar",
+    "s": "go"
+  },
+  "dire-claw": {
+    "n": "Garra Catastrófica",
+    "s": "tcgdex"
+  },
+  "disable": {
+    "n": "Inabilitar",
+    "s": "tcgdex"
+  },
+  "disarming-voice": {
+    "n": "Voz Desarmante",
+    "s": "go"
+  },
+  "discharge": {
+    "n": "Descarga",
+    "s": "go"
+  },
+  "dive": {
+    "n": "Mergulho",
+    "s": "go"
+  },
+  "dizzy-punch": {
+    "n": "Soco Estonteante",
+    "s": "tcgp"
+  },
+  "doom-desire": {
+    "n": "Desejo Cruel",
+    "s": "go"
+  },
+  "double-edge": {
+    "n": "Faca de Dois Gumes",
+    "s": "tcgp"
+  },
+  "double-hit": {
+    "n": "Golpe Duplo",
+    "s": "tcgp"
+  },
+  "double-iron-bash": {
+    "n": "Pancada de Ferro Dupla",
+    "s": "go"
+  },
+  "double-kick": {
+    "n": "Chute Duplo",
+    "s": "go"
+  },
+  "double-slap": {
+    "n": "Tapa Duplo",
+    "s": "go"
+  },
+  "draco-meteor": {
+    "n": "Meteoro do Dragão",
+    "s": "go"
+  },
+  "dragon-ascent": {
+    "n": "Ascenção do Dragão",
+    "s": "go"
+  },
+  "dragon-breath": {
+    "n": "Sopro do Dragão",
+    "s": "go"
+  },
+  "dragon-claw": {
+    "n": "Garra de Dragão",
+    "s": "go"
+  },
+  "dragon-dance": {
+    "n": "Dança do Dragão",
+    "s": "tcgdex"
+  },
+  "dragon-energy": {
+    "n": "Energia Dracônica",
+    "s": "go"
+  },
+  "dragon-hammer": {
+    "n": "Martelo Dragão",
+    "s": "tcgdex"
+  },
+  "dragon-pulse": {
+    "n": "Pulso do Dragão",
+    "s": "go"
+  },
+  "dragon-rage": {
+    "n": "Ira do Dragão",
+    "s": "tcgdex"
+  },
+  "dragon-tail": {
+    "n": "Cauda do Dragão",
+    "s": "go"
+  },
+  "drain-punch": {
+    "n": "Soco Dreno",
+    "s": "go"
+  },
+  "draining-kiss": {
+    "n": "Beijo Drenante",
+    "s": "go"
+  },
+  "dream-eater": {
+    "n": "Devorador de Sonhos",
+    "s": "tcgdex"
+  },
+  "drill-peck": {
+    "n": "Bico Broca",
+    "s": "go"
+  },
+  "drill-run": {
+    "n": "Furação",
+    "s": "go"
+  },
+  "drum-beating": {
+    "n": "Toque do Tambor",
+    "s": "go"
+  },
+  "dual-chop": {
+    "n": "Pancada Dupla",
+    "s": "tcgdex"
+  },
+  "dynamax-cannon": {
+    "n": "Canhão Dinamax",
+    "s": "go"
+  },
+  "dynamic-punch": {
+    "n": "Soco Dinâmico",
+    "s": "go"
+  },
+  "earth-power": {
+    "n": "Poder da Terra",
+    "s": "go"
+  },
+  "earthquake": {
+    "n": "Terremoto",
+    "s": "go"
+  },
+  "echoed-voice": {
+    "n": "Voz Ecoante",
+    "s": "tcgdex"
+  },
+  "eerie-impulse": {
+    "n": "Impulso Misterioso",
+    "s": "tcgdex"
+  },
+  "electrify": {
+    "n": "Eletrificar",
+    "s": "tcgdex"
+  },
+  "electro-ball": {
+    "n": "Bola Elétrica",
+    "s": "tcgp"
+  },
+  "electro-drift": {
+    "n": "Derrapada Elétrica",
+    "s": "tcgdex"
+  },
+  "electroweb": {
+    "n": "Teia Elétrica",
+    "s": "tcgp"
+  },
+  "ember": {
+    "n": "Brasa",
+    "s": "go"
+  },
+  "endeavor": {
+    "n": "Esforço",
+    "s": "tcgdex"
+  },
+  "endure": {
+    "n": "Resistência",
+    "s": "tcgdex"
+  },
+  "energy-ball": {
+    "n": "Bola de Energia",
+    "s": "go"
+  },
+  "entrainment": {
+    "n": "Embarque",
+    "s": "tcgdex"
+  },
+  "eruption": {
+    "n": "Erupção",
+    "s": "tcgdex"
+  },
+  "explosion": {
+    "n": "Explosão",
+    "s": "tcgdex"
+  },
+  "extrasensory": {
+    "n": "Extrassensorial",
+    "s": "go"
+  },
+  "facade": {
+    "n": "Fachada",
+    "s": "tcgdex"
+  },
+  "fairy-lock": {
+    "n": "Aprisionamento de Fada",
+    "s": "tcgdex"
+  },
+  "fairy-wind": {
+    "n": "Vento de Fada",
+    "s": "go"
+  },
+  "fake-out": {
+    "n": "Fingimento",
+    "s": "tcgdex"
+  },
+  "false-surrender": {
+    "n": "Rendição Falsa",
+    "s": "tcgdex"
+  },
+  "false-swipe": {
+    "n": "Corte Artificial",
+    "s": "tcgdex"
+  },
+  "feather-dance": {
+    "n": "Dança das Penas",
+    "s": "go"
+  },
+  "feint": {
+    "n": "Fintar",
+    "s": "tcgdex"
+  },
+  "feint-attack": {
+    "n": "Ataque Dissimulado",
+    "s": "go"
+  },
+  "fell-stinger": {
+    "n": "Ferrão Letal",
+    "s": "go"
+  },
+  "fiery-wrath": {
+    "n": "Fúria Ardente",
+    "s": "tcgdex"
+  },
+  "fire-blast": {
+    "n": "Rajada de Fogo",
+    "s": "go"
+  },
+  "fire-fang": {
+    "n": "Presas de Fogo",
+    "s": "go"
+  },
+  "fire-punch": {
+    "n": "Soco de Fogo",
+    "s": "go"
+  },
+  "fire-spin": {
+    "n": "Chama Furacão",
+    "s": "go"
+  },
+  "first-impression": {
+    "n": "Primeira Impressão",
+    "s": "tcgp"
+  },
+  "fissure": {
+    "n": "Fissura",
+    "s": "go"
+  },
+  "flail": {
+    "n": "Mangual",
+    "s": "tcgdex"
+  },
+  "flame-burst": {
+    "n": "Rajada de Chamas",
+    "s": "go"
+  },
+  "flame-charge": {
+    "n": "Ataque de Chamas",
+    "s": "go"
+  },
+  "flame-wheel": {
+    "n": "Roda de Fogo",
+    "s": "go"
+  },
+  "flamethrower": {
+    "n": "Lança-chamas",
+    "s": "go"
+  },
+  "flare-blitz": {
+    "n": "Blitz de Labaredas",
+    "s": "tcgp"
+  },
+  "flash": {
+    "n": "Clarão",
+    "s": "tcgp"
+  },
+  "flash-cannon": {
+    "n": "Canhão de Flash",
+    "s": "go"
+  },
+  "fling": {
+    "n": "Arremessar",
+    "s": "tcgdex"
+  },
+  "flower-trick": {
+    "n": "Truque Floral",
+    "s": "go"
+  },
+  "fly": {
+    "n": "Voar",
+    "s": "go"
+  },
+  "flying-press": {
+    "n": "Aperto Voador",
+    "s": "go"
+  },
+  "focus-blast": {
+    "n": "Explosão Focalizada",
+    "s": "go"
+  },
+  "focus-energy": {
+    "n": "Focalizar Energia",
+    "s": "tcgdex"
+  },
+  "follow-me": {
+    "n": "Isca-viva",
+    "s": "tcgdex"
+  },
+  "force-palm": {
+    "n": "Palma da Força",
+    "s": "go"
+  },
+  "foul-play": {
+    "n": "Jogo Sujo",
+    "s": "go"
+  },
+  "freeze-dry": {
+    "n": "Liofilização",
+    "s": "tcgdex"
+  },
+  "freeze-shock": {
+    "n": "Choque Congelante",
+    "s": "go"
+  },
+  "frenzy-plant": {
+    "n": "Planta Mortal",
+    "s": "go"
+  },
+  "frost-breath": {
+    "n": "Respiração de Gelo",
+    "s": "go"
+  },
+  "frustration": {
+    "n": "Frustração",
+    "s": "go"
+  },
+  "fury-attack": {
+    "n": "Ataque de Fúria",
+    "s": "tcgp"
+  },
+  "fury-cutter": {
+    "n": "Cortador de Fúria",
+    "s": "go"
+  },
+  "fury-swipes": {
+    "n": "Golpes de Fúria",
+    "s": "tcgdex"
+  },
+  "fusion-bolt": {
+    "n": "Raio de Fusão",
+    "s": "go"
+  },
+  "fusion-flare": {
+    "n": "Chama da Fusão",
+    "s": "go"
+  },
+  "future-sight": {
+    "n": "Visão do Futuro",
+    "s": "go"
+  },
+  "gastro-acid": {
+    "n": "Ácido Gástrico",
+    "s": "tcgdex"
+  },
+  "gear-grind": {
+    "n": "Moedor",
+    "s": "tcgdex"
+  },
+  "geomancy": {
+    "n": "Geomancia",
+    "s": "go"
+  },
+  "giga-drain": {
+    "n": "Gigadreno",
+    "s": "go"
+  },
+  "giga-impact": {
+    "n": "Gigaimpacto",
+    "s": "go"
+  },
+  "gigaton-hammer": {
+    "n": "Martelo Gigatônico",
+    "s": "go"
+  },
+  "glacial-lance": {
+    "n": "Lança Glacial",
+    "s": "tcgdex"
+  },
+  "glaciate": {
+    "n": "Glaciar",
+    "s": "go"
+  },
+  "glaive-rush": {
+    "n": "Fúria de Glaive",
+    "s": "go"
+  },
+  "glare": {
+    "n": "Olhar Penetrante",
+    "s": "tcgdex"
+  },
+  "grass-knot": {
+    "n": "Nó de Grama",
+    "s": "go"
+  },
+  "growl": {
+    "n": "Rosnadura",
+    "s": "tcgp"
+  },
+  "growth": {
+    "n": "Crescimento",
+    "s": "tcgdex"
+  },
+  "guillotine": {
+    "n": "Guilhotina",
+    "s": "tcgdex"
+  },
+  "gunk-shot": {
+    "n": "Tiro de Sujeira",
+    "s": "go"
+  },
+  "gust": {
+    "n": "Lufada de Vento",
+    "s": "go"
+  },
+  "gyro-ball": {
+    "n": "Girobola",
+    "s": "go"
+  },
+  "hail": {
+    "n": "Granizo",
+    "s": "tcgdex"
+  },
+  "hammer-arm": {
+    "n": "Braço de Martelo",
+    "s": "tcgdex"
+  },
+  "hard-press": {
+    "n": "Apertão",
+    "s": "tcgdex"
+  },
+  "harden": {
+    "n": "Endurecer",
+    "s": "tcgdex"
+  },
+  "head-charge": {
+    "n": "Ataque de Cabeça",
+    "s": "tcgdex"
+  },
+  "head-smash": {
+    "n": "Bate Cabeça",
+    "s": "tcgp"
+  },
+  "headbutt": {
+    "n": "Cabeçada",
+    "s": "go"
+  },
+  "heal-bell": {
+    "n": "Sino da Cura",
+    "s": "tcgdex"
+  },
+  "heal-pulse": {
+    "n": "Pulso da Cura",
+    "s": "tcgdex"
+  },
+  "heart-stamp": {
+    "n": "Estampa de Coração",
+    "s": "go"
+  },
+  "heat-crash": {
+    "n": "Choque de Calor",
+    "s": "tcgdex"
+  },
+  "heat-wave": {
+    "n": "Onda de Calor",
+    "s": "go"
+  },
+  "heavy-slam": {
+    "n": "Golpe Pesado",
+    "s": "go"
+  },
+  "helping-hand": {
+    "n": "Mãozinha",
+    "s": "tcgdex"
+  },
+  "hex": {
+    "n": "Feitiço",
+    "s": "go"
+  },
+  "hidden-power": {
+    "n": "Poder Oculto",
+    "s": "go"
+  },
+  "high-horsepower": {
+    "n": "Potência Equina",
+    "s": "go"
+  },
+  "high-jump-kick": {
+    "n": "Chute de Pulo Alto",
+    "s": "go"
+  },
+  "hone-claws": {
+    "n": "Garras Afiadas",
+    "s": "tcgdex"
+  },
+  "horn-attack": {
+    "n": "Ataque de Chifre",
+    "s": "go"
+  },
+  "horn-drill": {
+    "n": "Chifre Broca",
+    "s": "go"
+  },
+  "horn-leech": {
+    "n": "Chifre Sugador",
+    "s": "tcgdex"
+  },
+  "hurricane": {
+    "n": "Furacão",
+    "s": "go"
+  },
+  "hydro-cannon": {
+    "n": "Hidro Canhão",
+    "s": "go"
+  },
+  "hydro-pump": {
+    "n": "Jato d'Água",
+    "s": "go"
+  },
+  "hyper-beam": {
+    "n": "Hiper-raio",
+    "s": "go"
+  },
+  "hyper-fang": {
+    "n": "Hiperpresa",
+    "s": "go"
+  },
+  "hyper-voice": {
+    "n": "Hipervoz",
+    "s": "tcgp"
+  },
+  "hyperspace-fury": {
+    "n": "Fúria de Hiperespaço",
+    "s": "go"
+  },
+  "hyperspace-hole": {
+    "n": "Fenda de Hiperespaço",
+    "s": "go"
+  },
+  "hypnosis": {
+    "n": "Hipnose",
+    "s": "tcgdex"
+  },
+  "ice-ball": {
+    "n": "Bola de Gelo",
+    "s": "tcgdex"
+  },
+  "ice-beam": {
+    "n": "Raio Congelante",
+    "s": "go"
+  },
+  "ice-burn": {
+    "n": "Queimadura de Gelo",
+    "s": "go"
+  },
+  "ice-fang": {
+    "n": "Presa de Gelo",
+    "s": "go"
+  },
+  "ice-hammer": {
+    "n": "Martelo de Gelo",
+    "s": "tcgdex"
+  },
+  "ice-punch": {
+    "n": "Soco de Gelo",
+    "s": "go"
+  },
+  "ice-shard": {
+    "n": "Caco de Gelo",
+    "s": "go"
+  },
+  "icicle-spear": {
+    "n": "Lança Congelada",
+    "s": "go"
+  },
+  "icy-wind": {
+    "n": "Vento Congelante",
+    "s": "go"
+  },
+  "incinerate": {
+    "n": "Incinerar",
+    "s": "go"
+  },
+  "infestation": {
+    "n": "Infestação",
+    "s": "go"
+  },
+  "iron-defense": {
+    "n": "Defesa de Ferro",
+    "s": "tcgp"
+  },
+  "iron-head": {
+    "n": "Cabeça de Ferro",
+    "s": "go"
+  },
+  "iron-tail": {
+    "n": "Cauda de Ferro",
+    "s": "go"
+  },
+  "jaw-lock": {
+    "n": "Trava de Mandíbula",
+    "s": "tcgdex"
+  },
+  "jet-punch": {
+    "n": "Soco Jato",
+    "s": "tcgdex"
+  },
+  "jump-kick": {
+    "n": "Chute Pulo",
+    "s": "tcgp"
+  },
+  "karate-chop": {
+    "n": "Golpe de Caratê",
+    "s": "go"
+  },
+  "kings-shield": {
+    "n": "Escudo do Rei",
+    "s": "tcgdex"
+  },
+  "knock-off": {
+    "n": "Derrubar",
+    "s": "tcgdex"
+  },
+  "kowtow-cleave": {
+    "n": "Humilhação Dividida",
+    "s": "go"
+  },
+  "lands-wrath": {
+    "n": "Ira da Terra",
+    "s": "tcgdex"
+  },
+  "laser-focus": {
+    "n": "Aguçar",
+    "s": "tcgdex"
+  },
+  "last-resort": {
+    "n": "Último Recurso",
+    "s": "go"
+  },
+  "last-respects": {
+    "n": "Último Adeus",
+    "s": "tcgdex"
+  },
+  "leaf-blade": {
+    "n": "Lâmina de Folha",
+    "s": "go"
+  },
+  "leaf-storm": {
+    "n": "Tempestade de Folhas",
+    "s": "go"
+  },
+  "leaf-tornado": {
+    "n": "Tornado de Folhas",
+    "s": "go"
+  },
+  "leafage": {
+    "n": "Folhagem",
+    "s": "go"
+  },
+  "leech-life": {
+    "n": "Suga-vidas",
+    "s": "go"
+  },
+  "leech-seed": {
+    "n": "Semente Sanguessuga",
+    "s": "tcgp"
+  },
+  "leer": {
+    "n": "Encarar",
+    "s": "tcgdex"
+  },
+  "lick": {
+    "n": "Lambida",
+    "s": "go"
+  },
+  "liquidation": {
+    "n": "Aquaríete",
+    "s": "go"
+  },
+  "lock-on": {
+    "n": "Mirar",
+    "s": "go"
+  },
+  "low-kick": {
+    "n": "Rasteira",
+    "s": "go"
+  },
+  "low-sweep": {
+    "n": "Movimento Baixo",
+    "s": "go"
+  },
+  "lunge": {
+    "n": "Estocada",
+    "s": "go"
+  },
+  "luster-purge": {
+    "n": "Purga de Esplendor",
+    "s": "go"
+  },
+  "mach-punch": {
+    "n": "Soco Mach",
+    "s": "tcgdex"
+  },
+  "magical-leaf": {
+    "n": "Folha Mágica",
+    "s": "go"
+  },
+  "magma-storm": {
+    "n": "Tempestade de Magma",
+    "s": "go"
+  },
+  "magnet-bomb": {
+    "n": "Bomba Ímã",
+    "s": "go"
+  },
+  "make-it-rain": {
+    "n": "Chuva de Dinheiro",
+    "s": "tcgdex"
+  },
+  "mat-block": {
+    "n": "Esteira Bloqueio",
+    "s": "tcgdex"
+  },
+  "max-airstream": {
+    "n": "Corrente de Ar Max",
+    "s": "go"
+  },
+  "max-darkness": {
+    "n": "Escuridão Max",
+    "s": "go"
+  },
+  "max-flare": {
+    "n": "Chama Max",
+    "s": "go"
+  },
+  "max-flutterby": {
+    "n": "Nuvem de Inseto Max",
+    "s": "go"
+  },
+  "max-geyser": {
+    "n": "Gêiser Max",
+    "s": "go"
+  },
+  "max-hailstorm": {
+    "n": "Temporal de Granizo Max",
+    "s": "go"
+  },
+  "max-knuckle": {
+    "n": "Punho Max",
+    "s": "go"
+  },
+  "max-lightning": {
+    "n": "Raio Max",
+    "s": "go"
+  },
+  "max-mindstorm": {
+    "n": "Tempestade Mental Max",
+    "s": "go"
+  },
+  "max-ooze": {
+    "n": "Corrosão Max",
+    "s": "go"
+  },
+  "max-overgrowth": {
+    "n": "Flora Max",
+    "s": "go"
+  },
+  "max-phantasm": {
+    "n": "Espectro Max",
+    "s": "go"
+  },
+  "max-quake": {
+    "n": "Oscilação Max",
+    "s": "go"
+  },
+  "max-rockfall": {
+    "n": "Desabamento Max",
+    "s": "go"
+  },
+  "max-starfall": {
+    "n": "Queda Estelar Max",
+    "s": "go"
+  },
+  "max-steelspike": {
+    "n": "Espinho de Aço Max",
+    "s": "go"
+  },
+  "max-strike": {
+    "n": "Golpe Max",
+    "s": "go"
+  },
+  "max-wyrmwind": {
+    "n": "Bafo Dracônico Max",
+    "s": "go"
+  },
+  "me-first": {
+    "n": "Primeiro Eu",
+    "s": "tcgdex"
+  },
+  "mean-look": {
+    "n": "Olhar Malvado",
+    "s": "tcgdex"
+  },
+  "meditate": {
+    "n": "Meditação",
+    "s": "tcgdex"
+  },
+  "mega-drain": {
+    "n": "Megadreno",
+    "s": "go"
+  },
+  "mega-kick": {
+    "n": "Megachute",
+    "s": "tcgp"
+  },
+  "mega-punch": {
+    "n": "Megassoco",
+    "s": "tcgp"
+  },
+  "megahorn": {
+    "n": "Megachifre",
+    "s": "go"
+  },
+  "metal-claw": {
+    "n": "Garra de Metal",
+    "s": "go"
+  },
+  "metal-sound": {
+    "n": "Som de Metal",
+    "s": "go"
+  },
+  "meteor-assault": {
+    "n": "Ofensiva Meteórica",
+    "s": "tcgdex"
+  },
+  "meteor-beam": {
+    "n": "Raio Meteórico",
+    "s": "go"
+  },
+  "meteor-mash": {
+    "n": "Meteoro Esmagador",
+    "s": "go"
+  },
+  "metronome": {
+    "n": "Metrônomo",
+    "s": "tcgdex"
+  },
+  "milk-drink": {
+    "n": "Leite de Cura",
+    "s": "tcgdex"
+  },
+  "mimic": {
+    "n": "Mímica",
+    "s": "tcgp"
+  },
+  "mind-blown": {
+    "n": "Explosão Mental",
+    "s": "go"
+  },
+  "mirror-coat": {
+    "n": "Casaco Espelhado",
+    "s": "go"
+  },
+  "mirror-move": {
+    "n": "Ataque Espelhado",
+    "s": "tcgdex"
+  },
+  "mirror-shot": {
+    "n": "Tiro no Espelho",
+    "s": "go"
+  },
+  "mist-ball": {
+    "n": "Bola de Névoa",
+    "s": "go"
+  },
+  "moonblast": {
+    "n": "Explosão Lunar",
+    "s": "go"
+  },
+  "moongeist-beam": {
+    "n": "Feixe Espectral",
+    "s": "go"
+  },
+  "moonlight": {
+    "n": "Luar",
+    "s": "tcgdex"
+  },
+  "mountain-gale": {
+    "n": "Vendaval Montanhoso",
+    "s": "tcgdex"
+  },
+  "mud-bomb": {
+    "n": "Bomba de Lama",
+    "s": "go"
+  },
+  "mud-shot": {
+    "n": "Tiro de Lama",
+    "s": "go"
+  },
+  "mud-slap": {
+    "n": "Tapa de Lama",
+    "s": "go"
+  },
+  "muddy-water": {
+    "n": "Água Barrenta",
+    "s": "go"
+  },
+  "mystical-fire": {
+    "n": "Fogo Místico",
+    "s": "go"
+  },
+  "nasty-plot": {
+    "n": "Trama Maldosa",
+    "s": "tcgdex"
+  },
+  "natures-madness": {
+    "n": "Ira da Natureza",
+    "s": "go"
+  },
+  "needle-arm": {
+    "n": "Braço de Agulha",
+    "s": "tcgdex"
+  },
+  "night-daze": {
+    "n": "Ofuscamento Noturno",
+    "s": "tcgdex"
+  },
+  "night-shade": {
+    "n": "Sombra Noturna",
+    "s": "go"
+  },
+  "night-slash": {
+    "n": "Talho Noturno",
+    "s": "go"
+  },
+  "nightmare": {
+    "n": "Pesadelo",
+    "s": "tcgdex"
+  },
+  "noble-roar": {
+    "n": "Rugido Nobre",
+    "s": "tcgdex"
+  },
+  "nuzzle": {
+    "n": "Chamego",
+    "s": "tcgdex"
+  },
+  "oblivion-wing": {
+    "n": "Asa do Esquecimento",
+    "s": "go"
+  },
+  "obstruct": {
+    "n": "Obstruir",
+    "s": "go"
+  },
+  "octazooka": {
+    "n": "Polvo-canhão",
+    "s": "go"
+  },
+  "octolock": {
+    "n": "Chave de Tentáculos",
+    "s": "tcgdex"
+  },
+  "odor-sleuth": {
+    "n": "Farejador",
+    "s": "tcgdex"
+  },
+  "ominous-wind": {
+    "n": "Vento Ominoso",
+    "s": "go"
+  },
+  "origin-pulse": {
+    "n": "Pulso Original",
+    "s": "go"
+  },
+  "outrage": {
+    "n": "Ultraje",
+    "s": "go"
+  },
+  "overheat": {
+    "n": "Superaquecimento",
+    "s": "go"
+  },
+  "parabolic-charge": {
+    "n": "Ataque Parabólico",
+    "s": "go"
+  },
+  "parting-shot": {
+    "n": "Tiro Divisor",
+    "s": "tcgdex"
+  },
+  "pay-day": {
+    "n": "Dia de Pagamento",
+    "s": "tcgp"
+  },
+  "payback": {
+    "n": "Revide",
+    "s": "go"
+  },
+  "peck": {
+    "n": "Bicada",
+    "s": "go"
+  },
+  "petal-blizzard": {
+    "n": "Nevasca de Pétalas",
+    "s": "go"
+  },
+  "petal-dance": {
+    "n": "Dança das Pétalas",
+    "s": "tcgdex"
+  },
+  "phantom-force": {
+    "n": "Golpe Fantasma",
+    "s": "tcgdex"
+  },
+  "photon-geyser": {
+    "n": "Gêiser de Fótons",
+    "s": "tcgdex"
+  },
+  "pin-missile": {
+    "n": "Míssil de Espinhos",
+    "s": "tcgp"
+  },
+  "plasma-fists": {
+    "n": "Punhos de Plasma",
+    "s": "go"
+  },
+  "play-rough": {
+    "n": "Jogo Duro",
+    "s": "go"
+  },
+  "pluck": {
+    "n": "Colher",
+    "s": "tcgp"
+  },
+  "poison-fang": {
+    "n": "Presa Venenosa",
+    "s": "go"
+  },
+  "poison-gas": {
+    "n": "Gás Venenoso",
+    "s": "tcgp"
+  },
+  "poison-jab": {
+    "n": "Golpe Envenenado",
+    "s": "go"
+  },
+  "poison-powder": {
+    "n": "Pó Venenoso",
+    "s": "tcgp"
+  },
+  "poison-sting": {
+    "n": "Ferrão Venenoso",
+    "s": "go"
+  },
+  "poltergeist": {
+    "n": "Poltergeist",
+    "s": "go"
+  },
+  "pound": {
+    "n": "Pancada",
+    "s": "go"
+  },
+  "powder-snow": {
+    "n": "Neve em Pó",
+    "s": "go"
+  },
+  "power-gem": {
+    "n": "Gema Poderosa",
+    "s": "go"
+  },
+  "power-split": {
+    "n": "Divisão Poderosa",
+    "s": "tcgdex"
+  },
+  "power-up-punch": {
+    "n": "Soco Empoderador",
+    "s": "go"
+  },
+  "power-whip": {
+    "n": "Chicote Poderoso",
+    "s": "go"
+  },
+  "precipice-blades": {
+    "n": "Lâmina Abissal",
+    "s": "go"
+  },
+  "present": {
+    "n": "Presente",
+    "s": "go"
+  },
+  "prismatic-laser": {
+    "n": "Laser Prismático",
+    "s": "tcgp"
+  },
+  "protect": {
+    "n": "Proteção",
+    "s": "tcgdex"
+  },
+  "psybeam": {
+    "n": "Feixe Psíquico",
+    "s": "go"
+  },
+  "psych-up": {
+    "n": "Carga Psíquica",
+    "s": "tcgdex"
+  },
+  "psychic": {
+    "n": "Psíquico",
+    "s": "go"
+  },
+  "psychic-fangs": {
+    "n": "Caninos Psíquicos",
+    "s": "go"
+  },
+  "psycho-boost": {
+    "n": "Impulso Psíquico",
+    "s": "go"
+  },
+  "psycho-cut": {
+    "n": "Corte Psíquico",
+    "s": "go"
+  },
+  "psyshield-bash": {
+    "n": "Pancada de Escudo Psíquico",
+    "s": "tcgdex"
+  },
+  "psyshock": {
+    "n": "Choque Psíquico",
+    "s": "go"
+  },
+  "psystrike": {
+    "n": "Golpe Psíquico",
+    "s": "go"
+  },
+  "psywave": {
+    "n": "Onda Psíquica",
+    "s": "go"
+  },
+  "pyro-ball": {
+    "n": "Bola Incendiária",
+    "s": "go"
+  },
+  "quick-attack": {
+    "n": "Ataque Rápido",
+    "s": "go"
+  },
+  "quick-guard": {
+    "n": "Prevenção",
+    "s": "tcgdex"
+  },
+  "quiver-dance": {
+    "n": "Dança Vibratória",
+    "s": "tcgdex"
+  },
+  "rage": {
+    "n": "Ira",
+    "s": "tcgdex"
+  },
+  "rage-fist": {
+    "n": "Punho Feroz",
+    "s": "go"
+  },
+  "raging-bull": {
+    "n": "Touro Indomável",
+    "s": "tcgdex"
+  },
+  "rapid-spin": {
+    "n": "Giro Rápido",
+    "s": "tcgdex"
+  },
+  "razor-leaf": {
+    "n": "Folha Navalha",
+    "s": "go"
+  },
+  "razor-shell": {
+    "n": "Concha Navalha",
+    "s": "go"
+  },
+  "razor-wind": {
+    "n": "Vento Cortante",
+    "s": "tcgdex"
+  },
+  "recover": {
+    "n": "Recuperação",
+    "s": "tcgdex"
+  },
+  "recycle": {
+    "n": "Reciclagem",
+    "s": "tcgdex"
+  },
+  "reflect": {
+    "n": "Refletir",
+    "s": "tcgdex"
+  },
+  "refresh": {
+    "n": "Refrescar",
+    "s": "tcgdex"
+  },
+  "rest": {
+    "n": "Descansar",
+    "s": "go"
+  },
+  "retaliate": {
+    "n": "Retaliação",
+    "s": "tcgdex"
+  },
+  "return": {
+    "n": "Retorno",
+    "s": "go"
+  },
+  "revelation-dance": {
+    "n": "Dança Reveladora",
+    "s": "tcgdex"
+  },
+  "revenge": {
+    "n": "Vingança",
+    "s": "tcgp"
+  },
+  "revival-blessing": {
+    "n": "Bênção do Reviver",
+    "s": "tcgdex"
+  },
+  "roar": {
+    "n": "Rugido",
+    "s": "tcgdex"
+  },
+  "roar-of-time": {
+    "n": "Rugido do Tempo",
+    "s": "go"
+  },
+  "rock-blast": {
+    "n": "Explosão de Rocha",
+    "s": "go"
+  },
+  "rock-polish": {
+    "n": "Polidor de Rocha",
+    "s": "tcgdex"
+  },
+  "rock-slide": {
+    "n": "Deslize de Pedras",
+    "s": "go"
+  },
+  "rock-smash": {
+    "n": "Esmagamento de Pedras",
+    "s": "go"
+  },
+  "rock-throw": {
+    "n": "Lançamento de Rocha",
+    "s": "go"
+  },
+  "rock-tomb": {
+    "n": "Tumba de Rochas",
+    "s": "go"
+  },
+  "rock-wrecker": {
+    "n": "Demolidor de Pedras",
+    "s": "go"
+  },
+  "rollout": {
+    "n": "Rolagem",
+    "s": "go"
+  },
+  "roost": {
+    "n": "Poleiro",
+    "s": "tcgdex"
+  },
+  "round": {
+    "n": "Circular",
+    "s": "tcgdex"
+  },
+  "sacred-fire": {
+    "n": "Fogo Sagrado",
+    "s": "go"
+  },
+  "sacred-sword": {
+    "n": "Espada Sagrada",
+    "s": "go"
+  },
+  "sand-attack": {
+    "n": "Ataque de Areia",
+    "s": "go"
+  },
+  "sand-tomb": {
+    "n": "Fosso de Areia",
+    "s": "go"
+  },
+  "sandsear-storm": {
+    "n": "Tempestade Saibrosa",
+    "s": "go"
+  },
+  "scald": {
+    "n": "Escaldada",
+    "s": "go"
+  },
+  "scorching-sands": {
+    "n": "Areias Ardentes",
+    "s": "go"
+  },
+  "scratch": {
+    "n": "Arranhão",
+    "s": "go"
+  },
+  "screech": {
+    "n": "Agudo",
+    "s": "tcgdex"
+  },
+  "secret-sword": {
+    "n": "Espada Secreta",
+    "s": "go"
+  },
+  "seed-bomb": {
+    "n": "Bomba de Sementes",
+    "s": "go"
+  },
+  "seed-flare": {
+    "n": "Semente Ofuscante",
+    "s": "go"
+  },
+  "seismic-toss": {
+    "n": "Arremesso Sísmico",
+    "s": "tcgp"
+  },
+  "self-destruct": {
+    "n": "Autodestruição",
+    "s": "tcgdex"
+  },
+  "shadow-ball": {
+    "n": "Bola Sombria",
+    "s": "go"
+  },
+  "shadow-bone": {
+    "n": "Osso Sombrio",
+    "s": "go"
+  },
+  "shadow-claw": {
+    "n": "Garra Sombria",
+    "s": "go"
+  },
+  "shadow-force": {
+    "n": "Força das Sombras",
+    "s": "go"
+  },
+  "shadow-mist": {
+    "n": "Névoa das Sombras",
+    "s": "tcgdex"
+  },
+  "shadow-punch": {
+    "n": "Soco Sombrio",
+    "s": "go"
+  },
+  "shadow-sneak": {
+    "n": "Furtividade nas Sombras",
+    "s": "go"
+  },
+  "sharpen": {
+    "n": "Afiar",
+    "s": "tcgp"
+  },
+  "sheer-cold": {
+    "n": "Frio Extremo",
+    "s": "tcgdex"
+  },
+  "shell-trap": {
+    "n": "Armadilha de Carapaça",
+    "s": "tcgdex"
+  },
+  "shore-up": {
+    "n": "Suporte",
+    "s": "tcgdex"
+  },
+  "signal-beam": {
+    "n": "Feixe Sinalizador",
+    "s": "go"
+  },
+  "silver-wind": {
+    "n": "Vento Prateado",
+    "s": "go"
+  },
+  "sing": {
+    "n": "Canção",
+    "s": "tcgp"
+  },
+  "skull-bash": {
+    "n": "Quebra-crânio",
+    "s": "go"
+  },
+  "sky-attack": {
+    "n": "Ataque do Céu",
+    "s": "go"
+  },
+  "sky-drop": {
+    "n": "Queda Livre",
+    "s": "tcgdex"
+  },
+  "slack-off": {
+    "n": "Relaxar",
+    "s": "tcgdex"
+  },
+  "slam": {
+    "n": "Pancada Brusca",
+    "s": "go"
+  },
+  "slash": {
+    "n": "Talho",
+    "s": "go"
+  },
+  "sleep-powder": {
+    "n": "Pó do Sono",
+    "s": "tcgdex"
+  },
+  "sludge": {
+    "n": "Ataque de Lama",
+    "s": "go"
+  },
+  "sludge-bomb": {
+    "n": "Bomba de Lodo",
+    "s": "go"
+  },
+  "sludge-wave": {
+    "n": "Onda de Lama",
+    "s": "go"
+  },
+  "smack-down": {
+    "n": "Derrubada",
+    "s": "go"
+  },
+  "smog": {
+    "n": "Nevoeiro de Fumaça",
+    "s": "go"
+  },
+  "smokescreen": {
+    "n": "Cortina de Fumaça",
+    "s": "tcgp"
+  },
+  "snarl": {
+    "n": "Rosnado",
+    "s": "go"
+  },
+  "snipe-shot": {
+    "n": "Tiro Certeiro",
+    "s": "go"
+  },
+  "solar-beam": {
+    "n": "Raio Solar",
+    "s": "go"
+  },
+  "solar-blade": {
+    "n": "Lâmina Solar",
+    "s": "tcgdex"
+  },
+  "sonic-boom": {
+    "n": "Explosão Sônica",
+    "s": "tcgdex"
+  },
+  "spacial-rend": {
+    "n": "Laceração Espacial",
+    "s": "go"
+  },
+  "spark": {
+    "n": "Faísca",
+    "s": "go"
+  },
+  "sparkling-aria": {
+    "n": "Aria Cintilante",
+    "s": "go"
+  },
+  "spider-web": {
+    "n": "Teia de Aranha",
+    "s": "tcgdex"
+  },
+  "spike-cannon": {
+    "n": "Canhão de Espinhos",
+    "s": "tcgp"
+  },
+  "spirit-shackle": {
+    "n": "Manilha Sombria",
+    "s": "go"
+  },
+  "spit-up": {
+    "n": "Cuspir",
+    "s": "tcgdex"
+  },
+  "splash": {
+    "n": "Borrifada",
+    "s": "go"
+  },
+  "spore": {
+    "n": "Esporos",
+    "s": "tcgdex"
+  },
+  "steamroller": {
+    "n": "Rolo Compressor",
+    "s": "tcgdex"
+  },
+  "steel-beam": {
+    "n": "Feixe de Aço",
+    "s": "tcgdex"
+  },
+  "steel-wing": {
+    "n": "Asa de Aço",
+    "s": "go"
+  },
+  "sticky-web": {
+    "n": "Teia Pegajosa",
+    "s": "tcgdex"
+  },
+  "stomp": {
+    "n": "Pisotear",
+    "s": "go"
+  },
+  "stone-edge": {
+    "n": "Gume de Pedra",
+    "s": "go"
+  },
+  "strength": {
+    "n": "Força",
+    "s": "tcgp"
+  },
+  "strength-sap": {
+    "n": "Seiva Forte",
+    "s": "tcgdex"
+  },
+  "string-shot": {
+    "n": "Estilingada",
+    "s": "tcgp"
+  },
+  "struggle": {
+    "n": "Insistência",
+    "s": "go"
+  },
+  "struggle-bug": {
+    "n": "Ira de Inseto",
+    "s": "go"
+  },
+  "stun-spore": {
+    "n": "Esporos Atordoantes",
+    "s": "tcgdex"
+  },
+  "submission": {
+    "n": "Submissão",
+    "s": "go"
+  },
+  "sucker-punch": {
+    "n": "Soco Enganador",
+    "s": "go"
+  },
+  "sunsteel-strike": {
+    "n": "Ataque Solaraço",
+    "s": "go"
+  },
+  "super-fang": {
+    "n": "Superpresa",
+    "s": "tcgp"
+  },
+  "superpower": {
+    "n": "Superpoder",
+    "s": "go"
+  },
+  "supersonic": {
+    "n": "Supersônico",
+    "s": "tcgdex"
+  },
+  "surf": {
+    "n": "Surfar",
+    "s": "go"
+  },
+  "swagger": {
+    "n": "Arrogância",
+    "s": "tcgdex"
+  },
+  "swallow": {
+    "n": "Engolir",
+    "s": "tcgdex"
+  },
+  "sweet-kiss": {
+    "n": "Beijo Doce",
+    "s": "tcgdex"
+  },
+  "sweet-scent": {
+    "n": "Aroma Doce",
+    "s": "tcgdex"
+  },
+  "swift": {
+    "n": "Ataque Veloz",
+    "s": "go"
+  },
+  "swords-dance": {
+    "n": "Dança das Espadas",
+    "s": "tcgdex"
+  },
+  "synchronoise": {
+    "n": "Barulho Sincronizado",
+    "s": "go"
+  },
+  "synthesis": {
+    "n": "Síntese",
+    "s": "tcgdex"
+  },
+  "tackle": {
+    "n": "Investida",
+    "s": "go"
+  },
+  "tail-slap": {
+    "n": "Tapa de Cauda",
+    "s": "tcgdex"
+  },
+  "tail-whip": {
+    "n": "Cauda Chicote",
+    "s": "tcgp"
+  },
+  "tailwind": {
+    "n": "Vento de Cauda",
+    "s": "tcgdex"
+  },
+  "take-down": {
+    "n": "Desmantelar",
+    "s": "go"
+  },
+  "taunt": {
+    "n": "Insulto",
+    "s": "tcgdex"
+  },
+  "teatime": {
+    "n": "Hora do Chá",
+    "s": "tcgdex"
+  },
+  "techno-blast": {
+    "n": "Rajada Tecnológica",
+    "s": "go"
+  },
+  "telekinesis": {
+    "n": "Telecinese",
+    "s": "tcgdex"
+  },
+  "teleport": {
+    "n": "Teleporte",
+    "s": "tcgp"
+  },
+  "thief": {
+    "n": "Roubar",
+    "s": "tcgdex"
+  },
+  "thrash": {
+    "n": "Castigar",
+    "s": "tcgp"
+  },
+  "thunder": {
+    "n": "Trovão",
+    "s": "go"
+  },
+  "thunder-cage": {
+    "n": "Prisão Elétrica",
+    "s": "go"
+  },
+  "thunder-fang": {
+    "n": "Presa Trovejante",
+    "s": "go"
+  },
+  "thunder-punch": {
+    "n": "Soco Trovoada",
+    "s": "go"
+  },
+  "thunder-shock": {
+    "n": "Trovoada de Choques",
+    "s": "go"
+  },
+  "thunder-wave": {
+    "n": "Onda de Trovão",
+    "s": "tcgdex"
+  },
+  "thunderbolt": {
+    "n": "Relâmpago",
+    "s": "go"
+  },
+  "thunderous-kick": {
+    "n": "Chute Trovejante",
+    "s": "tcgdex"
+  },
+  "tickle": {
+    "n": "Cócegas",
+    "s": "tcgdex"
+  },
+  "torch-song": {
+    "n": "Canção Ardente",
+    "s": "go"
+  },
+  "torment": {
+    "n": "Atormentar",
+    "s": "tcgdex"
+  },
+  "toxic": {
+    "n": "Tóxico",
+    "s": "tcgp"
+  },
+  "trailblaze": {
+    "n": "Desbravar",
+    "s": "go"
+  },
+  "transform": {
+    "n": "Transformação",
+    "s": "go"
+  },
+  "tri-attack": {
+    "n": "Triataque",
+    "s": "go"
+  },
+  "trick": {
+    "n": "Travessura",
+    "s": "tcgdex"
+  },
+  "triple-axel": {
+    "n": "Pinote Triplo",
+    "s": "go"
+  },
+  "triple-kick": {
+    "n": "Chute Triplo",
+    "s": "tcgdex"
+  },
+  "trop-kick": {
+    "n": "Chute Tropical",
+    "s": "tcgdex"
+  },
+  "twineedle": {
+    "n": "Agulha Dupla",
+    "s": "go"
+  },
+  "twister": {
+    "n": "Twister",
+    "s": "go"
+  },
+  "u-turn": {
+    "n": "Fazer Retorno",
+    "s": "tcgdex"
+  },
+  "upper-hand": {
+    "n": "Supermão",
+    "s": "go"
+  },
+  "uproar": {
+    "n": "Tumulto",
+    "s": "tcgdex"
+  },
+  "v-create": {
+    "n": "Criação V",
+    "s": "go"
+  },
+  "vacuum-wave": {
+    "n": "Onda de Vácuo",
+    "s": "tcgdex"
+  },
+  "venoshock": {
+    "n": "Venochoque",
+    "s": "tcgp"
+  },
+  "vice-grip": {
+    "n": "Agarramento Compressor",
+    "s": "go"
+  },
+  "vine-whip": {
+    "n": "Chicote de Vinha",
+    "s": "go"
+  },
+  "volt-switch": {
+    "n": "Troca Elétrica",
+    "s": "go"
+  },
+  "volt-tackle": {
+    "n": "Investida Trovão",
+    "s": "go"
+  },
+  "wake-up-slap": {
+    "n": "Tapa do Despertar",
+    "s": "tcgdex"
+  },
+  "water-gun": {
+    "n": "Revólver d'Água",
+    "s": "go"
+  },
+  "water-pulse": {
+    "n": "Pulso d'Água",
+    "s": "go"
+  },
+  "water-shuriken": {
+    "n": "Estrela Ninja de Água",
+    "s": "go"
+  },
+  "waterfall": {
+    "n": "Cachoeira",
+    "s": "go"
+  },
+  "weather-ball": {
+    "n": "Esfera Climática",
+    "s": "go"
+  },
+  "whirlpool": {
+    "n": "Redemoinho",
+    "s": "tcgdex"
+  },
+  "whirlwind": {
+    "n": "Ataque de Vento",
+    "s": "tcgdex"
+  },
+  "wild-charge": {
+    "n": "Ataque Selvagem",
+    "s": "go"
+  },
+  "wildbolt-storm": {
+    "n": "Tempestade Chocante",
+    "s": "go"
+  },
+  "will-o-wisp": {
+    "n": "Fogo Fátuo",
+    "s": "tcgp"
+  },
+  "wing-attack": {
+    "n": "Ataque de Asa",
+    "s": "go"
+  },
+  "wish": {
+    "n": "Desejo",
+    "s": "tcgdex"
+  },
+  "withdraw": {
+    "n": "Retirada",
+    "s": "tcgdex"
+  },
+  "wood-hammer": {
+    "n": "Martelo de Madeira",
+    "s": "tcgdex"
+  },
+  "work-up": {
+    "n": "Elaborado",
+    "s": "tcgdex"
+  },
+  "worry-seed": {
+    "n": "Semente de Preocupação",
+    "s": "tcgp"
+  },
+  "wrap": {
+    "n": "Embrulho",
+    "s": "go"
+  },
+  "x-scissor": {
+    "n": "Tesoura X",
+    "s": "go"
+  },
+  "yawn": {
+    "n": "Bocejo",
+    "s": "go"
+  },
+  "zap-cannon": {
+    "n": "Canhão Zap",
+    "s": "go"
+  },
+  "zen-headbutt": {
+    "n": "Cabeçada Zen",
+    "s": "go"
+  },
+  "zing-zap": {
+    "n": "Eletro Zap",
+    "s": "tcgdex"
+  }
+}

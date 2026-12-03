@@ -1,0 +1,54 @@
+{
+  "dragon-scale": {
+    "n": "Escama de Dragão",
+    "s": "go"
+  },
+  "dusk-stone": {
+    "n": "Pedra do Crepúsculo",
+    "s": "tcgdex"
+  },
+  "kings-rock": {
+    "n": "Pedra do Rei",
+    "s": "go"
+  },
+  "light-ball": {
+    "n": "Esfera de Luz",
+    "s": "tcgdex"
+  },
+  "metal-coat": {
+    "n": "Revestimento Metálico",
+    "s": "go"
+  },
+  "meteorite": {
+    "n": "Meteorito",
+    "s": "go"
+  },
+  "rusted-shield": {
+    "n": "Escudo Enferrujado",
+    "s": "tcgdex"
+  },
+  "rusted-sword": {
+    "n": "Espada Enferrujada",
+    "s": "tcgdex"
+  },
+  "sun-stone": {
+    "n": "Pedra Solar",
+    "s": "go"
+  },
+  "sweet-apple": {
+    "n": "Maçã Doce",
+    "s": "go"
+  },
+  "syrupy-apple": {
+    "n": "Maçã Xaropenta",
+    "s": "go"
+  },
+  "tart-apple": {
+    "n": "Maçã Azeda",
+    "s": "go"
+  },
+  "up-grade": {
+    "n": "Melhora",
+    "s": "go"
+  }
+}

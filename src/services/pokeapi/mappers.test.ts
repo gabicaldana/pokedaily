@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { mapPokemon, mapSpecies, pickLocalized } from './mappers';
-import type { ApiPokemon, ApiPokemonSpecies } from './types';
+import { mapEvolutionChain, mapPokemon, mapSpecies, pickLocalized } from './mappers';
+import type { ApiEvolutionDetail, ApiPokemon, ApiPokemonSpecies } from './types';
 
 const lang = (name: string) => ({ name, url: '' });
-const res = (name: string) => ({ name, url: '' });
+const res = (name: string, url = '') => ({ name, url });
 
 describe('pickLocalized', () => {
   it('prefers pt-br, then pt, then en — and the latest entry within a language', () => {
@@ -35,6 +35,18 @@ describe('mapPokemon', () => {
       ],
       stats: [{ base_stat: 40, stat: res('hp') }],
       abilities: [{ is_hidden: true, slot: 3, ability: res('technician') }],
+      moves: [
+        {
+          move: res('confusion'),
+          version_group_details: [
+            {
+              level_learned_at: 7,
+              version_group: res('red-blue'),
+              move_learn_method: res('level-up'),
+            },
+          ],
+        },
+      ],
       sprites: {
         front_default: 's.png',
         other: { 'official-artwork': { front_default: 'a.png' } },
@@ -45,6 +57,9 @@ describe('mapPokemon', () => {
     expect(p.types).toEqual(['psychic', 'fairy']);
     expect(p.artworkUrl).toBe('a.png');
     expect(p.stats).toEqual([{ name: 'hp', base: 40 }]);
+    expect(p.learnset).toEqual([
+      { move: 'confusion', versionGroup: 'red-blue', method: 'level-up', level: 7 },
+    ]);
   });
 });
 
@@ -82,5 +97,56 @@ describe('mapSpecies', () => {
     expect(s.evolutionChainId).toBe(10);
     expect(s.generation).toBe(1);
     expect(s.category?.text).toBe('Mouse Pokémon');
+    expect(s.gameEntries).toEqual([
+      { version: 'red', text: 'When several of these Pokémon gather...', lang: 'en' },
+    ]);
+  });
+});
+
+describe('mapEvolutionChain', () => {
+  it('keeps the default method per stage', () => {
+    const detail = (over: Partial<ApiEvolutionDetail>): ApiEvolutionDetail => ({
+      trigger: res('level-up'),
+      min_level: null,
+      item: null,
+      held_item: null,
+      known_move: null,
+      known_move_type: null,
+      min_happiness: null,
+      min_affection: null,
+      min_beauty: null,
+      time_of_day: '',
+      gender: null,
+      location: null,
+      needs_overworld_rain: false,
+      turn_upside_down: false,
+      party_species: null,
+      party_type: null,
+      trade_species: null,
+      relative_physical_stats: null,
+      ...over,
+    });
+    const node = mapEvolutionChain({
+      id: 67,
+      chain: {
+        species: res('eevee', 'https://pokeapi.co/api/v2/pokemon-species/133/'),
+        evolution_details: [],
+        evolves_to: [
+          {
+            species: res('leafeon', 'https://pokeapi.co/api/v2/pokemon-species/470/'),
+            evolution_details: [
+              detail({ location: res('eterna-forest'), is_default: false }),
+              detail({ trigger: res('use-item'), item: res('leaf-stone'), is_default: true }),
+            ],
+            evolves_to: [],
+          },
+        ],
+      },
+    });
+    expect(node.speciesId).toBe(133);
+    const leafeon = node.children[0]!;
+    expect(leafeon.speciesId).toBe(470);
+    expect(leafeon.conditions).toHaveLength(1);
+    expect(leafeon.conditions[0]?.item).toBe('leaf-stone');
   });
 });

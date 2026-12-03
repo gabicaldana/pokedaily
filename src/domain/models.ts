@@ -65,6 +65,60 @@ export interface Pokemon {
   stats: { name: StatName; base: number }[];
   abilities: { name: string; hidden: boolean }[];
   baseExperience: number | null;
+  /** Every (move, game, method) pair from the API; filtered per game by domain/learnset.ts. */
+  learnset: LearnsetEntry[];
+}
+
+export interface LearnsetEntry {
+  move: string;
+  versionGroup: string;
+  /** PokéAPI learn method: level-up, machine, egg, tutor, train, reminder... */
+  method: string;
+  /** Level for level-up moves; 0 means "on evolution" or not applicable. */
+  level: number;
+}
+
+/** Pokédex text of one game version (in the language the API has it). */
+export interface GameEntry {
+  version: string;
+  text: string;
+  lang: string;
+}
+
+/** One way to evolve (PokéAPI evolution_details, only the fields we describe). */
+export interface EvolutionCondition {
+  trigger: string;
+  minLevel: number | null;
+  item: string | null;
+  heldItem: string | null;
+  knownMove: string | null;
+  knownMoveType: string | null;
+  minHappiness: number | null;
+  minAffection: number | null;
+  minBeauty: number | null;
+  timeOfDay: string;
+  gender: number | null;
+  location: string | null;
+  needsRain: boolean;
+  upsideDown: boolean;
+  partySpecies: string | null;
+  partyType: string | null;
+  tradeSpecies: string | null;
+  relativeStats: number | null;
+  usedMove: string | null;
+  minMoveCount: number | null;
+  minSteps: number | null;
+  minDamageTaken: number | null;
+  nearSpecialRock: boolean;
+  needsMultiplayer: boolean;
+}
+
+export interface EvolutionNode {
+  speciesId: number;
+  name: string;
+  /** How to evolve from the parent into this stage (alternatives); empty for the base stage. */
+  conditions: EvolutionCondition[];
+  children: EvolutionNode[];
 }
 
 export interface LocalizedText {
@@ -96,4 +150,5 @@ export interface Species {
   growthRate: string;
   evolutionChainId: number | null;
   evolvesFrom: string | null;
+  gameEntries: GameEntry[];
 }

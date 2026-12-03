@@ -14,6 +14,14 @@ export interface ApiPokemon {
   types: { slot: number; type: ApiNamedResource }[];
   stats: { base_stat: number; stat: ApiNamedResource }[];
   abilities: { is_hidden: boolean; slot: number; ability: ApiNamedResource }[];
+  moves: {
+    move: ApiNamedResource;
+    version_group_details: {
+      level_learned_at: number;
+      version_group: ApiNamedResource;
+      move_learn_method: ApiNamedResource;
+    }[];
+  }[];
   sprites: {
     front_default: string | null;
     other?: {
@@ -46,4 +54,43 @@ export interface ApiPokemonSpecies {
     language: ApiNamedResource;
     version: ApiNamedResource;
   }[];
+}
+
+export interface ApiEvolutionDetail {
+  trigger: ApiNamedResource;
+  min_level: number | null;
+  item: ApiNamedResource | null;
+  held_item: ApiNamedResource | null;
+  known_move: ApiNamedResource | null;
+  known_move_type: ApiNamedResource | null;
+  min_happiness: number | null;
+  min_affection: number | null;
+  min_beauty: number | null;
+  time_of_day: string;
+  gender: number | null;
+  location: ApiNamedResource | null;
+  needs_overworld_rain: boolean;
+  turn_upside_down: boolean;
+  party_species: ApiNamedResource | null;
+  party_type: ApiNamedResource | null;
+  trade_species: ApiNamedResource | null;
+  relative_physical_stats: number | null;
+  is_default?: boolean;
+  used_move?: ApiNamedResource | null;
+  min_move_count?: number | null;
+  min_steps?: number | null;
+  min_damage_taken?: number | null;
+  near_special_rock?: boolean;
+  needs_multiplayer?: boolean;
+}
+
+export interface ApiChainLink {
+  species: ApiNamedResource;
+  evolution_details: ApiEvolutionDetail[];
+  evolves_to: ApiChainLink[];
+}
+
+export interface ApiEvolutionChain {
+  id: number;
+  chain: ApiChainLink;
 }

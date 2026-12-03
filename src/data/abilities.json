@@ -1,0 +1,910 @@
+{
+  "stench": [
+    "Stench",
+    "By releasing a stench when attacking, the Pokémon may cause the target to flinch."
+  ],
+  "drizzle": ["Drizzle", "The Pokémon makes it rain when it enters a battle."],
+  "speed-boost": ["Speed Boost", "The Pokémon’s Speed stat is boosted every turn."],
+  "battle-armor": ["Battle Armor", "Hard armor protects the Pokémon from critical hits."],
+  "sturdy": [
+    "Sturdy",
+    "The Pokémon cannot be knocked out by a single hit as long as its HP is full. One-hit KO moves will also fail to knock it out."
+  ],
+  "damp": [
+    "Damp",
+    "The Pokémon dampens its surroundings, preventing all Pokémon from using explosive moves such as Self-Destruct."
+  ],
+  "limber": ["Limber", "The Pokémon’s limber body prevents it from being paralyzed."],
+  "sand-veil": ["Sand Veil", "Boosts the Pokémon’s evasiveness in a sandstorm."],
+  "static": [
+    "Static",
+    "The Pokémon is charged with static electricity and may paralyze attackers that make direct contact with it."
+  ],
+  "volt-absorb": [
+    "Volt Absorb",
+    "If hit by an Electric-type move, the Pokémon has its HP restored instead of taking damage."
+  ],
+  "water-absorb": [
+    "Water Absorb",
+    "If hit by a Water-type move, the Pokémon has its HP restored instead of taking damage."
+  ],
+  "oblivious": [
+    "Oblivious",
+    "The Pokémon is oblivious, keeping it from being infatuated, falling for taunts, or being affected by Intimidate."
+  ],
+  "cloud-nine": ["Cloud Nine", "Eliminates the effects of weather."],
+  "compound-eyes": ["Compound Eyes", "The Pokémon’s compound eyes boost its accuracy."],
+  "insomnia": ["Insomnia", "The Pokémon’s insomnia prevents it from falling asleep."],
+  "color-change": ["Color Change", "The Pokémon’s type becomes the type of the move used on it."],
+  "immunity": ["Immunity", "The Pokémon’s immune system prevents it from being poisoned."],
+  "flash-fire": [
+    "Flash Fire",
+    "If hit by a Fire-type move, the Pokémon absorbs the flames and uses them to power up its own Fire-type moves."
+  ],
+  "shield-dust": [
+    "Shield Dust",
+    "Protective dust shields the Pokémon from the additional effects of moves."
+  ],
+  "own-tempo": [
+    "Own Tempo",
+    "The Pokémon sticks to its own tempo, preventing it from becoming confused or being affected by Intimidate."
+  ],
+  "suction-cups": [
+    "Suction Cups",
+    "The Pokémon uses suction cups to stay in one spot. This protects it from moves and items that would force it to switch out."
+  ],
+  "intimidate": [
+    "Intimidate",
+    "When the Pokémon enters a battle, it intimidates opposing Pokémon and makes them cower, lowering their Attack stats."
+  ],
+  "shadow-tag": [
+    "Shadow Tag",
+    "The Pokémon steps on the opposing Pokémon’s shadows to prevent them from fleeing or switching out."
+  ],
+  "rough-skin": [
+    "Rough Skin",
+    "The Pokémon’s rough skin damages attackers that make direct contact with it."
+  ],
+  "wonder-guard": [
+    "Wonder Guard",
+    "Its mysterious power only lets supereffective moves hit the Pokémon."
+  ],
+  "levitate": [
+    "Levitate",
+    "By floating in the air, the Pokémon receives full immunity to all Ground-type moves."
+  ],
+  "effect-spore": [
+    "Effect Spore",
+    "Contact with the Pokémon may inflict poison, sleep, or paralysis on the attacker."
+  ],
+  "synchronize": [
+    "Synchronize",
+    "If the Pokémon is burned, paralyzed, or poisoned by another Pokémon, that Pokémon will be inflicted with the same status condition."
+  ],
+  "clear-body": [
+    "Clear Body",
+    "Prevents other Pokémon’s moves or Abilities from lowering the Pokémon’s stats."
+  ],
+  "natural-cure": [
+    "Natural Cure",
+    "The Pokémon’s status conditions are cured when it switches out."
+  ],
+  "lightning-rod": [
+    "Lightning Rod",
+    "The Pokémon draws in all Electric-type moves. Instead of taking damage from them, its Sp. Atk stat is boosted."
+  ],
+  "serene-grace": [
+    "Serene Grace",
+    "Raises the likelihood of additional effects occurring when the Pokémon uses its moves."
+  ],
+  "swift-swim": ["Swift Swim", "Boosts the Pokémon’s Speed stat in rain."],
+  "chlorophyll": ["Chlorophyll", "Boosts the Pokémon’s Speed stat in harsh sunlight."],
+  "illuminate": [
+    "Illuminate",
+    "By illuminating its surroundings, the Pokémon prevents its accuracy from being lowered."
+  ],
+  "trace": ["Trace", "When it enters a battle, the Pokémon copies an opposing Pokémon’s Ability."],
+  "huge-power": ["Huge Power", "Doubles the Pokémon’s Attack stat."],
+  "poison-point": ["Poison Point", "Contact with the Pokémon may poison the attacker."],
+  "inner-focus": [
+    "Inner Focus",
+    "The Pokémon’s intense focus prevents it from flinching or being affected by Intimidate."
+  ],
+  "magma-armor": ["Magma Armor", "The Pokémon’s hot magma coating prevents it from being frozen."],
+  "water-veil": ["Water Veil", "The Pokémon’s water veil prevents it from being burned."],
+  "magnet-pull": [
+    "Magnet Pull",
+    "Prevents Steel-type Pokémon from fleeing by pulling them in with magnetism."
+  ],
+  "soundproof": [
+    "Soundproof",
+    "Soundproofing gives the Pokémon full immunity to all sound-based moves."
+  ],
+  "rain-dish": ["Rain Dish", "The Pokémon gradually regains HP in rain."],
+  "sand-stream": ["Sand Stream", "The Pokémon summons a sandstorm when it enters a battle."],
+  "pressure": [
+    "Pressure",
+    "Puts other Pokémon under pressure, causing them to expend more PP to use their moves."
+  ],
+  "thick-fat": [
+    "Thick Fat",
+    "The Pokémon is protected by a layer of thick fat, which halves the damage taken from Fire- and Ice-type moves."
+  ],
+  "early-bird": ["Early Bird", "The Pokémon awakens from sleep twice as fast as other Pokémon."],
+  "flame-body": ["Flame Body", "Contact with the Pokémon may burn the attacker."],
+  "run-away": ["Run Away", "Enables a sure getaway from wild Pokémon."],
+  "keen-eye": ["Keen Eye", "The Pokémon’s keen eyes prevent its accuracy from being lowered."],
+  "hyper-cutter": [
+    "Hyper Cutter",
+    "The Pokémon’s prized, mighty pincers prevent other Pokémon from lowering its Attack stat."
+  ],
+  "pickup": [
+    "Pickup",
+    "The Pokémon may pick up an item another Pokémon used during a battle. It may pick up items outside of battle, too."
+  ],
+  "truant": [
+    "Truant",
+    "Each time the Pokémon uses a move, it spends the next turn loafing around."
+  ],
+  "hustle": ["Hustle", "Boosts the Pokémon’s Attack stat but lowers its accuracy."],
+  "cute-charm": [
+    "Cute Charm",
+    "The Pokémon may infatuate attackers that make direct contact with it."
+  ],
+  "plus": [
+    "Plus",
+    "Boosts the Sp. Atk stat of the Pokémon if an ally with the Plus or Minus Ability is also in battle."
+  ],
+  "minus": [
+    "Minus",
+    "Boosts the Sp. Atk stat of the Pokémon if an ally with the Plus or Minus Ability is also in battle."
+  ],
+  "forecast": [
+    "Forecast",
+    "The Pokémon transforms with the weather to change its type to Water, Fire, or Ice."
+  ],
+  "sticky-hold": [
+    "Sticky Hold",
+    "The Pokémon’s held items cling to its sticky body and cannot be removed by other Pokémon."
+  ],
+  "shed-skin": [
+    "Shed Skin",
+    "The Pokémon may cure its own status conditions by shedding its skin."
+  ],
+  "guts": [
+    "Guts",
+    "It’s so gutsy that having a status condition boosts the Pokémon’s Attack stat."
+  ],
+  "marvel-scale": [
+    "Marvel Scale",
+    "The Pokémon’s marvelous scales boost its Defense stat if it has a status condition."
+  ],
+  "liquid-ooze": [
+    "Liquid Ooze",
+    "The strong stench of the Pokémon’s oozed liquid damages attackers that use HP-draining moves."
+  ],
+  "overgrow": ["Overgrow", "Powers up Grass-type moves when the Pokémon’s HP is low."],
+  "blaze": ["Blaze", "Powers up Fire-type moves when the Pokémon’s HP is low."],
+  "torrent": ["Torrent", "Powers up Water-type moves when the Pokémon’s HP is low."],
+  "swarm": ["Swarm", "Powers up Bug-type moves when the Pokémon’s HP is low."],
+  "rock-head": ["Rock Head", "Protects the Pokémon from recoil damage."],
+  "drought": ["Drought", "Turns the sunlight harsh when the Pokémon enters a battle."],
+  "arena-trap": ["Arena Trap", "Prevents opposing Pokémon from fleeing from battle."],
+  "vital-spirit": [
+    "Vital Spirit",
+    "The Pokémon is full of vitality, and that prevents it from falling asleep."
+  ],
+  "white-smoke": [
+    "White Smoke",
+    "The Pokémon is protected by its white smoke, which prevents other Pokémon from lowering its stats."
+  ],
+  "pure-power": ["Pure Power", "Using its pure power, the Pokémon doubles its Attack stat."],
+  "shell-armor": ["Shell Armor", "A hard shell protects the Pokémon from critical hits."],
+  "air-lock": ["Air Lock", "Eliminates the effects of weather."],
+  "tangled-feet": ["Tangled Feet", "Boosts the Pokémon’s evasiveness if it is confused."],
+  "motor-drive": [
+    "Motor Drive",
+    "The Pokémon takes no damage when hit by Electric-type moves. Instead, its Speed stat is boosted."
+  ],
+  "rivalry": [
+    "Rivalry",
+    "The Pokémon’s competitive spirit makes it deal more damage to Pokémon of the same gender, but less damage to Pokémon of the opposite gender."
+  ],
+  "steadfast": [
+    "Steadfast",
+    "The Pokémon’s determination boosts its Speed stat every time it flinches."
+  ],
+  "snow-cloak": ["Snow Cloak", "Boosts the Pokémon’s evasiveness in snow."],
+  "gluttony": [
+    "Gluttony",
+    "If the Pokémon is holding a Berry to be eaten when its HP is low, it will instead eat the Berry when its HP drops to half or less."
+  ],
+  "anger-point": [
+    "Anger Point",
+    "The Pokémon is angered when it takes a critical hit, and that maxes its Attack stat."
+  ],
+  "unburden": ["Unburden", "Boosts the Speed stat if the Pokémon’s held item is used or lost."],
+  "heatproof": [
+    "Heatproof",
+    "The Pokémon’s heatproof body halves the damage taken from Fire-type moves."
+  ],
+  "simple": ["Simple", "Doubles the effects of the Pokémon’s stat changes."],
+  "dry-skin": [
+    "Dry Skin",
+    "Restores the Pokémon’s HP in rain or when it is hit by Water-type moves. Reduces HP in harsh sunlight, and increases the damage received from Fire-type moves."
+  ],
+  "download": [
+    "Download",
+    "The Pokémon compares an opposing Pokémon's Defense and Sp. Def stats before raising its own Attack or Sp. Atk stat—whichever will be more effective."
+  ],
+  "iron-fist": ["Iron Fist", "Powers up punching moves."],
+  "poison-heal": [
+    "Poison Heal",
+    "If poisoned, the Pokémon has its HP restored instead of taking damage."
+  ],
+  "adaptability": ["Adaptability", "Powers up moves of the same type as the Pokémon."],
+  "skill-link": ["Skill Link", "Maximizes the number of times multistrike moves hit."],
+  "hydration": ["Hydration", "Cures the Pokémon’s status conditions in rain."],
+  "solar-power": [
+    "Solar Power",
+    "In harsh sunlight, the Pokémon’s Sp. Atk stat is boosted, but its HP decreases every turn."
+  ],
+  "quick-feet": ["Quick Feet", "Boosts the Speed stat if the Pokémon has a status condition."],
+  "normalize": [
+    "Normalize",
+    "All the Pokémon’s moves become Normal type. The power of those moves is boosted a little."
+  ],
+  "sniper": [
+    "Sniper",
+    "If the Pokémon's attack lands a critical hit, the attack is powered up even further."
+  ],
+  "magic-guard": ["Magic Guard", "The Pokémon only takes damage from attacks."],
+  "no-guard": [
+    "No Guard",
+    "The Pokémon employs no-guard tactics to ensure incoming and outgoing attacks always land."
+  ],
+  "stall": ["Stall", "The Pokémon is always the last to use its moves."],
+  "technician": [
+    "Technician",
+    "Powers up weak moves so the Pokémon can deal more damage with them."
+  ],
+  "leaf-guard": ["Leaf Guard", "Prevents status conditions in harsh sunlight."],
+  "klutz": ["Klutz", "The Pokémon can’t use any held items."],
+  "mold-breaker": [
+    "Mold Breaker",
+    "The Pokémon’s moves are unimpeded by the Ability of the target."
+  ],
+  "super-luck": [
+    "Super Luck",
+    "The Pokémon is so lucky that the critical-hit ratios of its moves are boosted."
+  ],
+  "aftermath": [
+    "Aftermath",
+    "Damages the attacker if it knocks out the Pokémon with a move that makes direct contact."
+  ],
+  "anticipation": ["Anticipation", "The Pokémon can sense an opposing Pokémon’s dangerous moves."],
+  "forewarn": [
+    "Forewarn",
+    "When it enters a battle, the Pokémon can tell one of the moves an opposing Pokémon has."
+  ],
+  "unaware": ["Unaware", "When attacking, the Pokémon ignores the target’s stat changes."],
+  "tinted-lens": [
+    "Tinted Lens",
+    "The Pokémon can use “not very effective” moves to deal regular damage."
+  ],
+  "filter": ["Filter", "Reduces the power of supereffective attacks that hit the Pokémon."],
+  "slow-start": ["Slow Start", "For five turns, the Pokémon’s Attack and Speed stats are halved."],
+  "scrappy": [
+    "Scrappy",
+    "The Pokémon can hit Ghost-type Pokémon with Normal- and Fighting-type moves. It is also unaffected by Intimidate."
+  ],
+  "storm-drain": [
+    "Storm Drain",
+    "The Pokémon draws in all Water-type moves. Instead of taking damage from them, its Sp. Atk stat is boosted."
+  ],
+  "ice-body": ["Ice Body", "The Pokémon gradually regains HP in snow."],
+  "solid-rock": ["Solid Rock", "Reduces the power of supereffective attacks that hit the Pokémon."],
+  "snow-warning": ["Snow Warning", "The Pokémon makes it snow when it enters a battle."],
+  "honey-gather": ["Honey Gather", "The Pokémon may gather Honey after a battle."],
+  "frisk": [
+    "Frisk",
+    "When it enters a battle, the Pokémon can check an opposing Pokémon’s held item."
+  ],
+  "reckless": ["Reckless", "Powers up moves that have recoil damage."],
+  "multitype": ["Multitype", "Changes the Pokémon’s type to match the plate it holds."],
+  "flower-gift": [
+    "Flower Gift",
+    "Boosts the Attack and Sp. Def stats of the Pokémon and its allies in harsh sunlight."
+  ],
+  "bad-dreams": ["Bad Dreams", "Damages opposing Pokémon that are asleep."],
+  "pickpocket": [
+    "Pickpocket",
+    "The Pokémon steals the held item from attackers that make direct contact with it."
+  ],
+  "sheer-force": [
+    "Sheer Force",
+    "Removes any additional effects from the Pokémon’s moves, but increases the moves’ power."
+  ],
+  "contrary": [
+    "Contrary",
+    "Reverses any stat changes affecting the Pokémon so that attempts to boost its stats instead lower them— and attempts to lower its stats will boost them."
+  ],
+  "unnerve": ["Unnerve", "Unnerves opposing Pokémon and makes them unable to eat Berries."],
+  "defiant": [
+    "Defiant",
+    "If the Pokémon has any stat lowered by an opposing Pokémon, its Attack stat will be boosted sharply."
+  ],
+  "defeatist": [
+    "Defeatist",
+    "Halves the Pokémon’s Attack and Sp. Atk stats when its HP drops to half or less."
+  ],
+  "cursed-body": ["Cursed Body", "May disable a move that has dealt damage to the Pokémon."],
+  "healer": ["Healer", "Sometimes cures the status conditions of the Pokémon’s allies."],
+  "friend-guard": ["Friend Guard", "Reduces damage dealt to allies."],
+  "weak-armor": [
+    "Weak Armor",
+    "The Pokémon’s Defense stat is lowered when it takes damage from physical moves, but its Speed stat is sharply boosted."
+  ],
+  "heavy-metal": ["Heavy Metal", "Doubles the Pokémon’s weight."],
+  "light-metal": ["Light Metal", "Halves the Pokémon’s weight."],
+  "multiscale": [
+    "Multiscale",
+    "Reduces the amount of damage the Pokémon takes while its HP is full."
+  ],
+  "toxic-boost": ["Toxic Boost", "Powers up physical moves when the Pokémon is poisoned."],
+  "flare-boost": ["Flare Boost", "Powers up special moves when the Pokémon is burned."],
+  "harvest": ["Harvest", "May create another Berry after one is used."],
+  "telepathy": ["Telepathy", "The Pokémon anticipates and dodges the attacks of its allies."],
+  "moody": [
+    "Moody",
+    "Every turn, one of the Pokémon’s stats will be boosted sharply but another stat will be lowered."
+  ],
+  "overcoat": [
+    "Overcoat",
+    "The Pokémon takes no damage from sandstorms. It is also protected from the effects of powders and spores."
+  ],
+  "poison-touch": ["Poison Touch", "May poison a target when the Pokémon makes contact."],
+  "regenerator": [
+    "Regenerator",
+    "The Pokémon has a little of its HP restored when withdrawn from battle."
+  ],
+  "big-pecks": ["Big Pecks", "Prevents the Pokémon from having its Defense stat lowered."],
+  "sand-rush": ["Sand Rush", "Boosts the Pokémon’s Speed stat in a sandstorm."],
+  "wonder-skin": ["Wonder Skin", "Makes status moves more likely to miss the Pokémon."],
+  "analytic": [
+    "Analytic",
+    "Boosts the power of the Pokémon’s move if it is the last to act that turn."
+  ],
+  "illusion": [
+    "Illusion",
+    "The Pokémon fools opponents by entering battle disguised as the last Pokémon in its Trainer’s party."
+  ],
+  "imposter": ["Imposter", "The Pokémon transforms itself into the Pokémon it’s facing."],
+  "infiltrator": [
+    "Infiltrator",
+    "The Pokémon’s moves are unaffected by the target’s barriers, substitutes, and the like."
+  ],
+  "mummy": ["Mummy", "Contact with the Pokémon changes the attacker’s Ability to Mummy."],
+  "moxie": [
+    "Moxie",
+    "When the Pokémon knocks out a target, it shows moxie, which boosts its Attack stat."
+  ],
+  "justified": [
+    "Justified",
+    "When the Pokémon is hit by a Dark-type attack, its Attack stat is boosted by its sense of justice."
+  ],
+  "rattled": [
+    "Rattled",
+    "The Pokémon gets scared when hit by a Dark-, Ghost-, or Bug-type attack or if intimidated, which boosts its Speed stat."
+  ],
+  "magic-bounce": [
+    "Magic Bounce",
+    "The Pokémon reflects status moves instead of getting hit by them."
+  ],
+  "sap-sipper": [
+    "Sap Sipper",
+    "The Pokémon takes no damage when hit by Grass-type moves. Instead, its Attack stat is boosted."
+  ],
+  "prankster": ["Prankster", "Gives priority to the Pokémon’s status moves."],
+  "sand-force": [
+    "Sand Force",
+    "Boosts the power of Rock-, Ground-, and Steel-type moves in a sandstorm."
+  ],
+  "iron-barbs": [
+    "Iron Barbs",
+    "The Pokémon’s iron barbs damage the attacker if it makes direct contact."
+  ],
+  "zen-mode": ["Zen Mode", "Changes the Pokémon’s shape when its HP drops to half or less."],
+  "victory-star": ["Victory Star", "Boosts the accuracy of the Pokémon and its allies."],
+  "turboblaze": ["Turboblaze", "The Pokémon's moves are unimpeded by the Ability of the target."],
+  "teravolt": ["Teravolt", "The Pokémon's moves are unimpeded by the Ability of the target."],
+  "aroma-veil": [
+    "Aroma Veil",
+    "Protects the Pokémon and its allies from effects that prevent the use of moves."
+  ],
+  "flower-veil": [
+    "Flower Veil",
+    "Ally Grass-type Pokémon are protected from status conditions and the lowering of their stats."
+  ],
+  "cheek-pouch": [
+    "Cheek Pouch",
+    "The Pokémon’s HP is restored when it eats any Berry, in addition to the Berry’s usual effect."
+  ],
+  "protean": [
+    "Protean",
+    "Changes the Pokémon’s type to the type of the move it’s about to use. This works only once each time the Pokémon enters battle."
+  ],
+  "fur-coat": ["Fur Coat", "Halves the damage from physical moves."],
+  "magician": ["Magician", "The Pokémon steals the held item from any target it hits with a move."],
+  "bulletproof": ["Bulletproof", "Protects the Pokémon from ball and bomb moves."],
+  "competitive": [
+    "Competitive",
+    "Boosts the Pokémon’s Sp. Atk stat sharply when its stats are lowered by an opposing Pokémon."
+  ],
+  "strong-jaw": ["Strong Jaw", "The Pokémon’s strong jaw boosts the power of its biting moves."],
+  "refrigerate": [
+    "Refrigerate",
+    "Normal-type moves become Ice-type moves. The power of those moves is boosted a little."
+  ],
+  "sweet-veil": ["Sweet Veil", "Prevents the Pokémon and its allies from falling asleep."],
+  "stance-change": [
+    "Stance Change",
+    "The Pokémon changes its form to Blade Forme when it uses an attack move and changes to Shield Forme when it uses King’s Shield."
+  ],
+  "gale-wings": [
+    "Gale Wings",
+    "Gives priority to the Pokémon’s Flying-type moves while its HP is full."
+  ],
+  "mega-launcher": ["Mega Launcher", "Powers up pulse moves."],
+  "grass-pelt": ["Grass Pelt", "Boosts the Pokémon’s Defense stat on Grassy Terrain."],
+  "symbiosis": [
+    "Symbiosis",
+    "The Pokémon passes its held item to an ally that has used up an item."
+  ],
+  "tough-claws": ["Tough Claws", "Powers up moves that make direct contact."],
+  "pixilate": [
+    "Pixilate",
+    "Normal-type moves become Fairy-type moves. The power of those moves is boosted a little."
+  ],
+  "gooey": ["Gooey", "Contact with the Pokémon lowers the attacker’s Speed stat."],
+  "aerilate": [
+    "Aerilate",
+    "Normal-type moves become Flying-type moves. The power of those moves is boosted a little."
+  ],
+  "parental-bond": ["Parental Bond", "The parent and child attack one after the other."],
+  "dark-aura": ["Dark Aura", "Powers up the Dark-type moves of all Pokémon on the field."],
+  "fairy-aura": ["Fairy Aura", "Powers up the Fairy-type moves of all Pokémon on the field."],
+  "aura-break": [
+    "Aura Break",
+    "The effects of “Aura” Abilities are reversed to lower the power of affected moves."
+  ],
+  "primordial-sea": [
+    "Primordial Sea",
+    "The Pokémon changes the weather to nullify Fire-type attacks."
+  ],
+  "desolate-land": [
+    "Desolate Land",
+    "The Pokémon changes the weather to nullify Water-type attacks."
+  ],
+  "delta-stream": [
+    "Delta Stream",
+    "The Pokémon changes the weather so that no moves are super effective against the Flying type."
+  ],
+  "stamina": ["Stamina", "Boosts the Defense stat when the Pokémon is hit by an attack."],
+  "wimp-out": ["Wimp Out", "The Pokémon cowardly switches out when its HP drops to half or less."],
+  "emergency-exit": [
+    "Emergency Exit",
+    "The Pokémon, sensing danger, switches out when its HP drops to half or less."
+  ],
+  "water-compaction": [
+    "Water Compaction",
+    "Boosts the Defense stat sharply when the Pokémon is hit by a Water-type move."
+  ],
+  "merciless": [
+    "Merciless",
+    "The Pokémon’s attacks become critical hits if the target is poisoned."
+  ],
+  "shields-down": [
+    "Shields Down",
+    "When its HP drops to half or less, the Pokémon's shell breaks and it becomes aggressive."
+  ],
+  "stakeout": [
+    "Stakeout",
+    "Doubles the damage dealt to a target that has just switched into battle."
+  ],
+  "water-bubble": [
+    "Water Bubble",
+    "Lowers the power of Fire-type moves that hit the Pokémon and prevents it from being burned."
+  ],
+  "steelworker": ["Steelworker", "Powers up Steel-type moves."],
+  "berserk": [
+    "Berserk",
+    "Boosts the Pokémon’s Sp. Atk stat when it takes a hit that causes its HP to drop to half or less."
+  ],
+  "slush-rush": ["Slush Rush", "Boosts the Pokémon’s Speed stat in snow."],
+  "long-reach": [
+    "Long Reach",
+    "The Pokémon uses its moves without making contact with the target."
+  ],
+  "liquid-voice": ["Liquid Voice", "Sound-based moves become Water-type moves."],
+  "triage": ["Triage", "Gives priority to the Pokémon's healing moves."],
+  "galvanize": [
+    "Galvanize",
+    "Normal-type moves become Electric-type moves. The power of those moves is boosted a little."
+  ],
+  "surge-surfer": ["Surge Surfer", "Doubles the Pokémon’s Speed stat on Electric Terrain."],
+  "schooling": [
+    "Schooling",
+    "When it has a lot of HP, the Pokémon forms a powerful school. It stops schooling when its HP is low."
+  ],
+  "disguise": [
+    "Disguise",
+    "Once per battle, the shroud that covers the Pokémon can protect it from an attack."
+  ],
+  "battle-bond": [
+    "Battle Bond",
+    "When the Pokémon knocks out a target, its bond with its Trainer is strengthened, and its Attack, Sp. Atk, and Speed stats are boosted."
+  ],
+  "power-construct": [
+    "Power Construct",
+    "Cells gather to aid the Pokémon when its HP drops to half or less, causing it to change into its Complete Forme."
+  ],
+  "corrosion": [
+    "Corrosion",
+    "The Pokémon can poison the target even if it’s a Steel or Poison type."
+  ],
+  "comatose": [
+    "Comatose",
+    "The Pokémon is always drowsing and will never wake up. It can attack while in its sleeping state."
+  ],
+  "queenly-majesty": [
+    "Queenly Majesty",
+    "When the Pokémon uses Surf or Dive, it will come back with prey. When it takes damage, it will spit out the prey to attack."
+  ],
+  "innards-out": [
+    "Innards Out",
+    "When the Pokémon is knocked out, it damages its attacker by the amount equal to the HP it had left before it was hit."
+  ],
+  "dancer": [
+    "Dancer",
+    "Whenever a dance move is used in battle, the Pokémon will copy the user to immediately perform that dance move itself."
+  ],
+  "battery": ["Battery", "Powers up ally Pokémon's special moves."],
+  "fluffy": [
+    "Fluffy",
+    "Halves the damage taken from moves that make direct contact, but doubles that of Fire-type moves."
+  ],
+  "dazzling": [
+    "Dazzling",
+    "The Pokémon dazzles its opponents, making them unable to use priority moves against the Pokémon or its allies."
+  ],
+  "soul-heart": [
+    "Soul-Heart",
+    "Boosts the Pokémon’s Sp. Atk stat every time another Pokémon faints."
+  ],
+  "tangling-hair": ["Tangling Hair", "Contact with the Pokémon lowers the attacker’s Speed stat."],
+  "receiver": ["Receiver", "The Pokémon copies the Ability of a defeated ally."],
+  "power-of-alchemy": ["Power of Alchemy", "The Pokémon copies the Ability of a defeated ally."],
+  "beast-boost": [
+    "Beast Boost",
+    "Boosts the Pokémon’s most proficient stat every time it knocks out a target."
+  ],
+  "rks-system": ["RKS System", "Changes the Pokémon’s type to match the memory disc it holds."],
+  "electric-surge": [
+    "Electric Surge",
+    "Turns the ground into Electric Terrain when the Pokémon enters a battle."
+  ],
+  "psychic-surge": [
+    "Psychic Surge",
+    "Turns the ground into Psychic Terrain when the Pokémon enters a battle."
+  ],
+  "misty-surge": [
+    "Misty Surge",
+    "Turns the ground into Misty Terrain when the Pokémon enters a battle."
+  ],
+  "grassy-surge": [
+    "Grassy Surge",
+    "Turns the ground into Grassy Terrain when the Pokémon enters a battle."
+  ],
+  "full-metal-body": [
+    "Full Metal Body",
+    "Prevents other Pokémon’s moves or Abilities from lowering the Pokémon’s stats."
+  ],
+  "shadow-shield": [
+    "Shadow Shield",
+    "Reduces the amount of damage the Pokémon takes while its HP is full."
+  ],
+  "prism-armor": [
+    "Prism Armor",
+    "Reduces the power of supereffective attacks that hit the Pokémon."
+  ],
+  "neuroforce": ["Neuroforce", "Powers up the Pokémon’s supereffective attacks even further."],
+  "intrepid-sword": [
+    "Intrepid Sword",
+    "Boosts the Pokémon’s Attack stat the first time the Pokémon enters a battle."
+  ],
+  "dauntless-shield": [
+    "Dauntless Shield",
+    "Boosts the Pokémon’s Defense stat the first time the Pokémon enters a battle."
+  ],
+  "libero": [
+    "Libero",
+    "Changes the Pokémon’s type to the type of the move it’s about to use. This works only once each time the Pokémon enters battle."
+  ],
+  "ball-fetch": [
+    "Ball Fetch",
+    "If the Pokémon is not holding an item, it will fetch the Poké Ball from the first failed throw of the battle."
+  ],
+  "cotton-down": [
+    "Cotton Down",
+    "When the Pokémon is hit by an attack, it scatters cotton fluff around and lowers the Speed stats of all Pokémon except itself."
+  ],
+  "propeller-tail": [
+    "Propeller Tail",
+    "Ignores the effects of opposing Pokémon’s Abilities and moves that draw in moves."
+  ],
+  "mirror-armor": [
+    "Mirror Armor",
+    "Bounces back only the stat-lowering effects that the Pokémon receives."
+  ],
+  "gulp-missile": [
+    "Gulp Missile",
+    "When the Pokémon uses Surf or Dive, it will come back with prey. When it takes damage, it will spit out the prey to attack."
+  ],
+  "stalwart": [
+    "Stalwart",
+    "Ignores the effects of opposing Pokémon's Abilities and moves that draw in moves."
+  ],
+  "steam-engine": [
+    "Steam Engine",
+    "Boosts the Speed stat drastically when the Pokémon is hit by a Fire- or Water-type move."
+  ],
+  "punk-rock": [
+    "Punk Rock",
+    "Boosts the power of sound-based moves. The Pokémon also takes half the damage from these kinds of moves."
+  ],
+  "sand-spit": ["Sand Spit", "The Pokémon creates a sandstorm when it’s hit by an attack."],
+  "ice-scales": [
+    "Ice Scales",
+    "The Pokémon is protected by ice scales, which halve the damage taken from special moves."
+  ],
+  "ripen": ["Ripen", "Ripens Berries and doubles their effect."],
+  "ice-face": [
+    "Ice Face",
+    "The Pokémon’s ice head can take a physical attack as a substitute, but the attack also changes the Pokémon’s appearance. The ice will be restored when it snows."
+  ],
+  "power-spot": ["Power Spot", "Just being next to the Pokémon powers up moves."],
+  "mimicry": ["Mimicry", "Changes the Pokémon’s type depending on the terrain."],
+  "screen-cleaner": [
+    "Screen Cleaner",
+    "When the Pokémon enters a battle, the effects of Light Screen, Reflect, and Aurora Veil are nullified for both opposing and ally Pokémon."
+  ],
+  "steely-spirit": [
+    "Steely Spirit",
+    "Powers up the Steel-type moves of the Pokémon and its allies."
+  ],
+  "perish-body": [
+    "Perish Body",
+    "When hit by a move that makes direct contact, the Pokémon and the attacker will faint after three turns unless they switch out of battle."
+  ],
+  "wandering-spirit": [
+    "Wandering Spirit",
+    "The Pokémon exchanges Abilities with a Pokémon that hits it with a move that makes direct contact."
+  ],
+  "gorilla-tactics": [
+    "Gorilla Tactics",
+    "Boosts the Pokémon’s Attack stat but only allows the use of the first selected move."
+  ],
+  "neutralizing-gas": [
+    "Neutralizing Gas",
+    "While the Pokémon is in the battle, the effects of all other Pokémon's Abilities will be nullified or will not be triggered."
+  ],
+  "pastel-veil": ["Pastel Veil", "Prevents the Pokémon and its allies from being poisoned."],
+  "hunger-switch": [
+    "Hunger Switch",
+    "The Pokémon changes its form, alternating between its Full Belly Mode and Hangry Mode after the end of every turn."
+  ],
+  "quick-draw": ["Quick Draw", "Enables the Pokémon to move first occasionally."],
+  "unseen-fist": [
+    "Unseen Fist",
+    "If the Pokémon uses moves that make direct contact, it can attack the target even if the target protects itself."
+  ],
+  "curious-medicine": [
+    "Curious Medicine",
+    "When the Pokémon enters a battle, it scatters medicine from its shell, which removes all stat changes from allies."
+  ],
+  "transistor": ["Transistor", "Powers up Electric-type moves."],
+  "dragons-maw": ["Dragon’s Maw", "Powers up Dragon-type moves."],
+  "chilling-neigh": [
+    "Chilling Neigh",
+    "When the Pokémon knocks out a target, it utters a chilling neigh, which boosts its Attack stat."
+  ],
+  "grim-neigh": [
+    "Grim Neigh",
+    "When the Pokémon knocks out a target, it utters a terrifying neigh, which boosts its Sp. Atk stat."
+  ],
+  "as-one-glastrier": [
+    "As One",
+    "This Ability combines the effects of both Calyrex's Unnerve Ability and Glastrier's Chilling Neigh Ability."
+  ],
+  "as-one-spectrier": [
+    "As One",
+    "This Ability combines the effects of both Calyrex’s Unnerve Ability and Spectrier’s Grim Neigh Ability."
+  ],
+  "lingering-aroma": [
+    "Lingering Aroma",
+    "Contact with the Pokémon changes the attacker’s Ability to Lingering Aroma."
+  ],
+  "seed-sower": [
+    "Seed Sower",
+    "Turns the ground into Grassy Terrain when the Pokémon is hit by an attack."
+  ],
+  "thermal-exchange": [
+    "Thermal Exchange",
+    "Boosts the Attack stat when the Pokémon is hit by a Fire-type move. The Pokémon also cannot be burned."
+  ],
+  "anger-shell": [
+    "Anger Shell",
+    "When an attack causes its HP to drop to half or less, the Pokémon gets angry. This lowers its Defense and Sp. Def stats but boosts its Attack, Sp. Atk, and Speed stats."
+  ],
+  "purifying-salt": [
+    "Purifying Salt",
+    "The Pokémon’s pure salt protects it from status conditions and halves the damage taken from Ghost-type moves."
+  ],
+  "well-baked-body": [
+    "Well-Baked Body",
+    "The Pokémon takes no damage when hit by Fire-type moves. Instead, its Defense stat is sharply boosted."
+  ],
+  "wind-rider": [
+    "Wind Rider",
+    "Boosts the Pokémon’s Attack stat if Tailwind takes effect or if the Pokémon is hit by a wind move. The Pokémon also takes no damage from wind moves."
+  ],
+  "guard-dog": [
+    "Guard Dog",
+    "Boosts the Pokémon’s Attack stat if intimidated. Moves and items that would force the Pokémon to switch out also fail to work."
+  ],
+  "rocky-payload": ["Rocky Payload", "Powers up Rock-type moves."],
+  "wind-power": [
+    "Wind Power",
+    "The Pokémon becomes charged when it is hit by a wind move, boosting the power of the next Electric-type move the Pokémon uses."
+  ],
+  "zero-to-hero": [
+    "Zero to Hero",
+    "The Pokémon transforms into its Hero Form when it switches out."
+  ],
+  "commander": [
+    "Commander",
+    "When the Pokémon enters a battle, it goes inside the mouth of an ally Dondozo if one is on the field. The Pokémon then issues commands from there."
+  ],
+  "electromorphosis": [
+    "Electromorphosis",
+    "The Pokémon becomes charged when it takes damage, boosting the power of the next Electric-type move the Pokémon uses."
+  ],
+  "protosynthesis": [
+    "Protosynthesis",
+    "Boosts the Pokémon’s most proficient stat in harsh sunlight or if the Pokémon is holding Booster Energy."
+  ],
+  "quark-drive": [
+    "Quark Drive",
+    "Boosts the Pokémon’s most proficient stat on Electric Terrain or if the Pokémon is holding Booster Energy."
+  ],
+  "good-as-gold": [
+    "Good as Gold",
+    "A body of pure, solid gold gives the Pokémon full immunity to other Pokémon’s status moves."
+  ],
+  "vessel-of-ruin": [
+    "Vessel of Ruin",
+    "The power of the Pokémon’s ruinous vessel lowers the Sp. Atk stats of all Pokémon except itself."
+  ],
+  "sword-of-ruin": [
+    "Sword of Ruin",
+    "The power of the Pokémon’s ruinous sword lowers the Defense stats of all Pokémon except itself."
+  ],
+  "tablets-of-ruin": [
+    "Tablets of Ruin",
+    "The power of the Pokémon’s ruinous wooden tablets lowers the Attack stats of all Pokémon except itself."
+  ],
+  "beads-of-ruin": [
+    "Beads of Ruin",
+    "The power of the Pokémon’s ruinous beads lowers the Sp. Def stats of all Pokémon except itself."
+  ],
+  "orichalcum-pulse": [
+    "Orichalcum Pulse",
+    "Turns the sunlight harsh when the Pokémon enters a battle. The ancient pulse thrumming through the Pokémon also boosts its Attack stat in harsh sunlight."
+  ],
+  "hadron-engine": [
+    "Hadron Engine",
+    "Turns the ground into Electric Terrain when the Pokémon enters a battle. The futuristic engine within the Pokémon also boosts its Sp. Atk stat on Electric Terrain."
+  ],
+  "opportunist": [
+    "Opportunist",
+    "If an opponent’s stat is boosted, the Pokémon seizes the opportunity to boost the same stat for itself."
+  ],
+  "cud-chew": [
+    "Cud Chew",
+    "When the Pokémon eats a Berry, it will regurgitate that Berry at the end of the next turn and eat it one more time."
+  ],
+  "sharpness": ["Sharpness", "Powers up slicing moves."],
+  "supreme-overlord": [
+    "Supreme Overlord",
+    "When the Pokémon enters a battle, its Attack and Sp. Atk stats are slightly boosted for each of the allies in its party that have already been defeated."
+  ],
+  "costar": ["Costar", "When the Pokémon enters a battle, it copies an ally’s stat changes."],
+  "toxic-debris": [
+    "Toxic Debris",
+    "Scatters poison spikes at the feet of the opposing team when the Pokémon takes damage from physical moves."
+  ],
+  "armor-tail": [
+    "Armor Tail",
+    "The mysterious tail covering the Pokémon’s head makes opponents unable to use priority moves against the Pokémon or its allies."
+  ],
+  "earth-eater": [
+    "Earth Eater",
+    "If hit by a Ground-type move, the Pokémon has its HP restored instead of taking damage."
+  ],
+  "mycelium-might": [
+    "Mycelium Might",
+    "The Pokémon will always act more slowly when using status moves, but these moves will be unimpeded by the Ability of the target."
+  ],
+  "minds-eye": [
+    "Mind’s Eye",
+    "The Pokémon ignores changes to opponents' evasiveness, its accuracy can't be lowered, and it can hit Ghost types with Normal-type and Fighting-type moves"
+  ],
+  "supersweet-syrup": [
+    "Supersweet Syrup",
+    "Lowers the evasion of opposing Pokémon by 1 stage when first sent into battle"
+  ],
+  "hospitality": [
+    "Hospitality",
+    "When the Pokémon enters a battle, it showers its ally with hospitality, restoring a small amount of the ally's HP"
+  ],
+  "toxic-chain": [
+    "Toxic Chain",
+    "The power of the Pokémon's toxic chain may badly poison any target the Pokémon hits with a move"
+  ],
+  "embody-aspect": [
+    "Embody Aspect",
+    "The Pokémon's heart fills with memories, causing the Mask to shine and one of the Pokémon's stats to be boosted."
+  ],
+  "tera-shift": [
+    "Tera Shift",
+    "When the Pokémon enters a battle, it absorbs the energy around itself and transforms into its Terastal Form."
+  ],
+  "tera-shell": [
+    "Tera Shell",
+    "The Pokémon's shell contains the powers of each type. All damage-dealing moves that hit the Pokémon when its HP is full will not be very effective."
+  ],
+  "teraform-zero": [
+    "Teraform Zero",
+    "When Terapagos changes into its Stellar Form, it uses its hidden powers to eliminate all effects of weather and terrain, reducing them to zero."
+  ],
+  "poison-puppeteer": [
+    "Poison Puppeteer",
+    "Pokémon poisoned by Pecharunt's moves will also become confused."
+  ],
+  "piercing-drill": [
+    "Piercing Drill",
+    "When the Pokémon uses contact moves, it can hit even targets that are protecting themselves, dealing 1/4 of the damage that the move would otherwise deal. Everything aside from the target's protective effects is still triggered."
+  ],
+  "dragonize": [
+    "Dragonize",
+    "The Pokémon's Normal-type moves become Dragon-type moves and their power is boosted by 20%."
+  ],
+  "mega-sol": [
+    "Mega Sol",
+    "Even when the sunlight has not turned harsh, the Pokémon can use its moves as if the weather were harsh sunlight."
+  ],
+  "spicy-spray": [
+    "Spicy Spray",
+    "When the Pokémon takes damage from a move, it burns the attacker."
+  ],
+  "eelevate": [
+    "Eelevate",
+    "The Pokémon floats off the ground, making it immune to Ground-type moves, as well as the Spikes, Toxic Spikes, and Sticky Web statuses. When the Pokémon knocks out a target with an attack, its highest stat is boosted by 1 stage."
+  ],
+  "fire-mane": ["Fire Mane", "Boosts the power of the Pokémon's Fire-type moves by 50%."],
+  "aura-guard": [
+    "Aura Guard",
+    "A Pokémon with Aura Guard takes half damage from moves that make contact. Moves affected by Long Reach which make contact will deal regular damage."
+  ]
+}

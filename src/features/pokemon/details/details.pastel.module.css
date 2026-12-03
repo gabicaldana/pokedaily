@@ -1,0 +1,398 @@
+/* Detail sections (Stage 5), classic soft skin. */
+
+.heading {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.subheading {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.lead {
+  margin: -4px 0 14px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--highlight-100);
+  color: #80600f;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* ---------- Type matchups ---------- */
+
+.matchups {
+  display: grid;
+  gap: 16px;
+}
+
+.matchList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.matchItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.multiplier {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+/* ---------- Abilities ---------- */
+
+.abilities {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ability {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.abilityHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.abilityName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.abilityText {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- Evolution chain ---------- */
+
+.evoList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evoStep {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: calc(var(--depth) * 14px);
+}
+
+.evoArrow {
+  flex-shrink: 0;
+  color: var(--brand-500);
+}
+
+.evoCard {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 8px 12px 8px 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform var(--dur-fast, 150ms) ease,
+    box-shadow var(--dur-fast, 150ms) ease;
+}
+
+.evoCard:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.evoCurrent {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+}
+
+.evoArt {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.evoArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.evoText {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.evoNo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.evoName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.evoHow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-700);
+}
+
+/* ---------- Moves ---------- */
+
+.gameField {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.fieldLabel {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.select {
+  min-height: 44px;
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232d6a3a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      right 14px center no-repeat,
+    var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  appearance: none;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 0 -4px 12px;
+  padding: 2px 4px;
+  scrollbar-width: none;
+}
+
+.tab {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+  color: #fff;
+}
+
+.tabCount {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.moves {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.move {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.move:last-child {
+  border-bottom: none;
+}
+
+.moveLevel {
+  flex-shrink: 0;
+  width: 46px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--brand-700);
+}
+
+.moveLevel abbr {
+  text-decoration: none;
+}
+
+.moveLevelLabel {
+  font-size: 0.7rem;
+  color: var(--text-soft);
+}
+
+.moveMain {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.moveName {
+  font-weight: 800;
+}
+
+.moveMeta {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+.more {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* ---------- Game entries ---------- */
+
+.entries > summary {
+  list-style: none;
+}
+
+.entries > summary::-webkit-details-marker {
+  display: none;
+}
+
+.entriesSummary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.entriesSummary .heading {
+  margin: 0;
+}
+
+.entriesSummary::after {
+  content: '';
+  margin-left: auto;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--brand-700);
+  border-bottom: 2px solid var(--brand-700);
+  transform: rotate(45deg);
+  transition: transform var(--dur-fast, 150ms) ease;
+}
+
+.entries[open] .entriesSummary::after {
+  transform: rotate(-135deg);
+}
+
+.entries[open] .entriesSummary {
+  margin-bottom: 12px;
+}
+
+.entryList {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  padding-left: 12px;
+  border-left: 3px solid var(--brand-200);
+}
+
+.entryGames {
+  margin: 0 0 2px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--brand-700);
+}
+
+.entryText {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}

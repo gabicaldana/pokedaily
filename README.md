@@ -8,14 +8,16 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 
 ## Scripts
 
-| Comando                              | O que faz                                                                       |
-| ------------------------------------ | ------------------------------------------------------------------------------- |
-| `npm run dev`                        | Servidor de desenvolvimento. Em dev, `?date=AAAA-MM-DD` simula outro dia.       |
-| `npm run build`                      | Typecheck + build de produção em `dist/`                                        |
-| `npm test`                           | Testes unitários (Vitest)                                                       |
-| `npm run lint` / `npm run typecheck` | Qualidade de código                                                             |
-| `npm run build:icons`                | Gera os ícones do app (PNG) e o favicon a partir do sprite da Poké Bola         |
-| `npm run build:index`                | Regenera `src/data/species-index.json` a partir da PokéAPI (cache em `.cache/`) |
+| Comando                              | O que faz                                                                           |
+| ------------------------------------ | ----------------------------------------------------------------------------------- |
+| `npm run dev`                        | Servidor de desenvolvimento. Em dev, `?date=AAAA-MM-DD` simula outro dia.           |
+| `npm run build`                      | Typecheck + build de produção em `dist/`                                            |
+| `npm test`                           | Testes unitários (Vitest)                                                           |
+| `npm run lint` / `npm run typecheck` | Qualidade de código                                                                 |
+| `npm run build:icons`                | Gera os ícones do app (PNG) e o favicon a partir do sprite da Poké Bola             |
+| `npm run build:index`                | Regenera `src/data/species-index.json` a partir da PokéAPI (cache em `.cache/`)     |
+| `npm run build:moves`                | Regenera os dados de golpes e habilidades (`src/data/moves.json`, `abilities.json`) |
+| `npm run i18n:terms`                 | Regenera os nomes oficiais em PT-BR de golpes, habilidades e itens                  |
 
 ## PWA e publicação
 
@@ -55,7 +57,17 @@ A PokéAPI quase não tem textos em português. O app usa, nesta ordem:
 1. **Textos oficiais em PT-BR do Pokémon GO** (localizado oficialmente no Brasil), extraídos do repositório [PokeMiners/pogo_assets](https://github.com/PokeMiners/pogo_assets): categoria e descrição da Pokédex de 999 espécies.
 2. **Tradução própria** apenas para as espécies que ainda não existem no GO (26, a maioria da 9ª geração), marcadas como tradução no código (`s: "pd"`).
 
-Termos oficiais seguem as mídias brasileiras (ex.: "Poké Bola", "Fruta"). Nomes de golpes e habilidades virão das fontes oficiais (Pokémon GO, glossário oficial usado no TCG/anime) na etapa da ficha completa.
+Termos oficiais seguem as mídias brasileiras (ex.: "Poké Bola", "Fruta").
+
+**Golpes, habilidades e itens** (`npm run i18n:terms`, em `scripts/i18n-terms/`): só entram nomes de localizações oficiais brasileiras, cada um com a fonte registrada (`s`). A ordem de prioridade é esta:
+
+1. Pokémon GO (`go`): textos extraídos por [sora10pls/holoholo-text](https://github.com/sora10pls/holoholo-text) e PokeMiners.
+2. Pokémon TCG Pocket (`tcgp`).
+3. Estampas Ilustradas brasileiras (`tcgdex`): só quando o nome em inglês do ataque é idêntico ao do golpe.
+
+As duas últimas fontes vêm do [TCGdex](https://github.com/tcgdex/cards-database) (MIT).
+
+O que não tem nome oficial aparece em inglês, sem tradução nossa. Hoje são cerca de 60% dos golpes. Ainda não existem nomes nem descrições oficiais de habilidades em PT-BR, nem textos dos jogos principais. "Pokémon Ventos e Ondas" (2027), o primeiro jogo principal em português, deve virar a fonte principal.
 
 `npm run i18n:build` regenera `src/data/i18n/species-pt-BR.json`.
 

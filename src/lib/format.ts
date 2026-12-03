@@ -35,10 +35,14 @@ export const formatWeight = (hg: number) => `${number.format(hg / 10)} kg`;
 
 /** Flavor texts contain form feeds, soft hyphens and hard line breaks from the games. */
 export function cleanFlavorText(text: string): string {
-  return text
-    .replace(/­\n/g, '')
-    .replace(/[\f\n\r­]+/g, ' ')
-    .replace(/POKéMON/g, 'Pokémon')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return (
+    text
+      .replace(/­\n/g, '')
+      .replace(/[\f\n\r­]+/g, ' ')
+      .replace(/POKéMON/g, 'Pokémon')
+      // Gen I–III texts write names in capitals ("PIKACHU", "BERRIES").
+      .replace(/\b[A-Z][A-Z'’]{3,}\b/g, (w) => w[0] + w.slice(1).toLowerCase())
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }

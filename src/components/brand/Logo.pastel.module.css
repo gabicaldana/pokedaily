@@ -42,6 +42,22 @@
   animation: wobble 0.7s ease-in-out;
 }
 
+/* A little leaf replaces the accent on the "é". */
+.accentHost {
+  position: relative;
+  display: inline-block;
+}
+
+.accentLeaf {
+  position: absolute;
+  width: 0.36em;
+  height: 0.36em;
+  left: 52%;
+  top: -0.2em;
+  transform-origin: 0 100%;
+  animation: sway 3.6s ease-in-out infinite;
+}
+
 /* ---------- B: sun ---------- */
 
 .sun .word {
@@ -95,6 +111,16 @@
 
 /* ---------- Motion ---------- */
 
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
 @keyframes wobble {
   0%,
   100% {
@@ -122,7 +148,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .logo:hover .ball .mark,
-  .logo:focus-visible .ball .mark {
+  .logo:focus-visible .ball .mark,
+  .accentLeaf {
     animation: none;
   }
 }

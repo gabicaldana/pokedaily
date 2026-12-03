@@ -63,6 +63,14 @@ export function SunMark({ size = 34 }: { size?: number }) {
   );
 }
 
+function Leaf() {
+  return (
+    <svg viewBox="0 0 10 10" className={styles.accentLeaf} aria-hidden="true">
+      <path d="M1 9C1 4 4 1 9 1c0 5-3 8-8 8z" fill="var(--brand-500)" />
+    </svg>
+  );
+}
+
 function SunDot() {
   return (
     <svg viewBox="0 0 12 12" className={styles.iDot} aria-hidden="true">
@@ -78,7 +86,11 @@ export function LogoArt({ variant }: { variant: LogoVariant }) {
         <span className={`${styles.art} ${styles.ball}`}>
           <PokeBallMarkPastel />
           <span className={styles.word}>
-            poké<span className={styles.secondary}>daily</span>
+            pok
+            <span className={styles.accentHost}>
+              e<Leaf />
+            </span>
+            <span className={styles.secondary}>daily</span>
           </span>
         </span>
       );

@@ -1,26 +1,45 @@
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Logo.pastel.module.css';
 
-export type LogoVariant = 'sprout' | 'sun' | 'seal';
+export type LogoVariant = 'ball' | 'sun' | 'seal';
 
 /** Variant shown in the app header. The /marca page (dev only) compares all of them. */
-export const DEFAULT_LOGO_VARIANT: LogoVariant = 'sprout';
+export const DEFAULT_LOGO_VARIANT: LogoVariant = 'ball';
 
-/** A: green tile with a sprout and a small morning sun. */
-export function SproutMark({ size = 34 }: { size?: number }) {
+/** A: soft, rounded Poké Ball in the brand green (classic counterpart of the pixel ball). */
+export function PokeBallMarkPastel({ size = 34 }: { size?: number }) {
+  // Unique gradient ids: several marks can be on screen at once (header + settings preview).
+  const id = useId();
+  const top = `${id}-top`;
+  const bottom = `${id}-bottom`;
   return (
     <svg width={size} height={size} viewBox="0 0 36 36" aria-hidden="true" className={styles.mark}>
       <defs>
-        <linearGradient id="logo-tile" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={top} x1="0" y1="0" x2="0.6" y2="1">
           <stop offset="0" stopColor="var(--brand-300)" />
           <stop offset="1" stopColor="var(--brand-500)" />
         </linearGradient>
+        <linearGradient id={bottom} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#ece9d6" />
+        </linearGradient>
       </defs>
-      <rect width="36" height="36" rx="11" fill="url(#logo-tile)" />
-      <circle cx="10.5" cy="10.5" r="3.4" fill="var(--highlight-200)" className={styles.sunDot} />
-      <path d="M18 28.5v-9.5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M18 22c-5.6 0-8.6-3.4-8.6-7.8 5.2 0 8.6 2.6 8.6 7.8z" fill="#fff" />
-      <path d="M18 19.4c0-5.6 3.3-8.9 8.8-8.9 0 5.4-3.4 8.9-8.8 8.9z" fill="#fff" opacity="0.88" />
+      <circle cx="18" cy="18" r="16" fill={`url(#${bottom})`} />
+      <path d="M2 18a16 16 0 0 1 32 0z" fill={`url(#${top})`} />
+      <path d="M2 18h32" stroke="var(--brand-700)" strokeWidth="2.6" />
+      <circle cx="18" cy="18" r="16" fill="none" stroke="var(--brand-700)" strokeWidth="2" />
+      <circle cx="18" cy="18" r="5.6" fill="var(--brand-700)" />
+      <circle cx="18" cy="18" r="3.4" fill="#ffffff" />
+      <ellipse
+        cx="11"
+        cy="9.5"
+        rx="4.2"
+        ry="2.4"
+        fill="#ffffff"
+        opacity="0.55"
+        transform="rotate(-35 11 9.5)"
+      />
     </svg>
   );
 }
@@ -44,14 +63,6 @@ export function SunMark({ size = 34 }: { size?: number }) {
   );
 }
 
-function Leaf() {
-  return (
-    <svg viewBox="0 0 10 10" className={styles.accentLeaf} aria-hidden="true">
-      <path d="M1 9C1 4 4 1 9 1c0 5-3 8-8 8z" fill="var(--brand-500)" />
-    </svg>
-  );
-}
-
 function SunDot() {
   return (
     <svg viewBox="0 0 12 12" className={styles.iDot} aria-hidden="true">
@@ -62,16 +73,12 @@ function SunDot() {
 
 export function LogoArt({ variant }: { variant: LogoVariant }) {
   switch (variant) {
-    case 'sprout':
+    case 'ball':
       return (
-        <span className={`${styles.art} ${styles.sprout}`}>
-          <SproutMark />
+        <span className={`${styles.art} ${styles.ball}`}>
+          <PokeBallMarkPastel />
           <span className={styles.word}>
-            pok
-            <span className={styles.accentHost}>
-              e<Leaf />
-            </span>
-            <span className={styles.secondary}>daily</span>
+            poké<span className={styles.secondary}>daily</span>
           </span>
         </span>
       );

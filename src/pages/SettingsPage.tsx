@@ -1,6 +1,6 @@
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Button, Card } from '@/components/ui/primitives';
-import { SproutMark } from '@/components/brand/LogoPastel';
+import { PokeBallMarkPastel } from '@/components/brand/LogoPastel';
 import { PokeBallMark } from '@/components/brand/LogoPixel';
 import { promptInstall } from '@/features/pwa/installPrompt';
 import { useInstallState } from '@/features/pwa/usePwa';
@@ -47,7 +47,7 @@ export function SettingsPage() {
                 className="visually-hidden"
               />
               <span className={styles.preview} aria-hidden="true">
-                {o.skin === 'pixel' ? <PokeBallMark size={48} /> : <SproutMark size={44} />}
+                {o.skin === 'pixel' ? <PokeBallMark size={48} /> : <PokeBallMarkPastel size={44} />}
               </span>
               <span className={styles.text}>
                 <span className={styles.name}>{o.name}</span>

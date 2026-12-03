@@ -55,7 +55,7 @@ export function BrandLabPage() {
       <section className={styles.option}>
         <p className={styles.name}>Marca do visual clássico</p>
         <div className={styles.row}>
-          <PastelLogoArt variant="sprout" />
+          <PastelLogoArt variant="ball" />
         </div>
       </section>
 

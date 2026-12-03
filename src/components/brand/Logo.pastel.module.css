@@ -29,30 +29,17 @@
   color: var(--brand-500);
 }
 
-/* ---------- A: sprout ---------- */
+/* ---------- A: Poké Ball ---------- */
 
-.sprout .mark {
-  border-radius: 11px;
-  box-shadow: 0 4px 12px rgb(38 74 52 / 0.16);
+.ball .mark {
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgb(38 74 52 / 0.18);
+  transform-origin: 50% 85%;
 }
 
-.accentHost {
-  position: relative;
-  display: inline-block;
-}
-
-.accentLeaf {
-  position: absolute;
-  width: 0.36em;
-  height: 0.36em;
-  left: 52%;
-  top: -0.2em;
-  transform-origin: 0 100%;
-  animation: sway 3.6s ease-in-out infinite;
-}
-
-.sunDot {
-  animation: glow 3.6s ease-in-out infinite;
+.logo:hover .ball .mark,
+.logo:focus-visible .ball .mark {
+  animation: wobble 0.7s ease-in-out;
 }
 
 /* ---------- B: sun ---------- */
@@ -108,19 +95,16 @@
 
 /* ---------- Motion ---------- */
 
-@keyframes sway {
+@keyframes wobble {
   0%,
   100% {
     transform: rotate(0deg);
   }
-  50% {
-    transform: rotate(-14deg);
+  25% {
+    transform: rotate(-12deg);
   }
-}
-
-@keyframes glow {
-  50% {
-    opacity: 0.7;
+  60% {
+    transform: rotate(8deg);
   }
 }
 
@@ -133,5 +117,12 @@
 @keyframes twinkle {
   50% {
     transform: scale(0.8) rotate(20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo:hover .ball .mark,
+  .logo:focus-visible .ball .mark {
+    animation: none;
   }
 }

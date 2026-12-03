@@ -1,35 +1,50 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { alphaBounds, integerScale, type Bounds } from './spriteCrop';
+import { alphaBounds, deviceScale } from './spriteCrop';
 
 interface Props {
   src: string;
   alt: string;
   className?: string;
-  /** Largest zoom allowed (keeps tiny Pokémon from becoming giant blocks). */
+  /** Largest zoom allowed, in CSS pixels (keeps tiny Pokémon from becoming giant blocks). */
   maxScale?: number;
+  /** Wait until the box is near the viewport before downloading (long grids). */
+  lazy?: boolean;
   onLoad?: () => void;
   /** Called when the image can't be loaded or read (e.g. CORS); caller falls back. */
   onError?: () => void;
 }
 
+const currentDpr = () => (typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1);
+
 /**
- * Draws a game sprite trimmed to its visible pixels and scaled by the largest
- * integer factor that fits the parent box, so the Pokémon fills the stage while
- * every pixel stays square and crisp.
+ * Draws a game sprite trimmed to its visible pixels and scaled to fill the parent box.
+ * The zoom is a whole number of DEVICE pixels and the canvas is painted at the screen's
+ * real resolution, so every art pixel is an identical square — no stretched or squashed
+ * rows, even on phones with fractional pixel ratios.
  */
-export function CroppedSprite({ src, alt, className, maxScale = 8, onLoad, onError }: Props) {
+export function CroppedSprite({
+  src,
+  alt,
+  className,
+  maxScale = 8,
+  lazy = false,
+  onLoad,
+  onError,
+}: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [bounds, setBounds] = useState<Bounds | null>(null);
-  const [box, setBox] = useState({ w: 0, h: 0 });
+  /** The trimmed sprite at native size. */
+  const [sprite, setSprite] = useState<HTMLCanvasElement | null>(null);
+  const [box, setBox] = useState({ w: 0, h: 0, dpr: 1 });
+  const [near, setNear] = useState(!lazy);
   const callbacks = useRef({ onLoad, onError });
   callbacks.current = { onLoad, onError };
 
-  // Track the space available for the sprite.
+  // Track the space available (and the pixel ratio, which changes with zoom/monitor).
   useLayoutEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
-    const measure = () => setBox({ w: el.clientWidth, h: el.clientHeight });
+    const measure = () => setBox({ w: el.clientWidth, h: el.clientHeight, dpr: currentDpr() });
     measure();
     if (typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(measure);
@@ -37,10 +52,23 @@ export function CroppedSprite({ src, alt, className, maxScale = 8, onLoad, onErr
     return () => ro.disconnect();
   }, []);
 
-  // Load, find the visible pixels and paint them at native size.
   useEffect(() => {
+    const el = wrapRef.current;
+    if (near || !el) return;
+    if (typeof IntersectionObserver === 'undefined') return setNear(true);
+    const io = new IntersectionObserver(
+      (entries) => entries.some((e) => e.isIntersecting) && setNear(true),
+      { rootMargin: '300px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+
+  // Load the image and keep only its visible pixels.
+  useEffect(() => {
+    if (!near) return;
     let cancelled = false;
-    setBounds(null);
+    setSprite(null);
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.decoding = 'async';
@@ -60,14 +88,11 @@ export function CroppedSprite({ src, alt, className, maxScale = 8, onLoad, onErr
           w: scratch.width,
           h: scratch.height,
         };
-        const canvas = canvasRef.current;
-        const ctx = canvas?.getContext('2d');
-        if (!canvas || !ctx) throw new Error('no canvas');
-        canvas.width = b.w;
-        canvas.height = b.h;
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(scratch, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
-        setBounds(b);
+        const trimmed = document.createElement('canvas');
+        trimmed.width = b.w;
+        trimmed.height = b.h;
+        trimmed.getContext('2d')?.drawImage(scratch, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
+        setSprite(trimmed);
         callbacks.current.onLoad?.();
       } catch {
         callbacks.current.onError?.();
@@ -78,9 +103,24 @@ export function CroppedSprite({ src, alt, className, maxScale = 8, onLoad, onErr
     return () => {
       cancelled = true;
     };
-  }, [src]);
+  }, [src, near]);
 
-  const scale = bounds && box.w > 0 ? integerScale(bounds, box, maxScale) : 0;
+  const scale =
+    sprite && box.w > 0
+      ? deviceScale({ w: sprite.width, h: sprite.height }, box, box.dpr, maxScale)
+      : 0;
+
+  // Paint at device resolution with nearest-neighbour scaling.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx || !sprite || !scale) return;
+    canvas.width = sprite.width * scale;
+    canvas.height = sprite.height * scale;
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(sprite, 0, 0, canvas.width, canvas.height);
+  }, [sprite, scale]);
 
   return (
     <div
@@ -94,9 +134,8 @@ export function CroppedSprite({ src, alt, className, maxScale = 8, onLoad, onErr
         aria-label={alt || undefined}
         aria-hidden={alt ? undefined : true}
         style={{
-          width: bounds ? bounds.w * scale : 0,
-          height: bounds ? bounds.h * scale : 0,
-          imageRendering: 'pixelated',
+          width: sprite ? (sprite.width * scale) / box.dpr : 0,
+          height: sprite ? (sprite.height * scale) / box.dpr : 0,
           visibility: scale ? 'visible' : 'hidden',
         }}
       />

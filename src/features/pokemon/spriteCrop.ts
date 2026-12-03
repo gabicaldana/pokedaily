@@ -43,3 +43,19 @@ export function integerScale(
   const fit = Math.floor(Math.min(box.w / content.w, box.h / content.h));
   return Math.max(1, Math.min(max, fit));
 }
+
+/**
+ * Zoom in DEVICE pixels: how many physical pixels each sprite pixel gets. Being a whole
+ * number of device pixels, every art pixel renders as an identical square even on
+ * fractional screens (e.g. 2.625×), where a whole CSS zoom would still look uneven.
+ * `maxCss` caps the zoom in CSS pixels so tiny Pokémon don't turn into giant blocks.
+ */
+export function deviceScale(
+  content: { w: number; h: number },
+  box: { w: number; h: number },
+  dpr: number,
+  maxCss = 8,
+): number {
+  const fit = Math.floor(Math.min(box.w / content.w, box.h / content.h) * dpr);
+  return Math.max(1, Math.min(Math.floor(maxCss * dpr), fit));
+}

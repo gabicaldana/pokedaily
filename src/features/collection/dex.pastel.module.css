@@ -1,0 +1,329 @@
+/* Personal Pokédex, classic soft skin. */
+
+.page {
+  display: grid;
+  gap: 16px;
+}
+
+.emptyAction {
+  margin-top: 14px;
+}
+
+.resultCount {
+  margin: -4px 2px -6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+/* ---------- Progress ---------- */
+
+.progress {
+  display: grid;
+  gap: 10px;
+}
+
+.progressTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.progressCount {
+  font-size: 1.7rem;
+  color: var(--brand-700);
+}
+
+.progressTrack {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-50);
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  width: var(--pct);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-300), var(--brand-500));
+  transition: width 600ms var(--ease-out);
+}
+
+.progressMeta {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ---------- Controls ---------- */
+
+.controls {
+  display: grid;
+  gap: 12px;
+}
+
+.searchField {
+  position: relative;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-soft);
+  pointer-events: none;
+}
+
+.search {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px 0 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.search::placeholder {
+  color: var(--text-soft);
+}
+
+.search:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.views {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 0 -4px;
+  padding: 2px 4px;
+  scrollbar-width: none;
+}
+
+.view {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.view[aria-selected='true'] {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+  color: #fff;
+}
+
+.viewCount {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.selectField {
+  display: grid;
+  gap: 4px;
+}
+
+.selectLabel {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.select {
+  min-height: 44px;
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232d6a3a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      right 12px center no-repeat,
+    var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  appearance: none;
+}
+
+/* ---------- Grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 150px;
+}
+
+.cardLink,
+.cardUnknown {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  height: 100%;
+  padding: 10px 6px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  transition: transform var(--dur-fast, 150ms) ease;
+}
+
+.cardLink:hover {
+  transform: translateY(-2px);
+}
+
+.cardUnknown {
+  background: var(--surface-soft);
+  box-shadow: none;
+  color: var(--text-soft);
+}
+
+.cardArt {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 2px;
+  border-radius: 50%;
+  background: var(--brand-50);
+}
+
+.cardArt img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.unknownMark {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--brand-200);
+}
+
+.cardNo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.cardTypes {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.typeDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--dot-ink);
+  box-shadow: 0 0 0 2px var(--dot-fill);
+}
+
+.cardBadges {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 2px;
+  color: var(--brand-700);
+}
+
+/* ---------- Detail page actions ---------- */
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast, 150ms) ease,
+    transform var(--dur-fast, 150ms) ease;
+}
+
+.action:active {
+  transform: scale(0.97);
+}
+
+.actionCapture[aria-pressed='true'] {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+  color: #fff;
+}
+
+.actionFavorite[aria-pressed='true'] {
+  background: #ffe3ea;
+  border-color: #ffc2d1;
+  color: #a3304f;
+}
+
+.notDiscovered {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px dashed var(--border);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: center;
+}

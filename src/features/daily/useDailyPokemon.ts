@@ -27,9 +27,16 @@ export function useTodayKey(): string {
 
 export function useDailyEntry() {
   const dateKey = useTodayKey();
+  const queryClient = useQueryClient();
   const query = useQuery({
     queryKey: dailyQueryKey(dateKey),
-    queryFn: () => ensureDailyEntry(getStorage(), dateKey, speciesIndex),
+    queryFn: async () => {
+      const entry = await ensureDailyEntry(getStorage(), dateKey, speciesIndex);
+      // The draw may have added history/collection rows the Pokédex has cached.
+      void queryClient.invalidateQueries({ queryKey: ['history'] });
+      void queryClient.invalidateQueries({ queryKey: ['collection'] });
+      return entry;
+    },
     staleTime: Infinity,
     gcTime: Infinity,
     retry: 1,

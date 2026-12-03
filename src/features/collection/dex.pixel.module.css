@@ -1,0 +1,335 @@
+/* Personal Pokédex, pixel skin. */
+
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.emptyAction {
+  margin-top: 16px;
+}
+
+.resultCount {
+  margin: -6px 4px -8px;
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ---------- Progress ---------- */
+
+.progress {
+  display: grid;
+  gap: 12px;
+}
+
+.progressTitle {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.progressCount {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--brand-700);
+}
+
+/* HP-bar style meter */
+.progressTrack {
+  position: relative;
+  height: 15px;
+  margin: var(--px);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 var(--px) var(--ink);
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  width: var(--pct);
+  background-color: var(--brand-500);
+  background-image:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.35) 0 3px, transparent 3px),
+    repeating-linear-gradient(to right, transparent 0 9px, rgb(29 43 34 / 0.28) 9px 12px);
+}
+
+.progressMeta {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Controls ---------- */
+
+.controls {
+  display: grid;
+  gap: 14px;
+}
+
+.searchField {
+  composes: outline from '../../styles/pixel.module.css';
+  position: relative;
+  background: var(--surface);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px 0 46px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+.search::placeholder {
+  color: var(--text-soft);
+}
+
+.search:focus-visible {
+  outline: none;
+}
+
+.searchField:focus-within {
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    var(--focus-ring);
+}
+
+.views {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: var(--px) var(--px) calc(var(--px) * 2);
+  scrollbar-width: none;
+}
+
+.view {
+  composes: outline from '../../styles/pixel.module.css';
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: none;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.view[aria-selected='true'] {
+  background: var(--brand-500);
+  color: var(--primary-ink);
+}
+
+.viewCount {
+  opacity: 0.8;
+}
+
+.selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.selectField {
+  display: grid;
+  gap: 8px;
+}
+
+.selectLabel {
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.select {
+  composes: outline from '../../styles/pixel.module.css';
+  min-height: 44px;
+  padding: 0 34px 0 10px;
+  border: none;
+  border-radius: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h15v3H12v3H9v3H6V6H3V3H0z' fill='%231d2b22'/%3E%3C/svg%3E")
+      right 10px center no-repeat,
+    var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.02rem;
+  appearance: none;
+}
+
+/* ---------- Grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 14px 12px;
+  margin: 0;
+  padding: var(--px);
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 160px;
+}
+
+.cardLink,
+.cardUnknown {
+  composes: frame from '../../styles/pixel.module.css';
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  height: calc(100% - var(--px) * 2);
+  padding: 8px 4px 10px;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.cardLink:active {
+  transform: translate(var(--px), var(--px));
+}
+
+.cardUnknown {
+  background: var(--paper-2);
+  color: var(--text-soft);
+}
+
+.cardArt {
+  composes: screen from '../../styles/pixel.module.css';
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 2px 0 6px;
+  overflow: hidden;
+  background: var(--brand-50);
+}
+
+/* 96×96 sprites have empty margins: zoom 1.5× (pixel-exact) to fill the screen. */
+.cardArt img {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+.cardUnknown .cardArt {
+  background: var(--paper-2);
+}
+
+.unknownMark {
+  font-family: var(--font-label);
+  font-size: 1.1rem;
+  color: var(--screen-dark);
+}
+
+.cardNo {
+  font-family: var(--font-label);
+  font-size: 0.42rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.cardName {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.cardTypes {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.typeDot {
+  width: 12px;
+  height: 12px;
+  background: var(--dot-fill);
+  box-shadow:
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 var(--dot-ink),
+    0 0 0 var(--px) var(--ink);
+  margin: var(--px);
+}
+
+.cardBadges {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 2px;
+}
+
+/* ---------- Detail page actions ---------- */
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.action {
+  composes: outline from '../../styles/pixel.module.css';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  border: none;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    0 calc(var(--px) * 2) 0 0 var(--ink);
+}
+
+.action:active {
+  transform: translateY(var(--px));
+}
+
+.actionCapture[aria-pressed='true'] {
+  background: var(--screen);
+}
+
+.actionFavorite[aria-pressed='true'] {
+  background: #f8d6dc;
+}
+
+.notDiscovered {
+  composes: outline from '../../styles/pixel.module.css';
+  margin: var(--px);
+  padding: 12px 14px;
+  background: var(--paper-2);
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-align: center;
+}

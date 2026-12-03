@@ -22,6 +22,7 @@ import { AbilityList } from '@/features/pokemon/details/AbilityList';
 import { EvolutionChain } from '@/features/pokemon/details/EvolutionChain';
 import { MoveList } from '@/features/pokemon/details/MoveList';
 import { GameEntries } from '@/features/pokemon/details/GameEntries';
+import { CollectionActions } from '@/features/collection/CollectionActions';
 import pastelStyles from './PokemonDetailPage.pastel.module.css';
 import pixelStyles from './PokemonDetailPage.pixel.module.css';
 import { useSkinStyles } from '@/theme/useSkin';
@@ -133,6 +134,7 @@ export function PokemonDetailPage() {
           <HabitatChips habitat={habitat} rawHabitat={s.habitat} generation={s.generation} />
         </section>
 
+        <CollectionActions pokemonId={p.id} name={p.displayName} />
         <QuickFacts pokemon={p} species={s} />
         <FlavorTextCard text={s.flavorText} />
 

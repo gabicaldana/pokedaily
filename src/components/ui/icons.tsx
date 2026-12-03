@@ -60,3 +60,11 @@ export const GearIcon = (p: IconProps) => (
     <circle cx="12" cy="12" r="6.6" />
   </svg>
 );
+
+export const BallIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h6M15 12h6" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);

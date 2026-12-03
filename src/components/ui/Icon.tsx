@@ -1,7 +1,15 @@
 import type { ComponentType, SVGProps } from 'react';
 import { useSkin } from '@/theme/useSkin';
 import { CuteIcon, type CuteIconName } from './CuteIcon';
-import { ArrowLeftIcon, ArrowRightIcon, ClockIcon, GearIcon, SparkleIcon, SunIcon } from './icons';
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BallIcon,
+  ClockIcon,
+  GearIcon,
+  SparkleIcon,
+  SunIcon,
+} from './icons';
 import { PixelIcon, type PixelIconName } from './PixelIcon';
 
 export type IconName = PixelIconName;
@@ -12,7 +20,7 @@ const PASTEL_LINE_ICONS: Partial<Record<IconName, ComponentType<SVGProps<SVGSVGE
   clock: ClockIcon,
   gear: GearIcon,
   sparkle: SparkleIcon,
-  ball: SparkleIcon,
+  ball: BallIcon,
   'arrow-left': ArrowLeftIcon,
   'arrow-right': ArrowRightIcon,
 };

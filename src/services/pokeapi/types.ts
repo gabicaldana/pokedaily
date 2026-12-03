@@ -26,6 +26,12 @@ export interface ApiPokemon {
     front_default: string | null;
     other?: {
       'official-artwork'?: { front_default: string | null };
+      showdown?: { front_default: string | null };
+    };
+    versions?: {
+      'generation-v'?: {
+        'black-white'?: { animated?: { front_default: string | null } };
+      };
     };
   };
 }

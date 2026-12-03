@@ -58,3 +58,18 @@
   font-size: 1.15rem;
   margin-bottom: 14px;
 }
+
+/* Gentle float, like the reveal on the Today page. */
+.art > * {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}

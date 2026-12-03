@@ -14,6 +14,7 @@ const artFor = (id: number, name: string) => ({
   displayName: formatPokemonName(name),
   spriteUrl: `${SPRITES}/${id}.png`,
   artworkUrl: `${SPRITES}/other/official-artwork/${id}.png`,
+  animatedUrl: `${SPRITES}/versions/generation-v/black-white/animated/${id}.gif`,
 });
 
 export function EvolutionChain({
@@ -63,7 +64,7 @@ export function EvolutionChain({
                 aria-current={current ? 'page' : undefined}
               >
                 <span className={styles.evoArt}>
-                  <PokemonArtwork pokemon={artFor(node.speciesId, node.name)} decorative />
+                  <PokemonArtwork pokemon={artFor(node.speciesId, node.name)} decorative animated />
                 </span>
                 <span className={styles.evoText}>
                   <span className={styles.evoNo}>{formatDexNumber(node.speciesId)}</span>

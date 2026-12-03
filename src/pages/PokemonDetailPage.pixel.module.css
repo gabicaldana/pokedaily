@@ -57,7 +57,8 @@
   inset: 8% 5% 7%;
 }
 
-.art :is(canvas, img) {
+/* The still sprite (fallback) bobs; the animated GIF already moves by itself. */
+.art canvas {
   animation: idle 1.6s steps(2, end) infinite;
 }
 

@@ -110,7 +110,7 @@ export function PokemonDetailPage() {
             <div className={styles.screen}>
               <HabitatScene biome={habitat.biome} />
               <div className={styles.art}>
-                <PokemonArtwork pokemon={p} />
+                <PokemonArtwork pokemon={p} animated />
               </div>
             </div>
           ) : (
@@ -119,7 +119,7 @@ export function PokemonDetailPage() {
                 <HabitatScene biome={habitat.biome} />
               </div>
               <div className={styles.art}>
-                <PokemonArtwork pokemon={p} />
+                <PokemonArtwork pokemon={p} animated />
               </div>
             </>
           )}

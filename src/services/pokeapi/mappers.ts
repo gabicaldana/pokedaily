@@ -77,6 +77,10 @@ export function mapPokemon(api: ApiPokemon): Pokemon {
     weightHg: api.weight,
     artworkUrl: api.sprites.other?.['official-artwork']?.front_default ?? null,
     spriteUrl: api.sprites.front_default,
+    animatedUrl:
+      api.sprites.versions?.['generation-v']?.['black-white']?.animated?.front_default ??
+      api.sprites.other?.showdown?.front_default ??
+      null,
     stats: api.stats
       .filter((s): s is typeof s & { stat: { name: StatName } } =>
         (STAT_NAMES as readonly string[]).includes(s.stat.name),

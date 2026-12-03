@@ -62,6 +62,8 @@ export interface Pokemon {
   weightHg: number;
   artworkUrl: string | null;
   spriteUrl: string | null;
+  /** Animated pixel sprite (Black/White style GIF), when available. */
+  animatedUrl: string | null;
   stats: { name: StatName; base: number }[];
   abilities: { name: string; hidden: boolean }[];
   baseExperience: number | null;

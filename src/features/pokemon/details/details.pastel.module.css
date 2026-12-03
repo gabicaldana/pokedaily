@@ -416,3 +416,31 @@
   font-weight: 600;
   color: var(--text-soft);
 }
+
+/* Evolution artwork hops softly, one after the other. */
+.evoArt img {
+  animation: hop 3.2s ease-in-out infinite;
+}
+
+.evoStep:nth-child(2) .evoArt img {
+  animation-delay: 0.4s;
+}
+
+.evoStep:nth-child(3) .evoArt img {
+  animation-delay: 0.8s;
+}
+
+.evoStep:nth-child(n + 4) .evoArt img {
+  animation-delay: 1.2s;
+}
+
+@keyframes hop {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-5px);
+  }
+}

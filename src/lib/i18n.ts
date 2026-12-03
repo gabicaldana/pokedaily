@@ -23,7 +23,7 @@ export const TYPE_LABELS: Record<PokemonType, string> = {
 };
 
 export const STAT_LABELS: Record<StatName, string> = {
-  hp: 'HP',
+  hp: 'PS', // Pontos de Saúde, as in Pokémon GO
   attack: 'Ataque',
   defense: 'Defesa',
   'special-attack': 'Atq. Especial',

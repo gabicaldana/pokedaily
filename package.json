@@ -18,7 +18,9 @@
     "i18n:build": "tsx scripts/build-species-pt.ts",
     "build:icons": "tsx scripts/build-icons.ts",
     "build:moves": "tsx scripts/build-moves-abilities.ts",
-    "i18n:terms": "node scripts/i18n-terms/run.mjs"
+    "i18n:terms": "node scripts/i18n-terms/run.mjs",
+    "i18n:dex:export": "tsx scripts/export-dex-texts.ts",
+    "i18n:dex:build": "tsx scripts/build-dex-pt.ts"
   },
   "dependencies": {
     "@fontsource/fredoka": "^5.3.0",

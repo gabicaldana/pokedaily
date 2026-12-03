@@ -83,6 +83,10 @@ export interface GameEntry {
   version: string;
   text: string;
   lang: string;
+  /** True for PokéDaily's own translation (no official PT text for this game). */
+  translated?: boolean;
+  /** Original English text, kept when `text` was localized. */
+  original?: string;
 }
 
 /** One way to evolve (PokéAPI evolution_details, only the fields we describe). */

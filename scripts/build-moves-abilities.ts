@@ -40,6 +40,12 @@ interface AbilityResponse {
   effect_entries: { short_effect: string; language: NamedResource }[];
 }
 
+/** Known PokéAPI data errors (latest in-game text copied from another ability). */
+const ABILITY_TEXT_FIXES: Record<string, string> = {
+  'queenly-majesty':
+    'Its majesty pressures the opposing Pokémon, making it unable to use priority moves against the Pokémon or its allies.',
+};
+
 const CLASSES = ['physical', 'special', 'status'];
 
 const english = (names: Named[], fallback: string) =>
@@ -81,7 +87,10 @@ async function buildAbilities() {
       .filter((f) => f.language.name === 'en')
       .at(-1)?.flavor_text;
     const effect = a.effect_entries.find((e) => e.language.name === 'en')?.short_effect;
-    out[a.name] = [english(a.names, a.name), cleanText(flavor ?? effect ?? '')];
+    out[a.name] = [
+      english(a.names, a.name),
+      ABILITY_TEXT_FIXES[a.name] ?? cleanText(flavor ?? effect ?? ''),
+    ];
   }
   await writeFile(ABILITIES_OUT, JSON.stringify(out));
   console.log(`Wrote ${Object.keys(out).length} abilities`);

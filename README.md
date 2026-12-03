@@ -71,4 +71,11 @@ O que não tem nome oficial aparece em inglês, sem tradução nossa. Hoje são 
 
 `npm run i18n:build` regenera `src/data/i18n/species-pt-BR.json`.
 
+**Textos da Pokédex de cada jogo e descrições de habilidades:** não existe versão oficial em PT-BR. Quando o texto em inglês de um jogo é idêntico ao do Pokémon GO, o app usa a versão oficial brasileira (994 textos). O restante é tradução própria do PokéDaily, marcada como tradução no app, que permite ver o original em inglês.
+
+- O guia de estilo está em `scripts/i18n/dex/GUIDE.md`: tom do Pokémon GO, unidades métricas e termos oficiais.
+- `npm run i18n:dex:export` gera os lotes em inglês.
+- `node scripts/i18n/dex/check.mjs` valida cada lote traduzido.
+- `npm run i18n:dex:build` monta `src/data/i18n/dex/*.json` (em fatias de 50 espécies, carregadas sob demanda) e `abilities-desc-pt-BR.json`.
+
 Textos, nomes e imagens de Pokémon são © Nintendo / Creatures / GAME FREAK / The Pokémon Company / Niantic. Projeto de fã, sem fins comerciais.

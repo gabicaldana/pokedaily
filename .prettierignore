@@ -3,3 +3,6 @@ src/data/species-index.json
 .cache
 src/data/moves.json
 src/data/abilities.json
+scripts/i18n/dex/*.json
+scripts/i18n/abilities-*.json
+src/data/i18n/dex

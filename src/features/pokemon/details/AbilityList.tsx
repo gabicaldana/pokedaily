@@ -9,6 +9,7 @@ export function AbilityList({ abilities }: { abilities: Pokemon['abilities'] }) 
   const infos = terms ? abilities.map((a) => ({ ...a, info: terms.ability(a.name) })) : [];
   const englishNames = infos.some((a) => a.info.label.lang === 'en');
   const englishTexts = infos.some((a) => a.info.description?.lang === 'en');
+  const translatedTexts = infos.some((a) => a.info.description?.translated);
 
   return (
     <Card>
@@ -34,13 +35,17 @@ export function AbilityList({ abilities }: { abilities: Pokemon['abilities'] }) 
           ))}
         </ul>
       )}
-      {(englishNames || englishTexts) && (
+      {(englishNames || englishTexts || translatedTexts) && (
         <p className={styles.note}>
-          {englishNames && englishTexts
-            ? 'Ainda não existem nomes nem descrições oficiais em português para estas habilidades, então mostramos o original em inglês.'
-            : englishNames
-              ? 'Habilidades sem nome oficial em português aparecem com o nome original em inglês.'
-              : 'Ainda não existe texto oficial em português para as descrições, então mostramos o original em inglês.'}
+          {[
+            translatedTexts &&
+              'Descrições traduzidas pelo PokéDaily (ainda não há texto oficial em português).',
+            englishTexts && 'Descrições sem tradução aparecem no original em inglês.',
+            englishNames &&
+              'Habilidades sem nome oficial em português aparecem com o nome original em inglês.',
+          ]
+            .filter(Boolean)
+            .join(' ')}
         </p>
       )}
     </Card>

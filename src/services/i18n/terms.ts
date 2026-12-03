@@ -84,7 +84,7 @@ export function createTerms(data: {
         name,
         label: pt(data.abilitiesPt[name]) ?? { text: row?.[0] ?? titleCase(name), lang: 'en' },
         description: descPt
-          ? { text: descPt.d, lang: 'pt-BR' }
+          ? { text: descPt.d, lang: 'pt-BR', translated: descPt.s === 'pd' }
           : row?.[1]
             ? { text: row[1], lang: 'en' }
             : null,

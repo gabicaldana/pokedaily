@@ -134,7 +134,7 @@ export function PokemonDetailPage() {
           <HabitatChips habitat={habitat} rawHabitat={s.habitat} generation={s.generation} />
         </section>
 
-        <CollectionActions pokemonId={p.id} name={p.displayName} />
+        <CollectionActions pokemon={p} />
         <QuickFacts pokemon={p} species={s} />
         <FlavorTextCard text={s.flavorText} />
 

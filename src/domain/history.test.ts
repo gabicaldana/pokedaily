@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayNumber, historyByMonth, historyStreaks, relativeDay } from './history';
+import { dayNumber, historyByMonth, historyStreaks, relativeDay, seenOnTime } from './history';
 import type { HistoryEntry } from './models';
 
 /** Entry revealed at noon local time on `revealedOn` (default: its own day). */
@@ -70,8 +70,25 @@ describe('historyStreaks', () => {
     expect(historyStreaks(h, '2026-12-04')).toEqual({ current: 0, longest: 3, total: 5 });
   });
 
-  it('does not count days revealed late', () => {
-    const h = [entry('2026-12-02'), entry('2026-12-03', '2026-12-04'), entry('2026-12-04')];
-    expect(historyStreaks(h, '2026-12-04')).toMatchObject({ current: 1, total: 3 });
+  it('does not count days only peeked at later', () => {
+    const h = [
+      entry('2026-12-02'),
+      { ...entry('2026-12-03', '2026-12-04'), late: true },
+      entry('2026-12-04'),
+    ];
+    expect(historyStreaks(h, '2026-12-04')).toEqual({ current: 1, longest: 1, total: 2 });
+  });
+});
+
+describe('seenOnTime', () => {
+  it('follows the late flag', () => {
+    expect(seenOnTime({ ...entry('2026-12-03', '2026-12-04'), late: false })).toBe(true);
+    expect(seenOnTime({ ...entry('2026-12-03'), late: true })).toBe(false);
+    expect(seenOnTime(entry('2026-12-03', null))).toBe(false);
+  });
+
+  it('falls back to the reveal date for entries saved before the flag', () => {
+    expect(seenOnTime(entry('2026-12-03'))).toBe(true);
+    expect(seenOnTime(entry('2026-12-03', '2026-12-05'))).toBe(false);
   });
 });

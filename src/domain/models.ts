@@ -42,6 +42,11 @@ export interface HistoryEntry {
   pokemonId: number;
   /** ISO timestamp of when the user tapped "reveal"; null while still hidden. */
   revealedAt: string | null;
+  /**
+   * Revealed after its day (from the History screen): it only shows who it would have
+   * been. Not added to the Pokédex, and the Pokémon can be drawn again later.
+   */
+  late?: boolean;
 }
 
 export interface CollectionEntry {

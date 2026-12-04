@@ -7,6 +7,16 @@ export function dayNumber(dateKey: string): number {
   return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
 }
 
+/**
+ * Whether the user met this Pokémon on its own day. Entries saved before the "late"
+ * flag existed fall back to comparing the reveal date with the draw date.
+ */
+export function seenOnTime(entry: HistoryEntry): boolean {
+  if (!entry.revealedAt) return false;
+  if (entry.late !== undefined) return !entry.late;
+  return toDateKey(new Date(entry.revealedAt)) === entry.dateKey;
+}
+
 export interface HistoryMonth {
   /** YYYY-MM */
   key: string;
@@ -51,21 +61,18 @@ export interface Streaks {
   /** Consecutive days revealed up to today (or yesterday, if today is still hidden). */
   current: number;
   longest: number;
-  /** Days with a revealed Pokémon. */
+  /** Days whose Pokémon was revealed on time (the ones that went into the Pokédex). */
   total: number;
 }
 
-/**
- * A day counts towards a streak when its Pokémon was revealed on that same day, so
- * catching up on old days later doesn't rebuild a broken streak.
- */
+/** Only on-time reveals count, so peeking at missed days later doesn't rebuild a streak. */
 export function historyStreaks(history: readonly HistoryEntry[], todayKey: string): Streaks {
   const onTime = new Set<number>();
   let total = 0;
   for (const e of history) {
-    if (!e.revealedAt || e.dateKey > todayKey) continue;
+    if (e.dateKey > todayKey || !seenOnTime(e)) continue;
     total++;
-    if (toDateKey(new Date(e.revealedAt)) === e.dateKey) onTime.add(dayNumber(e.dateKey));
+    onTime.add(dayNumber(e.dateKey));
   }
 
   const today = dayNumber(todayKey);

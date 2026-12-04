@@ -236,3 +236,49 @@ a.item:active {
     animation: none;
   }
 }
+
+/* ---------- Missed days (peeked at later) ---------- */
+
+.itemMissed {
+  background: var(--paper-2);
+}
+
+.itemMissed .thumb > * {
+  filter: grayscale(0.7);
+  opacity: 0.7;
+}
+
+.escaped {
+  padding: 2px 5px;
+  background: var(--surface);
+  color: var(--text-muted);
+  box-shadow: 0 0 0 var(--px) var(--text-soft);
+}
+
+/* RPG text box under the row. */
+.missedNote {
+  composes: dialog from '../../styles/pixel.module.css';
+  margin: 12px var(--px) var(--px);
+  padding: 14px 16px;
+  color: var(--ink);
+  font-size: 1.02rem;
+  line-height: 1.4;
+  animation: noteIn 300ms steps(3, jump-none);
+}
+
+.missedNote strong {
+  color: var(--brand-700);
+}
+
+@keyframes noteIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .missedNote {
+    animation: none;
+  }
+}

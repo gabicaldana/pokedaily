@@ -44,13 +44,25 @@ export function useDailyEntry() {
   return { ...query, dateKey };
 }
 
-export function useRevealDaily() {
+/**
+ * Reveals a draw. Today's reveal puts the Pokémon in the Pokédex; `late` reveals (a
+ * missed day opened from the History) only show who it would have been.
+ */
+function useReveal(late: boolean) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (entry: HistoryEntry) => markRevealed(getStorage(), entry),
+    mutationFn: (entry: HistoryEntry) => markRevealed(getStorage(), entry, late),
     onSuccess: (updated) => {
       queryClient.setQueryData(dailyQueryKey(updated.dateKey), updated);
+      // Update the cached history right away, so screens derived from it (capture
+      // button, Pokédex, History) switch without waiting for a refetch.
+      queryClient.setQueryData<HistoryEntry[]>(['history'], (history) =>
+        history?.map((e) => (e.dateKey === updated.dateKey ? updated : e)),
+      );
       void queryClient.invalidateQueries({ queryKey: ['history'] });
     },
   });
 }
+
+export const useRevealDaily = () => useReveal(false);
+export const useRevealMissedDay = () => useReveal(true);

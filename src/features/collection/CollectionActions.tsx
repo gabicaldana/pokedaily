@@ -19,7 +19,8 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
   if (!entry) {
     return (
       <p className={styles.notDiscovered}>
-        {name} ainda não apareceu como seu Pokémon do dia, então não está na sua Pokédex.
+        {name} ainda não está na sua Pokédex. Ele entra quando aparecer como seu Pokémon do dia e
+        você revelá-lo no mesmo dia.
       </p>
     );
   }

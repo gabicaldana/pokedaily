@@ -42,6 +42,15 @@ describe('discoveredEntries', () => {
     ];
     expect(discoveredEntries(history, collection).map((e) => e.pokemonId)).toEqual([1, 25]);
   });
+
+  it('leaves out missed days peeked at later, unless met on another day', () => {
+    const history: HistoryEntry[] = [
+      { dateKey: '2026-12-01', pokemonId: 1, revealedAt: '2026-12-03T09:00:00Z', late: true },
+      { dateKey: '2026-12-02', pokemonId: 25, revealedAt: '2026-12-03T09:00:00Z', late: true },
+      { dateKey: '2026-12-03', pokemonId: 25, revealedAt: '2026-12-03T09:00:00Z', late: false },
+    ];
+    expect(discoveredEntries(history, collection).map((e) => e.pokemonId)).toEqual([25, 122]);
+  });
 });
 
 describe('filterDex', () => {

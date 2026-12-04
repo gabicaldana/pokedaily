@@ -1,20 +1,23 @@
 import { formatPokemonName } from '@/lib/format';
+import { seenOnTime } from './history';
 import type { CollectionEntry, HistoryEntry, PokemonType, SpeciesIndexEntry } from './models';
 
 /**
- * Pokémon the user has actually seen: in the collection and not just today's draw that
- * is still hidden (it is saved before the reveal, so the Pokédex must not spoil it).
+ * Pokémon the user has actually met: revealed on their own day. Draws still hidden (or
+ * only peeked at later, from the History) are saved in the collection at draw time, so
+ * they must be left out here. Collection rows with no history at all are kept.
  */
 export function discoveredEntries(
   history: readonly HistoryEntry[],
   collection: Readonly<Record<number, CollectionEntry>>,
 ): CollectionEntry[] {
-  const revealed = new Set<number>();
-  const hidden = new Set<number>();
-  for (const h of history) (h.revealedAt ? revealed : hidden).add(h.pokemonId);
-  return Object.values(collection).filter(
-    (c) => revealed.has(c.pokemonId) || !hidden.has(c.pokemonId),
-  );
+  const met = new Set<number>();
+  const drawn = new Set<number>();
+  for (const h of history) {
+    drawn.add(h.pokemonId);
+    if (seenOnTime(h)) met.add(h.pokemonId);
+  }
+  return Object.values(collection).filter((c) => met.has(c.pokemonId) || !drawn.has(c.pokemonId));
 }
 
 export type DexView = 'discovered' | 'captured' | 'favorites' | 'all';

@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { Button, ButtonLink, Skeleton } from '@/components/ui/primitives';
 import { EmptyState } from '@/components/ui/states';
 import { Icon } from '@/components/ui/Icon';
-import { useCollection, useHistory } from '@/features/collection/queries';
+import { useCollection, useDiscovered, useHistory } from '@/features/collection/queries';
 import { useTodayKey } from '@/features/daily/useDailyPokemon';
 import { HistoryList } from '@/features/history/HistoryList';
 import { HistorySummary } from '@/features/history/HistorySummary';
@@ -15,6 +15,8 @@ export function HistoryPage() {
   const history = useHistory();
   const collection = useCollection();
   const todayKey = useTodayKey();
+  const discovered = useDiscovered().data;
+  const metIds = useMemo(() => new Set(discovered?.map((e) => e.pokemonId)), [discovered]);
 
   const view = useMemo(() => {
     if (!history.data) return null;
@@ -80,7 +82,12 @@ export function HistoryPage() {
                 Revelar o Pokémon de hoje
               </ButtonLink>
             )}
-            <HistoryList months={view.months} todayKey={todayKey} collection={collection.data} />
+            <HistoryList
+              months={view.months}
+              todayKey={todayKey}
+              collection={collection.data}
+              metIds={metIds}
+            />
           </>
         )}
       </div>

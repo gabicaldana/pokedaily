@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { ButtonLink, Skeleton } from '@/components/ui/primitives';
 import { ErrorState } from '@/components/ui/states';
 import { Icon } from '@/components/ui/Icon';
+import { CollectionActions } from '@/features/collection/CollectionActions';
 import { DailyHero } from '@/features/daily/DailyHero';
 import { useDailyEntry, useRevealDaily } from '@/features/daily/useDailyPokemon';
 import { CuriosityList, FlavorTextCard, QuickFacts } from '@/features/pokemon/InfoCards';
@@ -80,6 +81,7 @@ export function TodayPage() {
 
         {revealed && (
           <div className={styles.details}>
+            <CollectionActions pokemon={pokemon.data} />
             <QuickFacts pokemon={pokemon.data} species={species.data} />
             <FlavorTextCard text={species.data.flavorText} />
             <CuriosityList items={curiosities} />

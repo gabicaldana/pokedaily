@@ -1,0 +1,238 @@
+/* History, pixel skin: a diary of days, like a game's journal. */
+
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.emptyAction {
+  margin-top: 16px;
+}
+
+/* ---------- Summary ---------- */
+
+.summary {
+  display: grid;
+  gap: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  composes: screen from '../../styles/pixel.module.css';
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: var(--px);
+  padding: 10px 4px 8px;
+}
+
+.statValue {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brand-700);
+}
+
+.statLabel {
+  font-family: var(--font-label);
+  font-size: 0.45rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.hint {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.todayPending {
+  gap: 10px;
+}
+
+/* ---------- Months ---------- */
+
+.month {
+  display: grid;
+  gap: 12px;
+}
+
+.monthTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 4px 0;
+  font-size: 1.2rem;
+}
+
+.monthCount {
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: var(--px);
+  list-style: none;
+}
+
+.list > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 80px;
+}
+
+/* ---------- Items ---------- */
+
+.item {
+  composes: frame from '../../styles/pixel.module.css';
+  display: grid;
+  grid-template-columns: 44px 60px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 74px;
+  padding: 6px 12px 6px 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.item:active {
+  transform: translate(var(--px), var(--px));
+}
+
+.itemHidden {
+  background: var(--paper-2);
+}
+
+.date {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  background: var(--brand-500);
+  color: var(--primary-ink);
+  box-shadow: 0 0 0 var(--px) var(--ink);
+  margin: var(--px);
+}
+
+.day {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.weekday {
+  font-family: var(--font-label);
+  font-size: 0.4rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.itemHidden .date {
+  background: var(--paper-2);
+  color: var(--text-muted);
+}
+
+.thumb {
+  composes: screen from '../../styles/pixel.module.css';
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: var(--px);
+  overflow: hidden;
+  background: var(--brand-50);
+}
+
+.itemHidden .thumb {
+  background: var(--paper-2);
+}
+
+.unknownMark {
+  font-family: var(--font-label);
+  font-size: 1rem;
+  color: var(--screen-dark);
+}
+
+.info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-label);
+  font-size: 0.45rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.rarity {
+  padding: 2px 5px;
+  background: var(--highlight-200);
+  color: var(--ink);
+  box-shadow: 0 0 0 var(--px) var(--ink);
+}
+
+.rarity-very-rare {
+  background: #f6b36b;
+}
+
+.rarity-legendary,
+.rarity-mythical {
+  background: #c7b2f2;
+}
+
+.marks {
+  display: flex;
+  gap: 2px;
+}
+
+.revealButton {
+  min-height: 38px;
+  padding-inline: 10px;
+  font-size: 0.95rem;
+}
+
+/* Narrow pixel rows: the button says it all. */
+.itemHidden .meta {
+  display: none;
+}
+
+/* A day revealed from this screen pops in (in steps, like a sprite swap). */
+.fresh .item {
+  animation: pop 360ms steps(3, jump-none);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh .item {
+    animation: none;
+  }
+}

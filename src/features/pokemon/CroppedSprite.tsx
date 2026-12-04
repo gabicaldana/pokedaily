@@ -1,10 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { alphaBounds, deviceScale } from './spriteCrop';
 
 interface Props {
   src: string;
   alt: string;
   className?: string;
+  style?: CSSProperties;
   /** Largest zoom allowed, in CSS pixels (keeps tiny Pokémon from becoming giant blocks). */
   maxScale?: number;
   /** Wait until the box is near the viewport before downloading (long grids). */
@@ -26,6 +27,7 @@ export function CroppedSprite({
   src,
   alt,
   className,
+  style,
   maxScale = 8,
   lazy = false,
   onLoad,
@@ -126,7 +128,7 @@ export function CroppedSprite({
     <div
       ref={wrapRef}
       className={className}
-      style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
+      style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', ...style }}
     >
       <canvas
         ref={canvasRef}

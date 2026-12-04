@@ -227,20 +227,6 @@
   background: var(--brand-50);
 }
 
-/* Trimmed sprite, zoomed by whole device pixels inside the "screen" (see CroppedSprite). */
-.cardSprite {
-  width: 62px;
-  height: 62px;
-}
-
-/* Only if the sprite can't be read (CORS): plain 1:1 image, never resampled. */
-.cardSpriteFallback {
-  width: 96px;
-  height: 96px;
-  max-width: none;
-  image-rendering: pixelated;
-}
-
 .cardUnknown .cardArt {
   background: var(--paper-2);
 }

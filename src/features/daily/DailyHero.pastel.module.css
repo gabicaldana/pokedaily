@@ -196,9 +196,14 @@
   }
 }
 
+/* Same float as on the Pokémon's sheet. */
 @keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-8px) rotate(-1.5deg);
   }
 }
 

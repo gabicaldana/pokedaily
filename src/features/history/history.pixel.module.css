@@ -209,10 +209,13 @@ a.item:active {
   gap: 2px;
 }
 
+/* Small and on one line: the row is the "???", the button just a nudge. */
 .revealButton {
-  min-height: 38px;
-  padding-inline: 10px;
-  font-size: 0.95rem;
+  min-height: 30px;
+  margin-bottom: calc(var(--px) * 3); /* room for the lip */
+  padding-inline: 8px;
+  font-size: 0.5rem;
+  white-space: nowrap;
 }
 
 /* Narrow pixel rows: the button says it all. */
@@ -256,8 +259,29 @@ a.item:active {
 }
 
 /* RPG text box under the row. */
+/* Missed days are buttons that open the note below them. */
+.itemToggle {
+  width: calc(100% - var(--px) * 2);
+  border: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.itemToggle:active {
+  transform: translate(var(--px), var(--px));
+}
+
+.itemToggle:focus-visible {
+  outline: var(--px) solid var(--highlight-200);
+  outline-offset: calc(var(--px) * 2);
+}
+
 .missedNote {
   composes: dialog from '../../styles/pixel.module.css';
+  display: grid;
+  gap: 12px;
+  justify-items: start;
   margin: 12px var(--px) var(--px);
   padding: 14px 16px;
   color: var(--ink);
@@ -268,6 +292,12 @@ a.item:active {
 
 .missedNote strong {
   color: var(--brand-700);
+}
+
+.noteAction {
+  min-height: 38px;
+  margin-bottom: calc(var(--px) * 3);
+  font-size: 0.58rem;
 }
 
 @keyframes noteIn {

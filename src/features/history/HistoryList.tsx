@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { HistoryMonth } from '@/domain/history';
 import { relativeDay, seenOnTime } from '@/domain/history';
@@ -9,7 +9,7 @@ import { formatDexNumber, formatPokemonName } from '@/lib/format';
 import { formatDateKey } from '@/lib/date';
 import { RARITY_LABELS } from '@/lib/i18n';
 import { Icon } from '@/components/ui/Icon';
-import { Button } from '@/components/ui/primitives';
+import { Button, ButtonLink } from '@/components/ui/primitives';
 import { useRevealMissedDay } from '@/features/daily/useDailyPokemon';
 import { PokemonThumb } from '@/features/pokemon/PokemonThumb';
 import { useSkin } from '@/theme/useSkin';
@@ -76,11 +76,17 @@ function RevealedItem({
   collected,
   met,
   fresh,
+  open,
+  onToggle,
 }: ItemProps & {
   collected: CollectionEntry | undefined;
   /** The species is in the Pokédex (met on this or another day). */
   met: boolean;
+  /** Just revealed from this screen: pops in. */
   fresh: boolean;
+  /** Missed days: whether the note under the row is showing. */
+  open: boolean;
+  onToggle: () => void;
 }) {
   const styles = useHistoryStyles();
   const { skin } = useSkin();
@@ -89,50 +95,77 @@ function RevealedItem({
   const tier = species ? rarityTier(species) : null;
   // Revealed only later, from the History: shows who it would have been.
   const missed = !seenOnTime(entry);
+  const noteId = useId();
+
+  const content = (
+    <>
+      <DateBlock dateKey={entry.dateKey} todayKey={todayKey} />
+      <span className={styles.thumb}>
+        <PokemonThumb id={entry.pokemonId} size={skin === 'pixel' ? 50 : 54} maxScale={2} />
+      </span>
+      <span className={styles.info}>
+        <span className={styles.name}>{name}</span>
+        <span className={styles.meta}>
+          {formatDexNumber(entry.pokemonId)}
+          {missed && !met && <span className={styles.escaped}>Escapou</span>}
+          {tier && NOTABLE.has(tier) && (
+            <span className={`${styles.rarity} ${styles[`rarity-${tier}`] ?? ''}`}>
+              {RARITY_LABELS[tier]}
+            </span>
+          )}
+        </span>
+      </span>
+      {(collected?.captured || collected?.favorite) && (
+        <span className={styles.marks}>
+          {collected.captured && <Icon name="ball" size={16} label="Capturado" />}
+          {collected.favorite && <Icon name="heart" size={16} label="Favorito" />}
+        </span>
+      )}
+    </>
+  );
 
   return (
     <li className={fresh ? styles.fresh : undefined}>
-      <Link
-        to={`/pokemon/${entry.pokemonId}`}
-        className={`${styles.item} ${missed ? styles.itemMissed : ''}`}
-      >
-        <DateBlock dateKey={entry.dateKey} todayKey={todayKey} />
-        <span className={styles.thumb}>
-          <PokemonThumb id={entry.pokemonId} size={skin === 'pixel' ? 50 : 54} maxScale={2} />
-        </span>
-        <span className={styles.info}>
-          <span className={styles.name}>{name}</span>
-          <span className={styles.meta}>
-            {formatDexNumber(entry.pokemonId)}
-            {missed && !met && <span className={styles.escaped}>Escapou</span>}
-            {tier && NOTABLE.has(tier) && (
-              <span className={`${styles.rarity} ${styles[`rarity-${tier}`] ?? ''}`}>
-                {RARITY_LABELS[tier]}
-              </span>
+      {missed ? (
+        // Missed days don't open the sheet straight away: the row shows/hides the note,
+        // which explains the day and links to the sheet.
+        <button
+          type="button"
+          className={`${styles.item} ${styles.itemMissed} ${styles.itemToggle}`}
+          aria-expanded={open}
+          aria-controls={open ? noteId : undefined}
+          onClick={onToggle}
+        >
+          {content}
+        </button>
+      ) : (
+        <Link to={`/pokemon/${entry.pokemonId}`} className={styles.item}>
+          {content}
+        </Link>
+      )}
+      {missed && open && (
+        <div id={noteId} className={styles.missedNote} role={fresh ? 'status' : undefined}>
+          <p>
+            {met ? (
+              <>
+                Seu Pokémon de {dayAndMonth(entry.dateKey)} seria o <strong>{name}</strong>. Que bom
+                que você já o encontrou em outro dia!
+              </>
+            ) : (
+              <>
+                Seu Pokémon de {dayAndMonth(entry.dateKey)} seria o <strong>{name}</strong>! Mas não
+                se preocupe: ele ainda pode aparecer de novo para você capturar.
+              </>
             )}
-          </span>
-        </span>
-        {(collected?.captured || collected?.favorite) && (
-          <span className={styles.marks}>
-            {collected.captured && <Icon name="ball" size={16} label="Capturado" />}
-            {collected.favorite && <Icon name="heart" size={16} label="Favorito" />}
-          </span>
-        )}
-      </Link>
-      {missed && fresh && (
-        <p className={styles.missedNote} role="status">
-          {met ? (
-            <>
-              Seu Pokémon de {dayAndMonth(entry.dateKey)} seria o <strong>{name}</strong>. Que bom
-              que você já o encontrou em outro dia!
-            </>
-          ) : (
-            <>
-              Seu Pokémon de {dayAndMonth(entry.dateKey)} seria o <strong>{name}</strong>! Mas não
-              se preocupe: ele ainda pode aparecer de novo para você capturar.
-            </>
-          )}
-        </p>
+          </p>
+          <ButtonLink
+            to={`/pokemon/${entry.pokemonId}`}
+            variant="soft"
+            className={styles.noteAction}
+          >
+            Ver ficha
+          </ButtonLink>
+        </div>
       )}
     </li>
   );
@@ -153,6 +186,14 @@ export function HistoryList({
   const styles = useHistoryStyles();
   // Days revealed from this screen get a small "pop" when they turn into a Pokémon.
   const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set());
+  // Missed days whose note is open. A day revealed here opens with its note showing.
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const toggle = (dateKey: string) =>
+    setOpen((current) => {
+      const next = new Set(current);
+      if (!next.delete(dateKey)) next.add(dateKey);
+      return next;
+    });
 
   return (
     <>
@@ -174,13 +215,18 @@ export function HistoryList({
                   collected={collection[entry.pokemonId]}
                   met={metIds.has(entry.pokemonId)}
                   fresh={fresh.has(entry.dateKey)}
+                  open={open.has(entry.dateKey)}
+                  onToggle={() => toggle(entry.dateKey)}
                 />
               ) : (
                 <HiddenItem
                   key={entry.dateKey}
                   entry={entry}
                   todayKey={todayKey}
-                  onReveal={() => setFresh((s) => new Set(s).add(entry.dateKey))}
+                  onReveal={() => {
+                    setFresh((s) => new Set(s).add(entry.dateKey));
+                    setOpen((s) => new Set(s).add(entry.dateKey));
+                  }}
                 />
               ),
             )}

@@ -64,8 +64,10 @@ export function DailyHeroPixel({ pokemon, species, revealed, revealing, onReveal
         )}
 
         <div className={`${styles.art} ${imageReady ? styles.artReady : ''}`}>
+          {/* Same animated game sprite as the Pokémon's sheet (also as the silhouette). */}
           <PokemonArtwork
             pokemon={pokemon}
+            animated
             decorative={!revealed}
             onLoad={() => setImageReady(true)}
           />

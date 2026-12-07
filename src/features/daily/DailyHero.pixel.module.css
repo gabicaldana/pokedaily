@@ -97,7 +97,8 @@
   opacity: 1;
 }
 
-.revealed .art :is(canvas, img) {
+/* Like the sheet: the still sprite (fallback) bobs; the animated GIF moves by itself. */
+.revealed .art canvas {
   animation: idle 1.6s steps(2, end) infinite;
 }
 

@@ -151,15 +151,17 @@ export function CaptureAnimation({ pokemon, onDone }: Props) {
       <div className={styles.stage} aria-hidden="true">
         <span className={styles.ground} />
         {image && (
-          <img
-            className={styles.mon}
-            src={image}
-            alt=""
-            draggable={false}
-            // Pixel sprites at exactly 2× so every art pixel stays square.
-            style={pixel && imgWidth ? { width: imgWidth * 2 } : undefined}
-            onLoad={(e) => pixel && setImgWidth(e.currentTarget.naturalWidth)}
-          />
+          <span className={styles.monSlot}>
+            <img
+              className={styles.mon}
+              src={image}
+              alt=""
+              draggable={false}
+              // Pixel sprites at exactly 2× so every art pixel stays square.
+              style={pixel && imgWidth ? { width: imgWidth * 2 } : undefined}
+              onLoad={(e) => pixel && setImgWidth(e.currentTarget.naturalWidth)}
+            />
+          </span>
         )}
         <span className={styles.ballPath}>
           <span className={styles.burst} />

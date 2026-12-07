@@ -1,4 +1,4 @@
-import { createStore, get, update, type UseStore } from 'idb-keyval';
+import { clear, createStore, get, setMany, update, type UseStore } from 'idb-keyval';
 import type { CollectionEntry, HistoryEntry } from '@/domain/models';
 import { createMemoryStorage } from './memoryStorage';
 import type { AppStorage } from './storage';
@@ -18,7 +18,7 @@ function generateId(): string {
 }
 
 export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv')): AppStorage {
-  return {
+  const storage: AppStorage = {
     async getUserId() {
       const existing = await get<string>(KEYS.userId, store);
       if (existing) return existing;
@@ -59,7 +59,24 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
         store,
       );
     },
+
+    async replaceAll(data) {
+      // One transaction: either the whole backup lands or nothing changes.
+      await setMany(
+        [
+          [KEYS.userId, data.userId],
+          [KEYS.history, data.history],
+          [KEYS.collection, data.collection],
+        ],
+        store,
+      );
+    },
+
+    async clearAll() {
+      await clear(store);
+    },
   };
+  return storage;
 }
 
 let defaultStorage: AppStorage | null = null;
@@ -67,6 +84,8 @@ let defaultStorage: AppStorage | null = null;
 /** Lazily created app-wide storage (opening IndexedDB only on first use). */
 export function getStorage(): AppStorage {
   defaultStorage ??=
-    typeof indexedDB === 'undefined' ? createMemoryStorage(generateId()) : createIdbStorage();
+    typeof indexedDB === 'undefined'
+      ? createMemoryStorage(generateId(), generateId)
+      : createIdbStorage();
   return defaultStorage;
 }

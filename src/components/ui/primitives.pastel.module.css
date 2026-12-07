@@ -59,6 +59,16 @@
   color: var(--text-muted);
 }
 
+.danger {
+  background: #d9573f;
+  color: #fff;
+  box-shadow: 0 8px 20px rgb(217 87 63 / 0.3);
+}
+
+.danger:hover {
+  background: #c84b34;
+}
+
 .skeleton {
   display: block;
   border-radius: var(--radius-sm);

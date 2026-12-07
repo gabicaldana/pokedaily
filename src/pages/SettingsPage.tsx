@@ -5,9 +5,11 @@ import { PokeBallMark } from '@/components/brand/LogoPixel';
 import { promptInstall } from '@/features/pwa/installPrompt';
 import { useInstallState } from '@/features/pwa/usePwa';
 import type { Skin } from '@/theme/skins';
-import { useSkin, useSkinStyles } from '@/theme/useSkin';
-import pastelStyles from './SettingsPage.pastel.module.css';
-import pixelStyles from './SettingsPage.pixel.module.css';
+import { AboutSection } from '@/features/settings/AboutSection';
+import { DataSection } from '@/features/settings/DataSection';
+import { OfflineFilesSection } from '@/features/settings/OfflineFilesSection';
+import { useSettingsStyles } from '@/features/settings/useSettingsStyles';
+import { useSkin } from '@/theme/useSkin';
 
 const OPTIONS: { skin: Skin; name: string; description: string }[] = [
   {
@@ -23,7 +25,7 @@ const OPTIONS: { skin: Skin; name: string; description: string }[] = [
 ];
 
 export function SettingsPage() {
-  const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
+  const styles = useSettingsStyles();
   const { skin, setSkin } = useSkin();
   const install = useInstallState();
 
@@ -60,6 +62,8 @@ export function SettingsPage() {
         <p className={styles.note}>A escolha fica salva neste aparelho.</p>
       </Card>
 
+      <DataSection />
+
       <Card className={styles.group}>
         <h2 className={styles.legend}>Instalar no celular</h2>
         <div className={styles.install}>
@@ -89,6 +93,9 @@ export function SettingsPage() {
           )}
         </div>
       </Card>
+
+      <OfflineFilesSection />
+      <AboutSection />
     </>
   );
 }

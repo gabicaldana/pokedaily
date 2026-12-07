@@ -26,6 +26,12 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 - Quando sai uma versão nova, o app mostra um aviso com o botão **Atualizar**.
 - Os dados (Pokémon do dia, histórico) ficam no aparelho, então cada dispositivo tem a própria sequência.
 
+## Ajustes
+
+- **Visual do app:** Pixel art (padrão) ou Clássico. Cada componente tem as duas versões (`X.pixel.module.css` e `X.pastel.module.css`).
+- **Seus dados:** salvar uma cópia (arquivo JSON com ID, histórico, Pokédex e visual; no celular abre o menu de compartilhar), restaurar uma cópia (substitui os dados do aparelho, com confirmação) e apagar tudo (gera um ID novo, então o sorteio recomeça). Formato e validação em [`src/domain/backup.ts`](src/domain/backup.ts).
+- **Arquivos para usar sem internet:** mostra quantas imagens e respostas da PokéAPI estão no cache do service worker e permite liberar esse espaço (o app em si continua pré-carregado).
+
 ## Como funciona o Pokémon do dia
 
 1. Cada aparelho recebe um ID anônimo (IndexedDB).
@@ -42,12 +48,12 @@ Código: [`src/features/daily/`](src/features/daily/).
 src/
   app/          providers, rotas, layout
   pages/        páginas (finas)
-  features/     daily, pokemon, collection, history
+  features/     daily, pokemon, collection, history, settings, pwa
   components/ui primitivos visuais
   services/     pokeapi (cliente tipado + mappers), storage (IndexedDB; futuro Supabase)
   domain/       modelos, raridade, curiosidades, índice de espécies
   lib/          random, datas, formatação, textos PT-BR
-  styles/       tokens e temas (pastel; pixel em breve)
+  styles/       tokens e temas (pixel e pastel)
 ```
 
 ## Textos em português (PT-BR)

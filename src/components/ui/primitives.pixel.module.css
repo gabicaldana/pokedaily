@@ -108,3 +108,9 @@
       6px 0;
   }
 }
+
+.danger {
+  --btn-bg: var(--red-500);
+  --btn-lip: #8f2f22;
+  --btn-ink: #fbfaf0;
+}

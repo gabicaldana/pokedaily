@@ -1,3 +1,4 @@
+import type { UserData } from '@/domain/backup';
 import type { CollectionEntry, HistoryEntry } from '@/domain/models';
 
 /**
@@ -10,4 +11,8 @@ export interface AppStorage {
   saveHistoryEntry(entry: HistoryEntry): Promise<void>;
   getCollection(): Promise<Record<number, CollectionEntry>>;
   saveCollectionEntry(entry: CollectionEntry): Promise<void>;
+  /** Swaps all stored data for `data` (restoring a backup). */
+  replaceAll(data: UserData): Promise<void>;
+  /** Deletes everything, user id included: the next draw starts a new sequence. */
+  clearAll(): Promise<void>;
 }

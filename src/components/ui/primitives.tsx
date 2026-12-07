@@ -1,4 +1,11 @@
-import type { ComponentProps, CSSProperties, ElementType, ReactNode } from 'react';
+import {
+  forwardRef,
+  type ComponentProps,
+  type ComponentPropsWithoutRef,
+  type CSSProperties,
+  type ElementType,
+  type ReactNode,
+} from 'react';
 import { Link, type LinkProps } from 'react-router-dom';
 import pastelStyles from './primitives.pastel.module.css';
 import pixelStyles from './primitives.pixel.module.css';
@@ -27,18 +34,22 @@ export function Card<T extends ElementType = 'section'>({
   );
 }
 
-type Variant = 'primary' | 'soft' | 'ghost';
+type Variant = 'primary' | 'soft' | 'ghost' | 'danger';
 
-export function Button({
-  variant = 'primary',
-  className,
-  ...rest
-}: ComponentProps<'button'> & { variant?: Variant }) {
+export const Button = forwardRef<
+  HTMLButtonElement,
+  ComponentPropsWithoutRef<'button'> & { variant?: Variant }
+>(function Button({ variant = 'primary', className, ...rest }, ref) {
   const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
   return (
-    <button type="button" className={cx(styles.button, styles[variant], className)} {...rest} />
+    <button
+      ref={ref}
+      type="button"
+      className={cx(styles.button, styles[variant], className)}
+      {...rest}
+    />
   );
-}
+});
 
 export function ButtonLink({
   variant = 'primary',

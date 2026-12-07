@@ -1,0 +1,206 @@
+.group {
+  border: none;
+  min-width: 0;
+  margin: var(--px);
+}
+
+.legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 0;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.group + .group {
+  margin-top: 18px;
+}
+
+.options {
+  clear: both;
+  display: grid;
+  gap: 14px;
+}
+
+.option {
+  composes: outline from '../../styles/pixel.module.css';
+  display: grid;
+  grid-template-columns: 64px 1fr 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.option:has(:focus-visible) {
+  outline: var(--px) solid var(--highlight-200);
+  outline-offset: calc(var(--px) * 2);
+}
+
+.selected {
+  background: var(--screen);
+}
+
+.preview {
+  composes: screen from '../../styles/pixel.module.css';
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  background: var(--paper-2);
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.description {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* square radio */
+.check {
+  width: 18px;
+  height: 18px;
+  background: var(--surface);
+  box-shadow: 0 0 0 var(--px) var(--ink);
+}
+
+.selected .check {
+  background: radial-gradient(var(--brand-500) 0 0) center / 8px 8px no-repeat var(--surface);
+}
+
+.note {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.install {
+  clear: both;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 6px;
+}
+
+/* ---------- data, offline files, about ---------- */
+.body {
+  clear: both;
+  display: grid;
+  gap: 12px;
+  line-height: 1.4;
+}
+
+.body a {
+  color: var(--brand-700);
+  text-decoration-thickness: var(--px);
+  text-underline-offset: 3px;
+}
+
+.meta {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.subhead {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  line-height: 1.5;
+}
+
+/* three counters on a recessed screen */
+.stats {
+  composes: screen from '../../styles/pixel.module.css';
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: var(--px) var(--px) 4px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.stats dt {
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.stats dd {
+  margin: 2px 0 0;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 12px;
+  padding-bottom: calc(var(--px) * 2); /* room for the button lip */
+}
+
+.rule {
+  height: var(--px);
+  margin: 6px 0;
+  border: none;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 12px);
+  opacity: 0.35;
+}
+
+/* confirmation: RPG dialogue box */
+.confirm {
+  composes: dialog from '../../styles/pixel.module.css';
+  display: grid;
+  gap: 10px;
+  padding: 16px 16px 14px;
+}
+
+.confirmTitle {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  line-height: 1.6;
+  color: var(--danger-ink);
+}
+
+.confirmText {
+  display: grid;
+  gap: 6px;
+}
+
+.noticeSlot:empty {
+  display: none;
+}
+
+.notice,
+.noticeError {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 10px 12px;
+  background: var(--brand-50);
+  box-shadow: 0 0 0 var(--px) var(--brand-500);
+  margin: var(--px);
+}
+
+.noticeError {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  box-shadow: 0 0 0 var(--px) var(--danger-ink);
+}

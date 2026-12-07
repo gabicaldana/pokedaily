@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { dayNumber, historyByMonth, historyStreaks, relativeDay, seenOnTime } from './history';
+import {
+  dayNumber,
+  fromDayNumber,
+  historyByMonth,
+  historyStreaks,
+  missingDays,
+  relativeDay,
+  seenOnTime,
+} from './history';
 import type { HistoryEntry } from './models';
 
 /** Entry revealed at noon local time on `revealedOn` (default: its own day). */
@@ -90,5 +98,22 @@ describe('seenOnTime', () => {
   it('falls back to the reveal date for entries saved before the flag', () => {
     expect(seenOnTime(entry('2026-12-03'))).toBe(true);
     expect(seenOnTime(entry('2026-12-03', '2026-12-05'))).toBe(false);
+  });
+});
+
+describe('missingDays', () => {
+  it('lists the gaps between the first day and yesterday', () => {
+    const history = [entry('2026-11-29'), entry('2026-12-02'), entry('2026-12-03', null)];
+    expect(missingDays(history, '2026-12-05')).toEqual(['2026-11-30', '2026-12-01', '2026-12-04']);
+  });
+
+  it('never includes today, nor anything before the first day', () => {
+    expect(missingDays([entry('2026-12-04')], '2026-12-05')).toEqual([]);
+    expect(missingDays([], '2026-12-05')).toEqual([]);
+    expect(missingDays([entry('2026-12-31')], '2027-01-02')).toEqual(['2027-01-01']);
+  });
+
+  it('round-trips day numbers', () => {
+    expect(fromDayNumber(dayNumber('2028-02-29'))).toBe('2028-02-29');
   });
 });

@@ -48,6 +48,18 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
       );
     },
 
+    async addHistoryEntries(entries) {
+      if (entries.length === 0) return;
+      await update<HistoryEntry[]>(
+        KEYS.history,
+        (current = []) => {
+          const taken = new Set(current.map((e) => e.dateKey));
+          return [...current, ...entries.filter((e) => !taken.has(e.dateKey))];
+        },
+        store,
+      );
+    },
+
     async getCollection() {
       return (await get<Record<number, CollectionEntry>>(KEYS.collection, store)) ?? {};
     },

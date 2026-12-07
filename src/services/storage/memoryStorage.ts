@@ -16,6 +16,10 @@ export function createMemoryStorage(
     saveHistoryEntry: async (entry) => {
       history = [...history.filter((e) => e.dateKey !== entry.dateKey), entry];
     },
+    addHistoryEntries: async (entries) => {
+      const taken = new Set(history.map((e) => e.dateKey));
+      history = [...history, ...entries.filter((e) => !taken.has(e.dateKey))];
+    },
     getCollection: async () => ({ ...collection }),
     saveCollectionEntry: async (entry) => {
       collection = { ...collection, [entry.pokemonId]: entry };

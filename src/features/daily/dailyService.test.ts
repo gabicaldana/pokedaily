@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { SpeciesIndexEntry } from '@/domain/models';
 import { speciesIndex } from '@/domain/speciesIndex';
 import { createMemoryStorage } from '@/services/storage/memoryStorage';
-import { ensureDailyEntry, markRevealed } from './dailyService';
+import { ensureDailyEntry, fillMissedDays, markRevealed } from './dailyService';
 
 describe('ensureDailyEntry', () => {
   it('persists the first draw and returns the same entry afterwards', async () => {
@@ -85,5 +85,41 @@ describe('markRevealed', () => {
     expect(revealed.late).toBe(false);
     expect(await markRevealed(storage, revealed)).toBe(revealed);
     expect((await storage.getHistory())[0]?.revealedAt).toBe(revealed.revealedAt);
+  });
+});
+
+describe('fillMissedDays', () => {
+  it('gives skipped days the draw they would have had, hidden and outside the Pokédex', async () => {
+    // Reference: a user who opened the app every day without revealing anything.
+    const everyDay = createMemoryStorage('gary');
+    const expected: number[] = [];
+    for (const key of ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04']) {
+      expected.push((await ensureDailyEntry(everyDay, key, speciesIndex)).pokemonId);
+    }
+
+    // Same user, but only opened the app on the 1st and the 4th.
+    const storage = createMemoryStorage('gary');
+    await ensureDailyEntry(storage, '2026-12-01', speciesIndex);
+    const filled = await fillMissedDays(storage, '2026-12-04', speciesIndex);
+    expect(filled).toBe(2);
+
+    const history = await storage.getHistory();
+    expect(history.map((e) => e.dateKey)).toEqual(['2026-12-03', '2026-12-02', '2026-12-01']);
+    expect(history.every((e) => e.revealedAt === null)).toBe(true);
+    expect([...history].reverse().map((e) => e.pokemonId)).toEqual(expected.slice(0, 3));
+    expect(Object.keys(await storage.getCollection())).toEqual([String(expected[0])]);
+
+    // Nothing left to fill, and existing days are never touched.
+    expect(await fillMissedDays(storage, '2026-12-04', speciesIndex)).toBe(0);
+  });
+
+  it('does not overwrite a day saved meanwhile', async () => {
+    const storage = createMemoryStorage('may');
+    await storage.saveHistoryEntry({ dateKey: '2026-12-01', pokemonId: 1, revealedAt: null });
+    await storage.addHistoryEntries([
+      { dateKey: '2026-12-01', pokemonId: 2, revealedAt: null },
+      { dateKey: '2026-12-02', pokemonId: 3, revealedAt: null },
+    ]);
+    expect((await storage.getHistory()).map((e) => e.pokemonId)).toEqual([3, 1]);
   });
 });

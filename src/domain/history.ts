@@ -7,6 +7,30 @@ export function dayNumber(dateKey: string): number {
   return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
 }
 
+/** Inverse of dayNumber. */
+export function fromDayNumber(day: number): string {
+  return new Date(day * 86_400_000).toISOString().slice(0, 10);
+}
+
+/**
+ * Days the app wasn't opened at all: from the first day in the history up to the day
+ * before `todayKey`, the ones with no draw. Oldest first.
+ */
+export function missingDays(history: readonly HistoryEntry[], todayKey: string): string[] {
+  const days = new Set<number>();
+  let first = Infinity;
+  for (const e of history) {
+    const d = dayNumber(e.dateKey);
+    days.add(d);
+    first = Math.min(first, d);
+  }
+  const missing: string[] = [];
+  for (let d = first; d < dayNumber(todayKey); d++) {
+    if (!days.has(d)) missing.push(fromDayNumber(d));
+  }
+  return missing;
+}
+
 /**
  * Whether the user met this Pokémon on its own day. Entries saved before the "late"
  * flag existed fall back to comparing the reveal date with the draw date.

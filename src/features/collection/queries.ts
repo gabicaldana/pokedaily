@@ -1,7 +1,11 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { discoveredEntries } from '@/domain/collection';
 import type { CollectionEntry } from '@/domain/models';
+import { speciesIndex } from '@/domain/speciesIndex';
+import { fillMissedDays } from '@/features/daily/dailyService';
+import { useTodayKey } from '@/features/daily/useDailyPokemon';
+import { getTodayKey } from '@/lib/date';
 import { getStorage } from '@/services/storage/idbStorage';
 
 export const collectionKeys = {
@@ -9,10 +13,31 @@ export const collectionKeys = {
   collection: ['collection'] as const,
 };
 
+async function readHistory() {
+  const storage = getStorage();
+  try {
+    // Days the app wasn't opened get their (hidden) draw, so they show up as "???".
+    await fillMissedDays(storage, getTodayKey(), speciesIndex);
+  } catch {
+    // Not worth hiding the history over: the gaps get filled on a later read.
+  }
+  return storage.getHistory();
+}
+
 export function useHistory() {
+  const queryClient = useQueryClient();
+  // Past midnight, yesterday may have become a missed day: read (and fill) again.
+  const todayKey = useTodayKey();
+  const lastKey = useRef(todayKey);
+  useEffect(() => {
+    if (lastKey.current === todayKey) return;
+    lastKey.current = todayKey;
+    void queryClient.invalidateQueries({ queryKey: collectionKeys.history });
+  }, [todayKey, queryClient]);
+
   return useQuery({
     queryKey: collectionKeys.history,
-    queryFn: () => getStorage().getHistory(),
+    queryFn: readHistory,
     staleTime: Infinity,
   });
 }

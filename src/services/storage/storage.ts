@@ -9,6 +9,8 @@ export interface AppStorage {
   getUserId(): Promise<string>;
   getHistory(): Promise<HistoryEntry[]>;
   saveHistoryEntry(entry: HistoryEntry): Promise<void>;
+  /** Adds draws in one write, skipping days that already have one (never overwrites). */
+  addHistoryEntries(entries: readonly HistoryEntry[]): Promise<void>;
   getCollection(): Promise<Record<number, CollectionEntry>>;
   saveCollectionEntry(entry: CollectionEntry): Promise<void>;
   /** Swaps all stored data for `data` (restoring a backup). */

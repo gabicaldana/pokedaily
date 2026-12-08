@@ -30,11 +30,16 @@ export interface SpeciesIndexEntry {
   id: number;
   name: string;
   captureRate: number;
+  /** Chance of being female in eighths; -1 means genderless. */
+  genderRate: number;
   legendary: boolean;
   mythical: boolean;
   generation: number;
   types: string[];
 }
+
+/** Gender of a captured Pokémon; genderless species have none. */
+export type Gender = 'female' | 'male';
 
 export interface HistoryEntry {
   /** Local date, YYYY-MM-DD. */
@@ -47,6 +52,8 @@ export interface HistoryEntry {
    * been. Not added to the Pokédex, and the Pokémon can be drawn again later.
    */
   late?: boolean;
+  /** Evolution item that came with this day's capture (decided once, see domain/items). */
+  item?: string;
 }
 
 export interface CollectionEntry {
@@ -54,6 +61,22 @@ export interface CollectionEntry {
   discoveredAt: string;
   captured: boolean;
   favorite: boolean;
+  /** Set when captured (or inherited on evolving); absent for genderless species. */
+  gender?: Gender;
+  /** Days spent as the companion since it was captured or evolved. */
+  bondDays?: number;
+  /** Present when this Pokémon was obtained by evolving another one. */
+  evolvedFrom?: { pokemonId: number; dateKey: string };
+}
+
+/** One evolution done by the user. The previous species goes back into the daily draw. */
+export interface EvolutionEvent {
+  /** Local date it happened, YYYY-MM-DD. */
+  dateKey: string;
+  from: number;
+  to: number;
+  /** Item spent from the bag, if the evolution used one. */
+  item?: string;
 }
 
 export type StatName = 'hp' | 'attack' | 'defense' | 'special-attack' | 'special-defense' | 'speed';

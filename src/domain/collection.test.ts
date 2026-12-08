@@ -7,6 +7,7 @@ const species = (id: number, name: string, types: string[]): SpeciesIndexEntry =
   name,
   types,
   captureRate: 45,
+  genderRate: 4,
   legendary: false,
   mythical: false,
   generation: 1,

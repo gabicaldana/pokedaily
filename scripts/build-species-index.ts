@@ -16,6 +16,7 @@ interface SpeciesResponse {
   id: number;
   name: string;
   capture_rate: number;
+  gender_rate: number;
   is_legendary: boolean;
   is_mythical: boolean;
   generation: NamedResource;
@@ -30,6 +31,8 @@ interface IndexEntry {
   id: number;
   name: string;
   captureRate: number;
+  /** Chance of being female in eighths; -1 means genderless. */
+  genderRate: number;
   legendary: boolean;
   mythical: boolean;
   generation: number;
@@ -65,6 +68,7 @@ async function main() {
       id: species.id,
       name: species.name,
       captureRate: species.capture_rate,
+      genderRate: species.gender_rate,
       legendary: species.is_legendary,
       mythical: species.is_mythical,
       generation: ROMAN[genRoman] ?? 0,

@@ -7,6 +7,7 @@ const entry = (id: number, captureRate: number, legendary = false): SpeciesIndex
   id,
   name: `p${id}`,
   captureRate,
+  genderRate: 4,
   legendary,
   mythical: false,
   generation: 1,

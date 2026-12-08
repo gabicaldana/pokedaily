@@ -17,6 +17,7 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 | `npm run build:icons`                | Gera os ícones do app (PNG) e o favicon a partir do sprite da Poké Bola             |
 | `npm run build:index`                | Regenera `src/data/species-index.json` a partir da PokéAPI (cache em `.cache/`)     |
 | `npm run build:moves`                | Regenera os dados de golpes e habilidades (`src/data/moves.json`, `abilities.json`) |
+| `npm run build:evolutions`           | Regenera as evoluções (`src/data/evolutions.json`) e os itens que elas usam         |
 | `npm run i18n:terms`                 | Regenera os nomes oficiais em PT-BR de golpes, habilidades e itens                  |
 
 ## PWA e publicação

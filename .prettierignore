@@ -6,3 +6,5 @@ src/data/abilities.json
 scripts/i18n/dex/*.json
 scripts/i18n/abilities-*.json
 src/data/i18n/dex
+src/data/evolutions.json
+src/data/evolution-items.json

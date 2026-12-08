@@ -1,0 +1,194 @@
+{
+ "auspicious-armor": {
+  "en": "Auspicious Armor",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/auspicious-armor.png"
+ },
+ "berry-sweet": {
+  "en": "Berry Sweet",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/berry-sweet.png"
+ },
+ "black-augurite": {
+  "en": "Black Augurite",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/black-augurite.png"
+ },
+ "chipped-pot": {
+  "en": "Chipped Pot",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/chipped-pot.png"
+ },
+ "clover-sweet": {
+  "en": "Clover Sweet",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/clover-sweet.png"
+ },
+ "cracked-pot": {
+  "en": "Cracked Pot",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/cracked-pot.png"
+ },
+ "dawn-stone": {
+  "en": "Dawn Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dawn-stone.png"
+ },
+ "deep-sea-scale": {
+  "en": "Deep Sea Scale",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/deep-sea-scale.png"
+ },
+ "deep-sea-tooth": {
+  "en": "Deep Sea Tooth",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/deep-sea-tooth.png"
+ },
+ "dragon-scale": {
+  "en": "Dragon Scale",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dragon-scale.png"
+ },
+ "dubious-disc": {
+  "en": "Dubious Disc",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dubious-disc.png"
+ },
+ "dusk-stone": {
+  "en": "Dusk Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dusk-stone.png"
+ },
+ "electirizer": {
+  "en": "Electirizer",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/electirizer.png"
+ },
+ "fire-stone": {
+  "en": "Fire Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/fire-stone.png"
+ },
+ "flower-sweet": {
+  "en": "Flower Sweet",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/flower-sweet.png"
+ },
+ "ice-stone": {
+  "en": "Ice Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ice-stone.png"
+ },
+ "kings-rock": {
+  "en": "King’s Rock",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/kings-rock.png"
+ },
+ "leaf-stone": {
+  "en": "Leaf Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/leaf-stone.png"
+ },
+ "love-sweet": {
+  "en": "Love Sweet",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/love-sweet.png"
+ },
+ "magmarizer": {
+  "en": "Magmarizer",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/magmarizer.png"
+ },
+ "malicious-armor": {
+  "en": "Malicious Armor",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/malicious-armor.png"
+ },
+ "masterpiece-teacup": {
+  "en": "Masterpiece Teacup",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/masterpiece-teacup.png"
+ },
+ "metal-alloy": {
+  "en": "Metal Alloy",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/metal-alloy.png"
+ },
+ "metal-coat": {
+  "en": "Metal Coat",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/metal-coat.png"
+ },
+ "moon-stone": {
+  "en": "Moon Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/moon-stone.png"
+ },
+ "oval-stone": {
+  "en": "Oval Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/oval-stone.png"
+ },
+ "peat-block": {
+  "en": "Peat Block",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/peat-block.png"
+ },
+ "prism-scale": {
+  "en": "Prism Scale",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/prism-scale.png"
+ },
+ "protector": {
+  "en": "Protector",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/protector.png"
+ },
+ "razor-claw": {
+  "en": "Razor Claw",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/razor-claw.png"
+ },
+ "razor-fang": {
+  "en": "Razor Fang",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/razor-fang.png"
+ },
+ "reaper-cloth": {
+  "en": "Reaper Cloth",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/reaper-cloth.png"
+ },
+ "ribbon-sweet": {
+  "en": "Ribbon Sweet",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ribbon-sweet.png"
+ },
+ "sachet": {
+  "en": "Sachet",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sachet.png"
+ },
+ "scroll-of-darkness": {
+  "en": "Scroll of Darkness",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/scroll-of-darkness.png"
+ },
+ "scroll-of-waters": {
+  "en": "Scroll of Waters",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/scroll-of-waters.png"
+ },
+ "shiny-stone": {
+  "en": "Shiny Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/shiny-stone.png"
+ },
+ "star-sweet": {
+  "en": "Star Sweet",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/star-sweet.png"
+ },
+ "strawberry-sweet": {
+  "en": "Strawberry Sweet",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/strawberry-sweet.png"
+ },
+ "sun-stone": {
+  "en": "Sun Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sun-stone.png"
+ },
+ "sweet-apple": {
+  "en": "Sweet Apple",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sweet-apple.png"
+ },
+ "syrupy-apple": {
+  "en": "Syrupy Apple",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/syrupy-apple.png"
+ },
+ "tart-apple": {
+  "en": "Tart Apple",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/tart-apple.png"
+ },
+ "thunder-stone": {
+  "en": "Thunder Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/thunder-stone.png"
+ },
+ "unremarkable-teacup": {
+  "en": "Unremarkable Teacup",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/unremarkable-teacup.png"
+ },
+ "up-grade": {
+  "en": "Upgrade",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/up-grade.png"
+ },
+ "water-stone": {
+  "en": "Water Stone",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/water-stone.png"
+ },
+ "whipped-dream": {
+  "en": "Whipped Dream",
+  "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/whipped-dream.png"
+ }
+}

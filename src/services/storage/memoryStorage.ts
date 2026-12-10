@@ -1,4 +1,5 @@
-import type { CollectionEntry, HistoryEntry } from '@/domain/models';
+import { NO_COMPANION } from '@/domain/companion';
+import type { CollectionEntry, CompanionState, HistoryEntry } from '@/domain/models';
 import type { AppStorage } from './storage';
 
 /** In-memory AppStorage — used in tests and as a fallback when IndexedDB is unavailable. */
@@ -9,6 +10,7 @@ export function createMemoryStorage(
   let id: string | null = userId;
   let history: HistoryEntry[] = [];
   let collection: Record<number, CollectionEntry> = {};
+  let companion: CompanionState = NO_COMPANION;
   const sortedHistory = () => [...history].sort((a, b) => b.dateKey.localeCompare(a.dateKey));
   return {
     getUserId: async () => (id ??= generateId()),
@@ -24,15 +26,21 @@ export function createMemoryStorage(
     saveCollectionEntry: async (entry) => {
       collection = { ...collection, [entry.pokemonId]: entry };
     },
+    getCompanion: async () => ({ ...companion }),
+    saveCompanion: async (state) => {
+      companion = { ...state };
+    },
     replaceAll: async (data) => {
       id = data.userId;
       history = [...data.history];
       collection = { ...data.collection };
+      companion = { ...data.companion };
     },
     clearAll: async () => {
       id = null;
       history = [];
       collection = {};
+      companion = NO_COMPANION;
     },
   };
 }

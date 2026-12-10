@@ -1,5 +1,6 @@
 import type { HistoryEntry, SpeciesIndexEntry } from '@/domain/models';
 import { missingDays, seenOnTime } from '@/domain/history';
+import { creditBondDay } from '@/features/companion/companionService';
 import type { AppStorage } from '@/services/storage/storage';
 import { selectDailyPokemon } from './selectDailyPokemon';
 
@@ -71,7 +72,10 @@ export async function fillMissedDays(
   return entries.length;
 }
 
-/** Reveals a draw. `late`: a past day opened from the History (see HistoryEntry.late). */
+/**
+ * Reveals a draw. `late`: a past day opened from the History (see HistoryEntry.late).
+ * Revealing on time gives the companion its bond day.
+ */
 export async function markRevealed(
   storage: AppStorage,
   entry: HistoryEntry,
@@ -80,5 +84,6 @@ export async function markRevealed(
   if (entry.revealedAt) return entry;
   const updated: HistoryEntry = { ...entry, revealedAt: new Date().toISOString(), late };
   await storage.saveHistoryEntry(updated);
+  if (!late) await creditBondDay(storage, updated.dateKey);
   return updated;
 }

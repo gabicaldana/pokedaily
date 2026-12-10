@@ -1,5 +1,6 @@
-import { clear, createStore, get, setMany, update, type UseStore } from 'idb-keyval';
-import type { CollectionEntry, HistoryEntry } from '@/domain/models';
+import { clear, createStore, get, set, setMany, update, type UseStore } from 'idb-keyval';
+import { NO_COMPANION } from '@/domain/companion';
+import type { CollectionEntry, CompanionState, HistoryEntry } from '@/domain/models';
 import { createMemoryStorage } from './memoryStorage';
 import type { AppStorage } from './storage';
 
@@ -7,6 +8,7 @@ const KEYS = {
   userId: 'userId',
   history: 'history',
   collection: 'collection',
+  companion: 'companion',
 } as const;
 
 function generateId(): string {
@@ -72,6 +74,14 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
       );
     },
 
+    async getCompanion() {
+      return (await get<CompanionState>(KEYS.companion, store)) ?? NO_COMPANION;
+    },
+
+    async saveCompanion(state) {
+      await set(KEYS.companion, state, store);
+    },
+
     async replaceAll(data) {
       // One transaction: either the whole backup lands or nothing changes.
       await setMany(
@@ -79,6 +89,7 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
           [KEYS.userId, data.userId],
           [KEYS.history, data.history],
           [KEYS.collection, data.collection],
+          [KEYS.companion, data.companion],
         ],
         store,
       );

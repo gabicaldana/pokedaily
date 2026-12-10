@@ -15,6 +15,8 @@ import { EmptyState } from '@/components/ui/states';
 import { DexControls } from '@/features/collection/DexControls';
 import { DexGrid } from '@/features/collection/DexGrid';
 import { DexProgress } from '@/features/collection/DexProgress';
+import { CompanionStrip } from '@/features/companion/CompanionStrip';
+import { useCompanion } from '@/features/companion/queries';
 import { useDiscovered } from '@/features/collection/queries';
 import { useDexStyles } from '@/features/collection/useDexStyles';
 
@@ -47,6 +49,7 @@ export function PokedexPage() {
   const styles = useDexStyles();
   const discovered = useDiscovered();
   const [filter, setFilter] = useDexFilter();
+  const companionId = useCompanion()?.entry?.pokemonId;
 
   const slots = useMemo(
     () => (discovered.data ? filterDex(speciesIndex, discovered.data, filter) : []),
@@ -92,6 +95,7 @@ export function PokedexPage() {
       <PageHeader title="Minha Pokédex" />
       <div className={styles.page}>
         <DexProgress progress={progress} />
+        <CompanionStrip />
 
         {progress.discovered === 0 && filter.view !== 'all' ? (
           <EmptyState icon="book" title="Sua Pokédex está vazia">
@@ -107,7 +111,7 @@ export function PokedexPage() {
               {slots.length === 1 ? '1 Pokémon' : `${slots.length} Pokémon`}
             </p>
             {slots.length > 0 ? (
-              <DexGrid slots={slots} />
+              <DexGrid slots={slots} companionId={companionId} />
             ) : (
               <EmptyState icon="search" title="Nenhum Pokémon encontrado">
                 <p>

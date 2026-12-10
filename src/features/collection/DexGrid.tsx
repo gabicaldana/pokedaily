@@ -10,7 +10,7 @@ import { useSkin } from '@/theme/useSkin';
 import { PokemonThumb } from '@/features/pokemon/PokemonThumb';
 import { useDexStyles } from './useDexStyles';
 
-function DexCard({ slot }: { slot: DexSlot }) {
+function DexCard({ slot, companion }: { slot: DexSlot; companion: boolean }) {
   const styles = useDexStyles();
   const { skin } = useSkin();
   const { species, entry, displayName } = slot;
@@ -56,8 +56,9 @@ function DexCard({ slot }: { slot: DexSlot }) {
             />
           ))}
         </span>
-        {(entry.captured || entry.favorite) && (
+        {(entry.captured || entry.favorite || companion) && (
           <span className={styles.cardBadges}>
+            {companion && <Icon name="companion" size={16} label="Companheiro" />}
             {entry.captured && <Icon name="ball" size={16} label="Capturado" />}
             {entry.favorite && <Icon name="heart" size={16} label="Favorito" />}
           </span>
@@ -67,12 +68,13 @@ function DexCard({ slot }: { slot: DexSlot }) {
   );
 }
 
-export function DexGrid({ slots }: { slots: DexSlot[] }) {
+/** `companionId`: the companion gets a paw badge. */
+export function DexGrid({ slots, companionId }: { slots: DexSlot[]; companionId?: number }) {
   const styles = useDexStyles();
   return (
     <ul className={styles.grid}>
       {slots.map((slot) => (
-        <DexCard key={slot.species.id} slot={slot} />
+        <DexCard key={slot.species.id} slot={slot} companion={slot.species.id === companionId} />
       ))}
     </ul>
   );

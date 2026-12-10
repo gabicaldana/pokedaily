@@ -67,10 +67,20 @@ export interface CollectionEntry {
   favorite: boolean;
   /** Set when captured (or inherited on evolving); absent for genderless species. */
   gender?: Gender;
-  /** Days spent as the companion since it was captured or evolved. */
+  /**
+   * Days spent as the companion (see domain/companion). Kept when switching companions
+   * or releasing it; a species obtained by evolving starts again from zero.
+   */
   bondDays?: number;
   /** Present when this Pokémon was obtained by evolving another one. */
   evolvedFrom?: { pokemonId: number; dateKey: string };
+}
+
+/** The chosen companion and the last day that gave a bond day (to any companion). */
+export interface CompanionState {
+  pokemonId: number | null;
+  /** YYYY-MM-DD; each day counts once, whoever the companion was. */
+  lastBondDay: string | null;
 }
 
 /** One evolution done by the user. The previous species goes back into the daily draw. */

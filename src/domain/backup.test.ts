@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createMemoryStorage } from '@/services/storage/memoryStorage';
+import { NO_COMPANION } from './companion';
 import { BackupError, backupFileName, createBackup, parseBackup, type UserData } from './backup';
 
 const data: UserData = {
@@ -33,6 +34,7 @@ const data: UserData = {
       evolvedFrom: { pokemonId: 7, dateKey: '2026-12-05' },
     },
   },
+  companion: { pokemonId: 7, lastBondDay: '2026-12-04' },
 };
 
 describe('backup', () => {
@@ -49,16 +51,35 @@ describe('backup', () => {
     expect(parsed.skin).toBe('pixel');
   });
 
-  it('still loads version 1 copies (no gender or items yet)', () => {
-    const v1 = {
+  it('still loads version 1 copies (no gender, items or companion yet)', () => {
+    const v1: Record<string, unknown> = {
       ...createBackup({
         userId: 'misty',
         history: [{ dateKey: '2026-12-01', pokemonId: 7, revealedAt: null }],
         collection: {},
+        companion: NO_COMPANION,
       }),
       version: 1,
     };
-    expect(parseBackup(JSON.stringify(v1)).history[0]).not.toHaveProperty('item');
+    delete v1.companion;
+    const parsed = parseBackup(JSON.stringify(v1));
+    expect(parsed.history[0]).not.toHaveProperty('item');
+    expect(parsed.companion).toEqual(NO_COMPANION);
+  });
+
+  it('checks the companion and drops it if it is not captured in the copy', () => {
+    const released = {
+      ...createBackup(data),
+      companion: { pokemonId: 25, lastBondDay: '2026-12-04' },
+    };
+    expect(parseBackup(JSON.stringify(released)).companion).toEqual({
+      pokemonId: null,
+      lastBondDay: '2026-12-04',
+    });
+    for (const companion of [{ pokemonId: '7', lastBondDay: null }, { pokemonId: 7 }, 7]) {
+      const file = { ...createBackup(data), companion };
+      expect(() => parseBackup(JSON.stringify(file))).toThrow(/companheiro/);
+    }
   });
 
   it('rejects a damaged gender, item or evolution', () => {
@@ -132,10 +153,12 @@ describe('storage export / replace / clear', () => {
       '2026-12-01',
     ]);
     expect(await storage.getCollection()).toEqual(data.collection);
+    expect(await storage.getCompanion()).toEqual(data.companion);
 
     await storage.clearAll();
     expect(await storage.getHistory()).toEqual([]);
     expect(await storage.getCollection()).toEqual({});
+    expect(await storage.getCompanion()).toEqual(NO_COMPANION);
     expect(await storage.getUserId()).toBe('new-1');
     expect(await storage.getUserId()).toBe('new-1');
   });

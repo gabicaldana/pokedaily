@@ -1,3 +1,4 @@
+import type { TimeOfDay } from '@/domain/evolutionRules';
 import type { Gender, PokemonType, StatName } from '@/domain/models';
 import type { RarityTier } from '@/domain/rarity';
 
@@ -93,3 +94,13 @@ export const GROWTH_RATE_LABELS: Record<string, string> = {
 };
 
 export const GENDER_LABELS: Record<Gender, string> = { male: 'Macho', female: 'Fêmea' };
+
+/** Times of day for evolutions, by the device's clock (see domain/evolutionRules). */
+export const TIME_OF_DAY_LABELS: Record<TimeOfDay, string> = {
+  day: 'De dia (6h às 18h)',
+  night: 'À noite (18h às 6h)',
+  dusk: 'Ao entardecer (17h às 19h)',
+};
+
+export const bondDaysLabel = (days: number) =>
+  days === 1 ? '1 dia de convivência' : `${days} dias de convivência`;

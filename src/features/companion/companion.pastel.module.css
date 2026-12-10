@@ -1,0 +1,294 @@
+/* ---------- Today card ---------- */
+
+.card {
+  display: grid;
+  gap: 12px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-md);
+  background: var(--brand-50);
+}
+
+.who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.days {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--brand-700);
+}
+
+.swap,
+.stripButton {
+  min-height: 40px;
+  padding-inline: 14px;
+}
+
+.choose {
+  justify-self: start;
+}
+
+.text,
+.today {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.today {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--highlight-100);
+  color: var(--text);
+}
+
+.evolution {
+  display: grid;
+  gap: 8px;
+}
+
+.evolutionTitle {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.track {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-50);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  width: var(--pct);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-300), var(--brand-500));
+  transition: width 600ms var(--ease-out);
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag,
+.tagOk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tag {
+  border: 1px dashed var(--text-soft);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.tagOk {
+  border: 1px solid var(--brand-200);
+  background: var(--brand-100);
+  color: var(--brand-700);
+}
+
+.tagSprite {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+/* ---------- Pokédex strip ---------- */
+
+.strip {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.stripText {
+  display: grid;
+  margin: 0;
+  font-size: 0.95rem;
+  min-width: 0;
+}
+
+.stripLabel {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stripName {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.stripDays {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-700);
+}
+
+/* ---------- Picker ---------- */
+
+.picker {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.picker::backdrop {
+  background: rgb(34 54 42 / 0.4);
+}
+
+.pickerBody {
+  display: grid;
+  gap: 12px;
+  padding: 20px 18px;
+}
+
+.pickerTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.pickerText {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.pickerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pickerItem {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: transform var(--dur-fast) ease;
+}
+
+.pickerItem:active {
+  transform: scale(0.97);
+}
+
+.pickerItem[aria-pressed='true'] {
+  border-color: var(--brand-300);
+  background: var(--brand-100);
+}
+
+.pickerName {
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.pickerDays {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.pickerActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}

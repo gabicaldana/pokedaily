@@ -7,7 +7,8 @@ import { fillMissedDays } from '@/features/daily/dailyService';
 import { useTodayKey } from '@/features/daily/useDailyPokemon';
 import { getTodayKey } from '@/lib/date';
 import { getStorage } from '@/services/storage/idbStorage';
-import { capturePokemon } from './captureService';
+import { releaseCompanion } from '@/features/companion/companionService';
+import { backfillGenders, capturePokemon } from './captureService';
 
 export const collectionKeys = {
   history: ['history'] as const,
@@ -43,10 +44,21 @@ export function useHistory() {
   });
 }
 
+async function readCollection() {
+  const storage = getStorage();
+  try {
+    // Captures from before genders existed get theirs (once: then nothing is missing).
+    await backfillGenders(storage);
+  } catch {
+    // Not worth hiding the Pokédex over: it is tried again on the next read.
+  }
+  return storage.getCollection();
+}
+
 export function useCollection() {
   return useQuery({
     queryKey: collectionKeys.collection,
-    queryFn: () => getStorage().getCollection(),
+    queryFn: readCollection,
     staleTime: Infinity,
   });
 }
@@ -90,13 +102,17 @@ export function useCapture() {
 
 type Flags = Partial<Pick<CollectionEntry, 'captured' | 'favorite'>>;
 
-/** Toggles captured/favorite with an optimistic update (IndexedDB writes are near-instant). */
+/**
+ * Toggles captured/favorite with an optimistic update (IndexedDB writes are near-instant).
+ * Releasing the companion ends the bond.
+ */
 export function useUpdateCollectionEntry() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ entry, flags }: { entry: CollectionEntry; flags: Flags }) => {
       const updated = { ...entry, ...flags };
       await getStorage().saveCollectionEntry(updated);
+      if (flags.captured === false) await releaseCompanion(getStorage(), entry.pokemonId);
       return updated;
     },
     onMutate: async ({ entry, flags }) => {
@@ -113,6 +129,10 @@ export function useUpdateCollectionEntry() {
     onError: (_err, _vars, context) => {
       if (context?.previous) queryClient.setQueryData(collectionKeys.collection, context.previous);
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: collectionKeys.collection }),
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: collectionKeys.collection }),
+        queryClient.invalidateQueries({ queryKey: ['companion'] }),
+      ]),
   });
 }

@@ -6,6 +6,7 @@ import { ButtonLink, Skeleton } from '@/components/ui/primitives';
 import { ErrorState } from '@/components/ui/states';
 import { Icon } from '@/components/ui/Icon';
 import { CollectionActions } from '@/features/collection/CollectionActions';
+import { CompanionCard } from '@/features/companion/CompanionCard';
 import { DailyHero } from '@/features/daily/DailyHero';
 import { useDailyEntry, useRevealDaily } from '@/features/daily/useDailyPokemon';
 import { CuriosityList, FlavorTextCard, QuickFacts } from '@/features/pokemon/InfoCards';
@@ -91,6 +92,8 @@ export function TodayPage() {
             </ButtonLink>
           </div>
         )}
+
+        <CompanionCard todayKey={daily.dateKey} revealed={revealed} />
       </div>
     </>
   );

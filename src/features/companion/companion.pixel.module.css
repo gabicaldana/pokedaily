@@ -1,0 +1,278 @@
+/* ---------- Today card ---------- */
+
+.card {
+  display: grid;
+  gap: 12px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.portrait {
+  composes: screen from '../../styles/pixel.module.css';
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: var(--px);
+}
+
+.who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 1.3rem;
+  overflow-wrap: break-word;
+}
+
+.days {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--brand-700);
+  font-weight: 700;
+}
+
+.swap,
+.stripButton {
+  min-height: 40px;
+  padding-inline: 12px;
+}
+
+.choose {
+  justify-self: start;
+}
+
+.text,
+.today {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.today {
+  composes: outline from '../../styles/pixel.module.css';
+  padding: 6px 10px;
+  background: var(--paper-2);
+}
+
+.evolution {
+  display: grid;
+  gap: 8px;
+}
+
+.evolutionTitle {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* HP-bar style meter, as in the Pokédex progress */
+.track {
+  position: relative;
+  height: 15px;
+  margin: var(--px);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 var(--px) var(--ink);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  width: var(--pct);
+  background-color: var(--brand-500);
+  background-image:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.35) 0 3px, transparent 3px),
+    repeating-linear-gradient(to right, transparent 0 9px, rgb(29 43 34 / 0.28) 9px 12px);
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag,
+.tagOk {
+  composes: outline from '../../styles/pixel.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 10px;
+  font-size: 0.95rem;
+}
+
+.tag {
+  background: var(--surface);
+  color: var(--text-muted);
+  outline: var(--px) dashed var(--ink-soft);
+  outline-offset: calc(var(--px) * -2);
+}
+
+.tagOk {
+  background: var(--screen);
+  color: var(--ink);
+}
+
+.tagSprite {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+/* ---------- Pokédex strip ---------- */
+
+.strip {
+  composes: frame from '../../styles/pixel.module.css';
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+}
+
+.stripText {
+  display: grid;
+  margin: 0;
+  font-size: 1rem;
+  min-width: 0;
+}
+
+.stripLabel {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stripName {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.stripDays {
+  font-size: 0.9rem;
+  color: var(--brand-700);
+}
+
+/* ---------- Picker ---------- */
+
+.picker {
+  composes: dialog from '../../styles/pixel.module.css';
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: none;
+  color: var(--ink);
+}
+
+.picker::backdrop {
+  background: rgb(29 43 34 / 0.55);
+}
+
+.pickerBody {
+  display: grid;
+  gap: 12px;
+  padding: 18px 16px;
+}
+
+.pickerTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.pickerText {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.pickerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+}
+
+.pickerItem {
+  composes: outline from '../../styles/pixel.module.css';
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: calc(100% - var(--px) * 2);
+  padding: 8px 4px;
+  border: none;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pickerItem:active {
+  transform: translateY(var(--px));
+}
+
+.pickerItem[aria-pressed='true'] {
+  background: var(--screen);
+}
+
+.pickerName {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.pickerDays {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.pickerActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}

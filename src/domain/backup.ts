@@ -1,11 +1,13 @@
 import { isDateKey } from '@/lib/date';
-import type { CollectionEntry, Gender, HistoryEntry } from './models';
+import { NO_COMPANION } from './companion';
+import type { CollectionEntry, CompanionState, Gender, HistoryEntry } from './models';
 
 /** Everything the app keeps about one user (the skin lives apart, in localStorage). */
 export interface UserData {
   userId: string;
   history: HistoryEntry[];
   collection: Record<number, CollectionEntry>;
+  companion: CompanionState;
 }
 
 /** File written by "Salvar cópia". */
@@ -17,7 +19,10 @@ export interface BackupFile extends UserData {
 }
 
 export const BACKUP_FORMAT = 'pokedaily-backup';
-/** 2: captures keep their gender and the item that came with them (version 1 still loads). */
+/**
+ * 2: captures keep their gender and the item that came with them; the companion and its
+ * bond days. Version 1 still loads (no companion).
+ */
 export const BACKUP_VERSION = 2;
 
 /** A file that can't be restored; `message` is shown to the user as is. */
@@ -33,6 +38,7 @@ export function createBackup(data: UserData, skin?: string, now = new Date()): B
     userId: data.userId,
     history: [...data.history].sort((a, b) => a.dateKey.localeCompare(b.dateKey)),
     collection: data.collection,
+    companion: data.companion,
     ...(skin ? { skin } : {}),
   };
 }
@@ -108,6 +114,26 @@ function parseCollectionEntry(v: unknown): CollectionEntry {
   };
 }
 
+/**
+ * The companion of a backup. Absent in version 1; a companion that isn't captured in
+ * the copy is dropped, keeping the day already counted.
+ */
+function parseCompanion(
+  v: unknown,
+  collection: Readonly<Record<number, CollectionEntry>>,
+): CompanionState {
+  if (v === undefined) return NO_COMPANION;
+  if (
+    !isObject(v) ||
+    !(v.pokemonId === null || isPokemonId(v.pokemonId)) ||
+    !(v.lastBondDay === null || (typeof v.lastBondDay === 'string' && isDateKey(v.lastBondDay)))
+  ) {
+    throw new BackupError('O companheiro desta cópia está danificado.');
+  }
+  const pokemonId = v.pokemonId !== null && collection[v.pokemonId]?.captured ? v.pokemonId : null;
+  return { pokemonId, lastBondDay: v.lastBondDay };
+}
+
 /** Parses the text of a backup file, checking every field; throws BackupError. */
 export function parseBackup(text: string): BackupFile {
   let raw: unknown;
@@ -151,6 +177,7 @@ export function parseBackup(text: string): BackupFile {
     userId: raw.userId,
     history: [...byDay.values()].sort((a, b) => a.dateKey.localeCompare(b.dateKey)),
     collection,
+    companion: parseCompanion(raw.companion, collection),
     ...(typeof raw.skin === 'string' ? { skin: raw.skin } : {}),
   };
 }

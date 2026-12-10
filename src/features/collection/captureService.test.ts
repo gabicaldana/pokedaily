@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { bagFrom } from '@/domain/bag';
-import { speciesIndex } from '@/domain/speciesIndex';
+import { captureSeed, rollGender } from '@/domain/gender';
+import { getIndexEntry, speciesIndex } from '@/domain/speciesIndex';
 import { ensureDailyEntry, markRevealed } from '@/features/daily/dailyService';
 import { createMemoryStorage } from '@/services/storage/memoryStorage';
-import { capturePokemon } from './captureService';
+import { backfillGenders, capturePokemon } from './captureService';
 
 async function meetToday(user: string) {
   const storage = createMemoryStorage(user);
@@ -33,5 +34,19 @@ describe('capturePokemon', () => {
   it('refuses Pokémon that are not in the Pokédex', async () => {
     const storage = createMemoryStorage('brock');
     await expect(capturePokemon(storage, 25)).rejects.toThrow();
+  });
+});
+
+describe('backfillGenders', () => {
+  it('gives old captures the gender a capture would have rolled, once', async () => {
+    const { storage, pokemonId } = await meetToday('erika');
+    const old = (await storage.getCollection())[pokemonId]!;
+    await storage.saveCollectionEntry({ ...old, captured: true });
+
+    const species = getIndexEntry(pokemonId)!;
+    const expected = rollGender(species.genderRate, captureSeed('erika', '2026-12-08', pokemonId));
+    expect(await backfillGenders(storage)).toBe(expected ? 1 : 0);
+    expect((await storage.getCollection())[pokemonId]?.gender).toBe(expected);
+    expect(await backfillGenders(storage)).toBe(0);
   });
 });

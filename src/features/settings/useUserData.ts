@@ -22,6 +22,7 @@ function resetUserQueries(queryClient: QueryClient) {
   queryClient.removeQueries({ queryKey: userIdQueryKey });
   void queryClient.invalidateQueries({ queryKey: ['history'] });
   void queryClient.invalidateQueries({ queryKey: ['collection'] });
+  void queryClient.invalidateQueries({ queryKey: ['companion'] });
 }
 
 export function useRestoreBackup() {
@@ -33,6 +34,7 @@ export function useRestoreBackup() {
         userId: backup.userId,
         history: backup.history,
         collection: backup.collection,
+        companion: backup.companion,
       }),
     onSuccess: (_result, backup) => {
       if (isSkin(backup.skin)) setSkin(backup.skin);

@@ -13,6 +13,18 @@ const ICONS = {
       <path d="M14 10l5.5-5.5M14.5 4.5h5v5" />
     </>
   ),
+  companion: (
+    <>
+      <path
+        d="M12 12.5c-3.2 0-5.6 2.7-5.6 5.1 0 1.6 1.3 2.4 2.8 2.4 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.5 0 2.8-.8 2.8-2.4 0-2.4-2.4-5.1-5.6-5.1z"
+        fill={T}
+      />
+      <ellipse cx="9" cy="6.6" rx="1.7" ry="2.3" fill={T} />
+      <ellipse cx="15" cy="6.6" rx="1.7" ry="2.3" fill={T} />
+      <ellipse cx="4.6" cy="11" rx="1.6" ry="2" fill={T} />
+      <ellipse cx="19.4" cy="11" rx="1.6" ry="2" fill={T} />
+    </>
+  ),
   female: (
     <>
       <circle cx="12" cy="9" r="5.5" fill={T} />

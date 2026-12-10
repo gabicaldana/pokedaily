@@ -1,4 +1,4 @@
-import { captureOutcome, type CaptureOutcome } from '@/domain/capture';
+import { captureOutcome, missingGenders, type CaptureOutcome } from '@/domain/capture';
 import { getIndexEntry } from '@/domain/speciesIndex';
 import type { AppStorage } from '@/services/storage/storage';
 
@@ -24,4 +24,19 @@ export async function capturePokemon(
   await storage.saveCollectionEntry(outcome.entry);
   if (outcome.day) await storage.saveHistoryEntry(outcome.day);
   return outcome;
+}
+
+/**
+ * Gives Pokémon captured before genders existed the gender a capture would have rolled
+ * (same seed). Only rows that change are written; returns how many.
+ */
+export async function backfillGenders(storage: AppStorage): Promise<number> {
+  const [userId, history, collection] = await Promise.all([
+    storage.getUserId(),
+    storage.getHistory(),
+    storage.getCollection(),
+  ]);
+  const filled = missingGenders(userId, collection, history, getIndexEntry);
+  for (const entry of filled) await storage.saveCollectionEntry(entry);
+  return filled.length;
 }

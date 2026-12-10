@@ -317,6 +317,25 @@
   background: #f8d6dc;
 }
 
+.actionCompanion {
+  grid-column: 1 / -1;
+}
+
+.actionCompanion[aria-pressed='true'] {
+  background: #f1dfbd;
+}
+
+.actionLabel {
+  display: grid;
+  text-align: left;
+}
+
+.actionNote {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
 .notDiscovered {
   composes: outline from '../../styles/pixel.module.css';
   margin: var(--px);

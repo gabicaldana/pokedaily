@@ -311,6 +311,27 @@
   color: #a3304f;
 }
 
+.actionCompanion {
+  grid-column: 1 / -1;
+}
+
+.actionCompanion[aria-pressed='true'] {
+  background: #fbeedd;
+  border-color: #ecd1a8;
+  color: #7a4a1c;
+}
+
+.actionLabel {
+  display: grid;
+  text-align: left;
+}
+
+.actionNote {
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
 .notDiscovered {
   margin: 0;
   padding: 12px 16px;

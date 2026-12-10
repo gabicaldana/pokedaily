@@ -60,6 +60,9 @@ function useReveal(late: boolean) {
         history?.map((e) => (e.dateKey === updated.dateKey ? updated : e)),
       );
       void queryClient.invalidateQueries({ queryKey: ['history'] });
+      // Revealing on time may have given the companion its bond day.
+      void queryClient.invalidateQueries({ queryKey: ['companion'] });
+      void queryClient.invalidateQueries({ queryKey: ['collection'] });
     },
   });
 }

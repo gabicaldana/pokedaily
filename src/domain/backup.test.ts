@@ -5,12 +5,33 @@ import { BackupError, backupFileName, createBackup, parseBackup, type UserData }
 const data: UserData = {
   userId: 'misty',
   history: [
-    { dateKey: '2026-12-02', pokemonId: 7, revealedAt: '2026-12-02T10:00:00.000Z' },
+    {
+      dateKey: '2026-12-02',
+      pokemonId: 7,
+      revealedAt: '2026-12-02T10:00:00.000Z',
+      item: 'water-stone',
+    },
+    { dateKey: '2026-12-04', pokemonId: 8, revealedAt: '2026-12-04T10:00:00.000Z', item: null },
     { dateKey: '2026-12-01', pokemonId: 25, revealedAt: '2026-12-03T09:00:00.000Z', late: true },
     { dateKey: '2026-12-03', pokemonId: 120, revealedAt: null },
   ],
   collection: {
-    7: { pokemonId: 7, discoveredAt: '2026-12-02T10:00:00.000Z', captured: true, favorite: false },
+    7: {
+      pokemonId: 7,
+      discoveredAt: '2026-12-02T10:00:00.000Z',
+      captured: true,
+      favorite: false,
+      gender: 'female',
+      bondDays: 2,
+    },
+    8: {
+      pokemonId: 8,
+      discoveredAt: '2026-12-05T10:00:00.000Z',
+      captured: true,
+      favorite: false,
+      gender: 'male',
+      evolvedFrom: { pokemonId: 7, dateKey: '2026-12-05' },
+    },
   },
 };
 
@@ -23,8 +44,34 @@ describe('backup', () => {
       '2026-12-01',
       '2026-12-02',
       '2026-12-03',
+      '2026-12-04',
     ]);
     expect(parsed.skin).toBe('pixel');
+  });
+
+  it('still loads version 1 copies (no gender or items yet)', () => {
+    const v1 = {
+      ...createBackup({
+        userId: 'misty',
+        history: [{ dateKey: '2026-12-01', pokemonId: 7, revealedAt: null }],
+        collection: {},
+      }),
+      version: 1,
+    };
+    expect(parseBackup(JSON.stringify(v1)).history[0]).not.toHaveProperty('item');
+  });
+
+  it('rejects a damaged gender, item or evolution', () => {
+    const entry = data.collection[7]!;
+    for (const bad of [{ gender: 'other' }, { bondDays: -1 }, { evolvedFrom: { pokemonId: 0 } }]) {
+      const file = { ...createBackup(data), collection: { 7: { ...entry, ...bad } } };
+      expect(() => parseBackup(JSON.stringify(file))).toThrow(/Pokédex/);
+    }
+    const badItem = {
+      ...createBackup(data),
+      history: [{ dateKey: '2026-12-01', pokemonId: 1, revealedAt: null, item: 'Pedra!' }],
+    };
+    expect(() => parseBackup(JSON.stringify(badItem))).toThrow(/histórico/);
   });
 
   it('rejects files that are not backups', () => {
@@ -79,6 +126,7 @@ describe('storage export / replace / clear', () => {
     await storage.replaceAll(data);
     expect(await storage.getUserId()).toBe('misty');
     expect((await storage.getHistory()).map((h) => h.dateKey)).toEqual([
+      '2026-12-04',
       '2026-12-03',
       '2026-12-02',
       '2026-12-01',

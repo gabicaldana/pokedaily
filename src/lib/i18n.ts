@@ -1,4 +1,4 @@
-import type { PokemonType, StatName } from '@/domain/models';
+import type { Gender, PokemonType, StatName } from '@/domain/models';
 import type { RarityTier } from '@/domain/rarity';
 
 export const TYPE_LABELS: Record<PokemonType, string> = {
@@ -91,3 +91,5 @@ export const GROWTH_RATE_LABELS: Record<string, string> = {
   'slow-then-very-fast': 'errático',
   'fast-then-very-slow': 'flutuante',
 };
+
+export const GENDER_LABELS: Record<Gender, string> = { male: 'Macho', female: 'Fêmea' };

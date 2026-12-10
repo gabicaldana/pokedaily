@@ -7,6 +7,18 @@ import type { CSSProperties, ReactNode } from 'react';
 const T = 'var(--icon-tint, #ece4ff)';
 
 const ICONS = {
+  male: (
+    <>
+      <circle cx="10" cy="14" r="5.5" fill={T} />
+      <path d="M14 10l5.5-5.5M14.5 4.5h5v5" />
+    </>
+  ),
+  female: (
+    <>
+      <circle cx="12" cy="9" r="5.5" fill={T} />
+      <path d="M12 14.5V21M9 18h6" />
+    </>
+  ),
   heart: (
     <path
       d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"

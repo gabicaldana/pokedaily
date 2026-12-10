@@ -52,8 +52,12 @@ export interface HistoryEntry {
    * been. Not added to the Pokédex, and the Pokémon can be drawn again later.
    */
   late?: boolean;
-  /** Evolution item that came with this day's capture (decided once, see domain/items). */
-  item?: string;
+  /**
+   * Item that came with capturing this day's Pokémon (see domain/items): null when none
+   * did, absent while it hasn't been captured. Rolled once, so capturing again gives
+   * nothing new. The bag is derived from these (see domain/bag).
+   */
+  item?: string | null;
 }
 
 export interface CollectionEntry {

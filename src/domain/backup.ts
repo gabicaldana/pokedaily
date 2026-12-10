@@ -1,5 +1,5 @@
 import { isDateKey } from '@/lib/date';
-import type { CollectionEntry, HistoryEntry } from './models';
+import type { CollectionEntry, Gender, HistoryEntry } from './models';
 
 /** Everything the app keeps about one user (the skin lives apart, in localStorage). */
 export interface UserData {
@@ -17,7 +17,8 @@ export interface BackupFile extends UserData {
 }
 
 export const BACKUP_FORMAT = 'pokedaily-backup';
-export const BACKUP_VERSION = 1;
+/** 2: captures keep their gender and the item that came with them (version 1 still loads). */
+export const BACKUP_VERSION = 2;
 
 /** A file that can't be restored; `message` is shown to the user as is. */
 export class BackupError extends Error {
@@ -56,7 +57,8 @@ function parseHistoryEntry(v: unknown): HistoryEntry {
     !isDateKey(v.dateKey) ||
     !isPokemonId(v.pokemonId) ||
     !(v.revealedAt === null || isTimestamp(v.revealedAt)) ||
-    !(v.late === undefined || typeof v.late === 'boolean')
+    !(v.late === undefined || typeof v.late === 'boolean') ||
+    !(v.item === undefined || v.item === null || isSlug(v.item))
   ) {
     throw new BackupError('O histórico desta cópia está danificado.');
   }
@@ -65,8 +67,17 @@ function parseHistoryEntry(v: unknown): HistoryEntry {
     pokemonId: v.pokemonId,
     revealedAt: v.revealedAt,
     ...(v.late !== undefined ? { late: v.late } : {}),
+    ...(v.item !== undefined ? { item: v.item } : {}),
   };
 }
+
+const isSlug = (v: unknown): v is string =>
+  typeof v === 'string' && v.length <= 64 && /^[a-z0-9-]+$/.test(v);
+
+const isGender = (v: unknown): v is Gender => v === 'female' || v === 'male';
+
+const isEvolvedFrom = (v: unknown): v is CollectionEntry['evolvedFrom'] =>
+  isObject(v) && isPokemonId(v.pokemonId) && typeof v.dateKey === 'string' && isDateKey(v.dateKey);
 
 function parseCollectionEntry(v: unknown): CollectionEntry {
   if (
@@ -74,7 +85,13 @@ function parseCollectionEntry(v: unknown): CollectionEntry {
     !isPokemonId(v.pokemonId) ||
     !isTimestamp(v.discoveredAt) ||
     typeof v.captured !== 'boolean' ||
-    typeof v.favorite !== 'boolean'
+    typeof v.favorite !== 'boolean' ||
+    !(v.gender === undefined || isGender(v.gender)) ||
+    !(
+      v.bondDays === undefined ||
+      (typeof v.bondDays === 'number' && Number.isInteger(v.bondDays) && v.bondDays >= 0)
+    ) ||
+    !(v.evolvedFrom === undefined || isEvolvedFrom(v.evolvedFrom))
   ) {
     throw new BackupError('A Pokédex desta cópia está danificada.');
   }
@@ -83,6 +100,11 @@ function parseCollectionEntry(v: unknown): CollectionEntry {
     discoveredAt: v.discoveredAt,
     captured: v.captured,
     favorite: v.favorite,
+    ...(v.gender !== undefined ? { gender: v.gender } : {}),
+    ...(v.bondDays !== undefined ? { bondDays: v.bondDays } : {}),
+    ...(v.evolvedFrom !== undefined
+      ? { evolvedFrom: { pokemonId: v.evolvedFrom.pokemonId, dateKey: v.evolvedFrom.dateKey } }
+      : {}),
   };
 }
 

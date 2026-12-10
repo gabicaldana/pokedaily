@@ -62,6 +62,8 @@ export function createTerms(data: {
   abilitiesPt: Record<string, PtName>;
   abilitiesDescPt: Record<string, PtDesc>;
   itemsPt: Record<string, PtName>;
+  /** English names of evolution items (src/data/evolution-items.json). */
+  itemsEn?: Record<string, { en: string }>;
 }): Terms {
   return {
     move(name) {
@@ -91,21 +93,25 @@ export function createTerms(data: {
       };
     },
     item(name) {
-      return pt(data.itemsPt[name]) ?? { text: titleCase(name), lang: 'en' };
+      return (
+        pt(data.itemsPt[name]) ?? { text: data.itemsEn?.[name]?.en ?? titleCase(name), lang: 'en' }
+      );
     },
   };
 }
 
 /** Loads every table as separate lazy chunks (cached by the service worker). */
 export async function loadTerms(): Promise<Terms> {
-  const [moves, abilities, movesPt, abilitiesPt, abilitiesDescPt, itemsPt] = await Promise.all([
-    import('@/data/moves.json'),
-    import('@/data/abilities.json'),
-    import('@/data/i18n/moves-pt-BR.json'),
-    import('@/data/i18n/abilities-pt-BR.json'),
-    import('@/data/i18n/abilities-desc-pt-BR.json'),
-    import('@/data/i18n/items-pt-BR.json'),
-  ]);
+  const [moves, abilities, movesPt, abilitiesPt, abilitiesDescPt, itemsPt, itemsEn] =
+    await Promise.all([
+      import('@/data/moves.json'),
+      import('@/data/abilities.json'),
+      import('@/data/i18n/moves-pt-BR.json'),
+      import('@/data/i18n/abilities-pt-BR.json'),
+      import('@/data/i18n/abilities-desc-pt-BR.json'),
+      import('@/data/i18n/items-pt-BR.json'),
+      import('@/data/evolution-items.json'),
+    ]);
   return createTerms({
     moves: moves.default as unknown as Record<string, MoveRow>,
     abilities: abilities.default as unknown as Record<string, AbilityRow>,
@@ -113,5 +119,6 @@ export async function loadTerms(): Promise<Terms> {
     abilitiesPt: abilitiesPt.default as Record<string, PtName>,
     abilitiesDescPt: abilitiesDescPt.default as Record<string, PtDesc>,
     itemsPt: itemsPt.default as Record<string, PtName>,
+    itemsEn: itemsEn.default,
   });
 }

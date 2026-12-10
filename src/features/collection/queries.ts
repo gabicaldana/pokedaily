@@ -7,6 +7,7 @@ import { fillMissedDays } from '@/features/daily/dailyService';
 import { useTodayKey } from '@/features/daily/useDailyPokemon';
 import { getTodayKey } from '@/lib/date';
 import { getStorage } from '@/services/storage/idbStorage';
+import { capturePokemon } from './captureService';
 
 export const collectionKeys = {
   history: ['history'] as const,
@@ -62,6 +63,29 @@ export function useDiscovered() {
     [history.data, collection.data],
   );
   return { data, isError: history.isError || collection.isError };
+}
+
+/**
+ * Captures a discovered Pokémon (gender, plus maybe an item: see captureService). Marked
+ * captured right away; the result tells the screen what came with it.
+ */
+export function useCapture() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (entry: CollectionEntry) => capturePokemon(getStorage(), entry.pokemonId),
+    onMutate: async (entry) => {
+      await queryClient.cancelQueries({ queryKey: collectionKeys.collection });
+      queryClient.setQueryData<Record<number, CollectionEntry>>(
+        collectionKeys.collection,
+        (current = {}) => ({ ...current, [entry.pokemonId]: { ...entry, captured: true } }),
+      );
+    },
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: collectionKeys.collection }),
+        queryClient.invalidateQueries({ queryKey: collectionKeys.history }),
+      ]),
+  });
 }
 
 type Flags = Partial<Pick<CollectionEntry, 'captured' | 'favorite'>>;

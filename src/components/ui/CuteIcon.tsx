@@ -168,6 +168,15 @@ const ICONS = {
       <path d="M3 11.5h18l-2 7.6a2 2 0 0 1-2 1.4H7a2 2 0 0 1-2-1.4z" fill={T} />
     </>
   ),
+  bag: (
+    <>
+      <path d="M9.5 6V5a2.5 2.5 0 0 1 5 0v1" />
+      <rect x="5" y="6" width="14" height="15" rx="4" fill={T} />
+      <path d="M5 10.5h14v1a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="#fff" />
+      <path d="M12 13.2v2.4" />
+      <path d="M9 21v-2.5a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5V21" />
+    </>
+  ),
   cloud: (
     <>
       <path

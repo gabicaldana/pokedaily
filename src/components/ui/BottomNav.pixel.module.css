@@ -6,8 +6,8 @@
   transform: translateX(-50%);
   width: min(440px, calc(100% - 38px));
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
   padding: 6px;
   background: var(--paper-2);
   z-index: 10;
@@ -19,7 +19,7 @@
   align-items: center;
   gap: 4px;
   min-height: 52px;
-  padding: 7px 4px 6px;
+  padding: 7px 2px 6px;
   font-family: var(--font-label);
   font-size: 0.5rem;
   line-height: 1.4;
@@ -55,5 +55,21 @@
 @keyframes hop {
   50% {
     transform: translateY(-3px);
+  }
+}
+
+/* Five labels in the wide label font don't fit on small phones: use the body pixel font. */
+@media (max-width: 380px) {
+  .nav {
+    width: calc(100% - 20px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .item {
+    padding-inline: 0;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    line-height: 1.1;
   }
 }

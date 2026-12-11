@@ -5,6 +5,7 @@ import { PokedexPage } from '@/pages/PokedexPage';
 import { HistoryPage } from '@/pages/HistoryPage';
 import { PokemonDetailPage } from '@/pages/PokemonDetailPage';
 import { EvolvePage } from '@/pages/EvolvePage';
+import { BagPage } from '@/pages/BagPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { BrandLabPage } from '@/pages/BrandLabPage';
 import { SettingsPage } from '@/pages/SettingsPage';
@@ -16,6 +17,7 @@ export const router = createBrowserRouter(
       children: [
         { index: true, element: <TodayPage /> },
         { path: 'pokedex', element: <PokedexPage /> },
+        { path: 'mochila', element: <BagPage /> },
         { path: 'historico', element: <HistoryPage /> },
         { path: 'pokemon/:id', element: <PokemonDetailPage /> },
         { path: 'pokemon/:id/evoluir', element: <EvolvePage /> },

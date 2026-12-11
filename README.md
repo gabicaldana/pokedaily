@@ -49,6 +49,7 @@ Código: [`src/features/daily/`](src/features/daily/).
 - Os requisitos oficiais viram dias de convivência, itens da mochila (que caem ao capturar), horário do aparelho, gênero e espécies capturadas ([`src/domain/evolutionRules.ts`](src/domain/evolutionRules.ts)).
 - Qualquer Pokémon capturado que cumpra os requisitos evolui na tela `/pokemon/:id/evoluir`. A espécie nova fica capturada; a anterior continua na Pokédex e só pode ser capturada de novo depois de reaparecer como Pokémon do dia.
 - Cada evolução é gravada como um registro (`EvolutionEvent`) numa única transação.
+- **Mochila** (`/mochila`, no menu de baixo): os itens de evolução que você tem, quantos, e quais Pokémon capturados podem usar cada um, com link para a tela Evoluir. Nada é gravado: a mochila é calculada do histórico menos os itens gastos ([`src/domain/bagContents.ts`](src/domain/bagContents.ts)).
 
 ## Estrutura
 
@@ -56,7 +57,7 @@ Código: [`src/features/daily/`](src/features/daily/).
 src/
   app/          providers, rotas, layout
   pages/        páginas (finas)
-  features/     daily, pokemon, collection, companion, evolution, history, settings, pwa
+  features/     daily, pokemon, collection, companion, evolution, bag, history, settings, pwa
   components/ui primitivos visuais
   services/     pokeapi (cliente tipado + mappers), storage (IndexedDB; futuro Supabase)
   domain/       modelos, raridade, curiosidades, índice de espécies

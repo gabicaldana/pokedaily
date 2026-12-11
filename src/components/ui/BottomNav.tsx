@@ -7,6 +7,7 @@ import pixelStyles from './BottomNav.pixel.module.css';
 const ITEMS: { to: string; label: string; icon: IconName }[] = [
   { to: '/', label: 'Hoje', icon: 'sun' },
   { to: '/pokedex', label: 'Pokédex', icon: 'book' },
+  { to: '/mochila', label: 'Mochila', icon: 'bag' },
   { to: '/historico', label: 'Histórico', icon: 'clock' },
   { to: '/ajustes', label: 'Ajustes', icon: 'gear' },
 ];

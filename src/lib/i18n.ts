@@ -104,3 +104,6 @@ export const TIME_OF_DAY_LABELS: Record<TimeOfDay, string> = {
 
 export const bondDaysLabel = (days: number) =>
   days === 1 ? '1 dia de convivência' : `${days} dias de convivência`;
+
+/** "1 item", "3 itens": every unit counts, not just the kinds. */
+export const itemCountLabel = (n: number) => (n === 1 ? '1 item' : `${n} itens`);

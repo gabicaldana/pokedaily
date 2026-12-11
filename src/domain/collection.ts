@@ -1,15 +1,23 @@
 import { formatPokemonName } from '@/lib/format';
 import { seenOnTime } from './history';
-import type { CollectionEntry, HistoryEntry, PokemonType, SpeciesIndexEntry } from './models';
+import type {
+  CollectionEntry,
+  EvolutionEvent,
+  HistoryEntry,
+  PokemonType,
+  SpeciesIndexEntry,
+} from './models';
 
 /**
  * Pokémon the user has actually met: revealed on their own day. Draws still hidden (or
  * only peeked at later, from the History) are saved in the collection at draw time, so
- * they must be left out here. Collection rows with no history at all are kept.
+ * they must be left out here. Collection rows with no history at all are kept, and so
+ * are both species of every evolution (the new one may have been drawn but never met).
  */
 export function discoveredEntries(
   history: readonly HistoryEntry[],
   collection: Readonly<Record<number, CollectionEntry>>,
+  evolutions: readonly EvolutionEvent[] = [],
 ): CollectionEntry[] {
   const met = new Set<number>();
   const drawn = new Set<number>();
@@ -17,7 +25,10 @@ export function discoveredEntries(
     drawn.add(h.pokemonId);
     if (seenOnTime(h)) met.add(h.pokemonId);
   }
-  return Object.values(collection).filter((c) => met.has(c.pokemonId) || !drawn.has(c.pokemonId));
+  for (const e of evolutions) met.add(e.from).add(e.to);
+  return Object.values(collection).filter(
+    (c) => met.has(c.pokemonId) || !drawn.has(c.pokemonId) || c.evolvedFrom !== undefined,
+  );
 }
 
 export type DexView = 'discovered' | 'captured' | 'favorites' | 'all';

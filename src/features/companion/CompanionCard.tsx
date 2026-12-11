@@ -1,33 +1,25 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import evolutionItems from '@/data/evolution-items.json';
-import { Button, Card } from '@/components/ui/primitives';
+import { Button, ButtonLink, Card } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/Icon';
-import { evolutionContext, evolutionPaths } from '@/domain/companion';
-import { evolutionsFrom, type CheckKind, type Requirement } from '@/domain/evolutionRules';
+import { evolutionContext } from '@/domain/companion';
+import { evolveOptions } from '@/domain/evolve';
 import type { CollectionEntry } from '@/domain/models';
 import { getIndexEntry, speciesName } from '@/domain/speciesIndex';
-import { formatDexNumber } from '@/lib/format';
-import { bondDaysLabel, GENDER_LABELS, TIME_OF_DAY_LABELS, TYPE_LABELS } from '@/lib/i18n';
+import { bondDaysLabel, GENDER_LABELS } from '@/lib/i18n';
 import { useSkin } from '@/theme/useSkin';
-import { useCollection, useDiscovered, useHistory } from '@/features/collection/queries';
-import { useTerms } from '@/features/pokemon/queries';
+import {
+  useCollection,
+  useDiscovered,
+  useEvolutions,
+  useHistory,
+} from '@/features/collection/queries';
+import { useHour } from '@/features/evolution/queries';
 import { PokemonThumb } from '@/features/pokemon/PokemonThumb';
 import { CompanionPicker } from './CompanionPicker';
+import { BondMeter, RequirementTags } from './EvolutionRequirements';
 import { useCompanion } from './queries';
 import { useCompanionStyles } from './useCompanionStyles';
-
-const ITEM_SPRITES: Record<string, { sprite: string | null }> = evolutionItems;
-
-/** Local hour, refreshed every minute (time-of-day evolutions follow the device clock). */
-function useHour(): number {
-  const [hour, setHour] = useState(() => new Date().getHours());
-  useEffect(() => {
-    const id = window.setInterval(() => setHour(new Date().getHours()), 60_000);
-    return () => window.clearInterval(id);
-  }, []);
-  return hour;
-}
 
 interface Props {
   todayKey: string;
@@ -126,32 +118,32 @@ function EvolutionProgress({ entry, name }: { entry: CollectionEntry; name: stri
   const styles = useCompanionStyles();
   const history = useHistory().data;
   const collection = useCollection().data;
+  const evolutions = useEvolutions().data;
   const discovered = useDiscovered().data;
   const hour = useHour();
-  if (!history || !collection || !discovered) return null;
+  if (!history || !collection || !evolutions || !discovered) return null;
 
-  const ctx = evolutionContext(entry, history, collection, getIndexEntry, hour);
-  const paths = evolutionPaths(entry.pokemonId, ctx);
+  const ctx = evolutionContext(entry, history, collection, getIndexEntry, hour, evolutions);
+  const options = evolveOptions(entry.pokemonId, ctx, collection);
   const known = new Set(discovered.map((d) => d.pokemonId));
   // Species not discovered yet stay secret, as in the Pokédex.
   const label = (id: number) => (known.has(id) ? speciesName(id) : '???');
+  const evolveLink = `/pokemon/${entry.pokemonId}/evoluir`;
 
-  const [best, ...others] = paths;
+  const open = options.filter((o) => o.path && !o.targetCaptured);
+  const best = open[0]?.path;
   if (!best) {
-    const blocked = evolutionsFrom(entry.pokemonId).length > 0 && entry.gender;
-    return (
-      <p className={styles.text}>
-        {blocked
-          ? `${name} ${entry.gender === 'male' ? 'macho' : 'fêmea'} não evolui.`
-          : `${name} não evolui.`}
-      </p>
-    );
+    const text =
+      options.length === 0
+        ? `${name} não evolui.`
+        : options.some((o) => o.targetCaptured)
+          ? `Você já tem as evoluções de ${name} capturadas.`
+          : `${name} ${entry.gender === 'male' ? 'macho' : 'fêmea'} não evolui.`;
+    return <p className={styles.text}>{text}</p>;
   }
 
-  const { requirement: req, daysLeft } = best;
   const target = label(best.evolution.to);
-  const have = Math.min(ctx.bondDays, req.days);
-  const tags = best.checks.filter((c) => c.kind !== 'days');
+  const others = open.length - 1;
 
   return (
     <div className={styles.evolution}>
@@ -166,83 +158,23 @@ function EvolutionProgress({ entry, name }: { entry: CollectionEntry; name: stri
           </>
         )}
       </p>
-      {req.days > 0 && (
-        <>
-          <div
-            className={styles.track}
-            role="progressbar"
-            aria-label="Dias de convivência"
-            aria-valuemin={0}
-            aria-valuemax={req.days}
-            aria-valuenow={have}
-          >
-            <span
-              className={styles.fill}
-              style={{ '--pct': `${(have / req.days) * 100}%` } as CSSProperties}
-            />
-          </div>
-          <p className={styles.meta}>
-            {have} de {req.days} dias
-            {daysLeft > 0 && ` · ${daysLeft === 1 ? 'falta 1' : `faltam ${daysLeft}`}`}
-          </p>
-        </>
+      <BondMeter path={best} bondDays={ctx.bondDays} />
+      <RequirementTags path={best} label={label} />
+      {best.ready && (
+        <ButtonLink to={evolveLink} className={styles.choose}>
+          <Icon name="sparkles" size={16} />
+          Evoluir
+        </ButtonLink>
       )}
-      {tags.length > 0 && (
-        <ul className={styles.tags} aria-label="Outras condições">
-          {tags.map((c) => (
-            <li key={c.kind} className={c.ok ? styles.tagOk : styles.tag}>
-              <Condition kind={c.kind} req={req} label={label} />
-              <span className="sr-only">{c.ok ? ' (cumprida)' : ' (falta)'}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      {others.length > 0 && (
+      {others > 0 && (
         <p className={styles.meta}>
-          {others.length === 1
-            ? 'Há mais 1 caminho de evolução.'
-            : `Há mais ${others.length} caminhos de evolução.`}
+          <Link to={evolveLink} className={styles.link}>
+            {others === 1
+              ? 'Há mais 1 caminho de evolução.'
+              : `Há mais ${others} caminhos de evolução.`}
+          </Link>
         </p>
       )}
     </div>
   );
-}
-
-interface ConditionProps {
-  kind: CheckKind;
-  req: Requirement;
-  label: (id: number) => string;
-}
-
-function Condition({ kind, req, label }: ConditionProps) {
-  const styles = useCompanionStyles();
-  const terms = useTerms().data;
-  switch (kind) {
-    case 'item': {
-      const item = req.item!;
-      const text = terms?.item(item);
-      const sprite = ITEM_SPRITES[item]?.sprite;
-      return (
-        <>
-          {sprite && (
-            <img className={styles.tagSprite} src={sprite} alt="" width={24} height={24} />
-          )}
-          <span lang={text?.lang === 'en' ? 'en' : undefined}>{text?.text ?? item}</span>
-        </>
-      );
-    }
-    case 'time':
-      return <>{TIME_OF_DAY_LABELS[req.time!]}</>;
-    case 'gender':
-      return <>{GENDER_LABELS[req.gender!]}</>;
-    case 'owns': {
-      const id = req.owns!;
-      const who = label(id);
-      return <>Ter {who === '???' ? formatDexNumber(id) : who} capturado</>;
-    }
-    case 'ownsType':
-      return <>Ter um Pokémon do tipo {TYPE_LABELS[req.ownsType!]} capturado</>;
-    case 'days':
-      return null;
-  }
 }

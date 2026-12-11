@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useSkin } from '@/theme/useSkin';
 import { CroppedSprite } from './CroppedSprite';
-
-const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
+import { artworkUrl, spriteUrl } from './spriteUrls';
 
 interface Props {
   id: number;
@@ -25,7 +24,7 @@ export function PokemonThumb({ id, size, maxScale = 3 }: Props) {
   if (skin !== 'pixel') {
     return (
       <img
-        src={`${SPRITES}/other/official-artwork/${id}.png`}
+        src={artworkUrl(id)}
         alt=""
         loading="lazy"
         decoding="async"
@@ -35,7 +34,7 @@ export function PokemonThumb({ id, size, maxScale = 3 }: Props) {
     );
   }
 
-  const src = `${SPRITES}/${id}.png`;
+  const src = spriteUrl(id);
   if (failed) {
     // Sprite couldn't be read (CORS): plain image at its native size, never resampled.
     return (

@@ -1,0 +1,357 @@
+/*
+ * Evolution moment, both skins (timelines in EvolveAnimation.tsx).
+ * Pixel:   700 white · 1100–4100 silhouettes swap (Web Animations) · 4100 flash ·
+ *          4300 new one in colour · 4400 sparkles · 4600 message.
+ * Classic: 500–2600 glow · 2600 fades up · 2900 new art zooms in · 3100 sparkles ·
+ *          3700 message.
+ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 24px;
+  animation: overlayIn 250ms ease-out both;
+}
+
+.soft {
+  background:
+    radial-gradient(circle at 50% 40%, rgb(255 255 255 / 0.6), transparent 55%),
+    rgb(60 44 70 / 0.62);
+  backdrop-filter: blur(6px);
+}
+
+.pixel {
+  background:
+    radial-gradient(circle, rgb(29 43 34 / 0.18) 1px, transparent 1.5px) 0 0 / 6px 6px,
+    rgb(29 43 34 / 0.9);
+}
+
+.stage {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+
+/*
+ * Zero-height row through the centre: both pictures stay centred whatever their size,
+ * even while loading (see capture.module.css).
+ */
+.slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 140px;
+  height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fromWrap,
+.toWrap {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toWrap {
+  opacity: 0;
+}
+
+.fromImg,
+.toImg {
+  flex: none;
+  width: 200px;
+  max-width: none;
+}
+
+.pixel .fromImg,
+.pixel .toImg {
+  width: auto;
+  image-rendering: pixelated;
+}
+
+/* ---------- Pixel ---------- */
+
+.pixel .fromImg {
+  animation: whiten 300ms steps(2, jump-none) 700ms forwards;
+}
+
+.pixel .toImg {
+  filter: brightness(0) invert(1);
+  animation: colorIn 300ms steps(3, jump-none) 4300ms forwards;
+}
+
+@keyframes whiten {
+  to {
+    filter: brightness(0) invert(1);
+  }
+}
+
+@keyframes colorIn {
+  from {
+    filter: brightness(0) invert(1);
+  }
+  to {
+    filter: none;
+  }
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pixel .flash {
+  animation: flash 500ms steps(4, jump-none) 4100ms;
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+  25%,
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Classic ---------- */
+
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 140px;
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 25%, rgb(255 236 170 / 0.7) 45%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pixel .halo {
+  display: none;
+}
+
+.soft .halo {
+  animation:
+    haloGrow 2100ms ease-in 500ms forwards,
+    haloPulse 700ms ease-in-out 2600ms 2 alternate;
+}
+
+@keyframes haloGrow {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes haloPulse {
+  to {
+    transform: scale(1.18);
+  }
+}
+
+.soft .fromImg {
+  animation:
+    glow 2100ms ease-in 500ms forwards,
+    fadeUp 400ms ease-in 2600ms forwards;
+}
+
+@keyframes glow {
+  to {
+    filter: brightness(1.8) drop-shadow(0 0 18px #fff);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    filter: brightness(1.8) drop-shadow(0 0 18px #fff);
+  }
+  to {
+    filter: brightness(3) drop-shadow(0 0 24px #fff);
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.soft .toWrap {
+  animation: zoomIn 650ms cubic-bezier(0.34, 1.56, 0.64, 1) 2900ms forwards;
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+    filter: brightness(3);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+/* ---------- Sparkles ---------- */
+
+.sparkle {
+  position: absolute;
+  left: 50%;
+  top: 140px;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  background: var(--highlight-200, #ffe680);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  animation: sparkle 900ms ease-out calc(3100ms + var(--i) * 40ms) forwards;
+}
+
+.pixel .sparkle {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: #fff6c8;
+  clip-path: polygon(
+    33% 0,
+    67% 0,
+    67% 33%,
+    100% 33%,
+    100% 67%,
+    67% 67%,
+    67% 100%,
+    33% 100%,
+    33% 67%,
+    0 67%,
+    0 33%,
+    33% 33%
+  );
+  animation-delay: calc(4400ms + var(--i) * 40ms);
+  animation-timing-function: steps(5, jump-none);
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1);
+  }
+}
+
+/* ---------- Message and buttons ---------- */
+
+.footer {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  min-height: 120px;
+}
+
+.message {
+  margin: 0;
+  padding: 10px 20px;
+  max-width: 320px;
+  text-align: center;
+  animation: messageIn 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.soft .message {
+  border-radius: var(--radius-pill, 999px);
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-md, 0 6px 18px rgb(0 0 0 / 0.15));
+  color: var(--brand-700);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+/* "composes" only works on a lone class, so the dialog frame gets its own. */
+.pixelDialog {
+  composes: dialog from '../../styles/pixel.module.css';
+}
+
+.pixel .message {
+  padding: 14px 18px;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  animation-timing-function: steps(2, jump-none);
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: a plain crossfade, no flicker, flash or sparkles. */
+@media (prefers-reduced-motion: reduce) {
+  .overlay *,
+  .overlay {
+    animation: none !important;
+  }
+
+  .flash,
+  .halo,
+  .sparkle {
+    display: none;
+  }
+
+  .pixel .toImg {
+    filter: none;
+  }
+
+  .fromWrap {
+    animation: fadeOut 600ms ease 200ms forwards !important;
+  }
+
+  .toWrap {
+    animation: fadeIn 600ms ease 200ms forwards !important;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}

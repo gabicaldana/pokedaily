@@ -292,3 +292,9 @@
   justify-content: flex-end;
   gap: 10px;
 }
+
+.link {
+  color: var(--brand-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

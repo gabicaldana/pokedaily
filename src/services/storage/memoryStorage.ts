@@ -1,6 +1,11 @@
 import { NO_COMPANION } from '@/domain/companion';
-import type { CollectionEntry, CompanionState, HistoryEntry } from '@/domain/models';
-import type { AppStorage } from './storage';
+import type {
+  CollectionEntry,
+  CompanionState,
+  EvolutionEvent,
+  HistoryEntry,
+} from '@/domain/models';
+import { checkEvolution, type AppStorage } from './storage';
 
 /** In-memory AppStorage — used in tests and as a fallback when IndexedDB is unavailable. */
 export function createMemoryStorage(
@@ -11,6 +16,7 @@ export function createMemoryStorage(
   let history: HistoryEntry[] = [];
   let collection: Record<number, CollectionEntry> = {};
   let companion: CompanionState = NO_COMPANION;
+  let evolutions: EvolutionEvent[] = [];
   const sortedHistory = () => [...history].sort((a, b) => b.dateKey.localeCompare(a.dateKey));
   return {
     getUserId: async () => (id ??= generateId()),
@@ -30,17 +36,27 @@ export function createMemoryStorage(
     saveCompanion: async (state) => {
       companion = { ...state };
     },
+    getEvolutions: async () => [...evolutions],
+    saveEvolution: async (change) => {
+      checkEvolution(collection, change.event);
+      collection = { ...collection };
+      for (const entry of change.entries) collection[entry.pokemonId] = entry;
+      evolutions = [...evolutions, change.event];
+      if (change.companion) companion = { ...change.companion };
+    },
     replaceAll: async (data) => {
       id = data.userId;
       history = [...data.history];
       collection = { ...data.collection };
       companion = { ...data.companion };
+      evolutions = [...data.evolutions];
     },
     clearAll: async () => {
       id = null;
       history = [];
       collection = {};
       companion = NO_COMPANION;
+      evolutions = [];
     },
   };
 }

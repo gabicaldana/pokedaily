@@ -52,6 +52,28 @@ describe('discoveredEntries', () => {
     ];
     expect(discoveredEntries(history, collection).map((e) => e.pokemonId)).toEqual([25, 122]);
   });
+
+  it('keeps both species of an evolution, even if the new one was only drawn', () => {
+    const history: HistoryEntry[] = [
+      { dateKey: '2026-12-01', pokemonId: 1, revealedAt: '2026-12-01T09:00:00Z' },
+      { dateKey: '2026-12-02', pokemonId: 2, revealedAt: null },
+      { dateKey: '2026-12-03', pokemonId: 4, revealedAt: '2026-12-05T09:00:00Z', late: true },
+    ];
+    const dex = {
+      1: entry(1),
+      2: entry(2, { captured: true, evolvedFrom: { pokemonId: 1, dateKey: '2026-12-02' } }),
+      4: entry(4),
+      5: entry(5, { captured: true, evolvedFrom: { pokemonId: 4, dateKey: '2026-12-06' } }),
+    };
+    const evolutions = [
+      { dateKey: '2026-12-02', from: 1, to: 2 },
+      { dateKey: '2026-12-06', from: 4, to: 5 },
+    ];
+    expect(discoveredEntries(history, dex, evolutions).map((e) => e.pokemonId)).toEqual([
+      1, 2, 4, 5,
+    ]);
+    expect(discoveredEntries(history, dex).map((e) => e.pokemonId)).toEqual([1, 2, 5]);
+  });
 });
 
 describe('filterDex', () => {

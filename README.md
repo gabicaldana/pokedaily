@@ -30,7 +30,7 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 ## Ajustes
 
 - **Visual do app:** Pixel art (padrão) ou Clássico. Cada componente tem as duas versões (`X.pixel.module.css` e `X.pastel.module.css`).
-- **Seus dados:** salvar uma cópia (arquivo JSON com ID, histórico, Pokédex e visual; no celular abre o menu de compartilhar), restaurar uma cópia (substitui os dados do aparelho, com confirmação) e apagar tudo (gera um ID novo, então o sorteio recomeça). Formato e validação em [`src/domain/backup.ts`](src/domain/backup.ts).
+- **Seus dados:** salvar uma cópia (arquivo JSON com ID, histórico, Pokédex, companheiro, evoluções e visual; no celular abre o menu de compartilhar), restaurar uma cópia (substitui os dados do aparelho, com confirmação) e apagar tudo (gera um ID novo, então o sorteio recomeça). Formato e validação em [`src/domain/backup.ts`](src/domain/backup.ts).
 - **Arquivos para usar sem internet:** mostra quantas imagens e respostas da PokéAPI estão no cache do service worker e permite liberar esse espaço (o app em si continua pré-carregado).
 
 ## Como funciona o Pokémon do dia
@@ -38,10 +38,17 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 1. Cada aparelho recebe um ID anônimo (IndexedDB).
 2. `seed = hash(userId + data local)` alimenta um PRNG determinístico.
 3. O sorteio é ponderado pela `capture_rate` oficial (3–255); lendários e míticos têm peso ×0,25.
-4. Pokémon de dias anteriores são excluídos até a Pokédex inteira ser vista.
+4. Pokémon de dias anteriores são excluídos até a Pokédex inteira ser vista. Ao evoluir, a espécie nova também sai do sorteio e a forma anterior volta a ele ([`src/domain/drawPool.ts`](src/domain/drawPool.ts)).
 5. O resultado é salvo no histórico na primeira abertura, então não muda ao recarregar.
 
 Código: [`src/features/daily/`](src/features/daily/).
+
+## Companheiro e evolução
+
+- O companheiro é um Pokémon capturado escolhido por você. Cada dia em que o Pokémon do dia é revelado no prazo, ele ganha +1 dia de convivência.
+- Os requisitos oficiais viram dias de convivência, itens da mochila (que caem ao capturar), horário do aparelho, gênero e espécies capturadas ([`src/domain/evolutionRules.ts`](src/domain/evolutionRules.ts)).
+- Qualquer Pokémon capturado que cumpra os requisitos evolui na tela `/pokemon/:id/evoluir`. A espécie nova fica capturada; a anterior continua na Pokédex e só pode ser capturada de novo depois de reaparecer como Pokémon do dia.
+- Cada evolução é gravada como um registro (`EvolutionEvent`) numa única transação.
 
 ## Estrutura
 
@@ -49,7 +56,7 @@ Código: [`src/features/daily/`](src/features/daily/).
 src/
   app/          providers, rotas, layout
   pages/        páginas (finas)
-  features/     daily, pokemon, collection, history, settings, pwa
+  features/     daily, pokemon, collection, companion, evolution, history, settings, pwa
   components/ui primitivos visuais
   services/     pokeapi (cliente tipado + mappers), storage (IndexedDB; futuro Supabase)
   domain/       modelos, raridade, curiosidades, índice de espécies

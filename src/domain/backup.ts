@@ -1,6 +1,12 @@
 import { isDateKey } from '@/lib/date';
 import { NO_COMPANION } from './companion';
-import type { CollectionEntry, CompanionState, Gender, HistoryEntry } from './models';
+import type {
+  CollectionEntry,
+  CompanionState,
+  EvolutionEvent,
+  Gender,
+  HistoryEntry,
+} from './models';
 
 /** Everything the app keeps about one user (the skin lives apart, in localStorage). */
 export interface UserData {
@@ -8,6 +14,8 @@ export interface UserData {
   history: HistoryEntry[];
   collection: Record<number, CollectionEntry>;
   companion: CompanionState;
+  /** Evolutions done, in the order they were made (the bag and the draw depend on it). */
+  evolutions: EvolutionEvent[];
 }
 
 /** File written by "Salvar cópia". */
@@ -21,9 +29,10 @@ export interface BackupFile extends UserData {
 export const BACKUP_FORMAT = 'pokedaily-backup';
 /**
  * 2: captures keep their gender and the item that came with them; the companion and its
- * bond days. Version 1 still loads (no companion).
+ * bond days. 3: the evolutions done. Versions 1 (no companion) and 2 still load, with no
+ * evolutions.
  */
-export const BACKUP_VERSION = 2;
+export const BACKUP_VERSION = 3;
 
 /** A file that can't be restored; `message` is shown to the user as is. */
 export class BackupError extends Error {
@@ -39,6 +48,7 @@ export function createBackup(data: UserData, skin?: string, now = new Date()): B
     history: [...data.history].sort((a, b) => a.dateKey.localeCompare(b.dateKey)),
     collection: data.collection,
     companion: data.companion,
+    evolutions: data.evolutions,
     ...(skin ? { skin } : {}),
   };
 }
@@ -134,6 +144,33 @@ function parseCompanion(
   return { pokemonId, lastBondDay: v.lastBondDay };
 }
 
+function parseEvolution(v: unknown): EvolutionEvent {
+  if (
+    !isObject(v) ||
+    typeof v.dateKey !== 'string' ||
+    !isDateKey(v.dateKey) ||
+    !isPokemonId(v.from) ||
+    !isPokemonId(v.to) ||
+    v.from === v.to ||
+    !(v.item === undefined || isSlug(v.item))
+  ) {
+    throw new BackupError('As evoluções desta cópia estão danificadas.');
+  }
+  return {
+    dateKey: v.dateKey,
+    from: v.from,
+    to: v.to,
+    ...(v.item !== undefined ? { item: v.item } : {}),
+  };
+}
+
+/** Evolutions of a backup, in their order; absent before version 3. */
+function parseEvolutions(v: unknown): EvolutionEvent[] {
+  if (v === undefined) return [];
+  if (!Array.isArray(v)) throw new BackupError('As evoluções desta cópia estão danificadas.');
+  return v.map(parseEvolution);
+}
+
 /** Parses the text of a backup file, checking every field; throws BackupError. */
 export function parseBackup(text: string): BackupFile {
   let raw: unknown;
@@ -178,6 +215,7 @@ export function parseBackup(text: string): BackupFile {
     history: [...byDay.values()].sort((a, b) => a.dateKey.localeCompare(b.dateKey)),
     collection,
     companion: parseCompanion(raw.companion, collection),
+    evolutions: parseEvolutions(raw.evolutions),
     ...(typeof raw.skin === 'string' ? { skin: raw.skin } : {}),
   };
 }

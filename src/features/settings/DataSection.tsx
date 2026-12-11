@@ -8,7 +8,12 @@ import {
   type BackupFile,
 } from '@/domain/backup';
 import { discoveredEntries } from '@/domain/collection';
-import { useCollection, useDiscovered, useHistory } from '@/features/collection/queries';
+import {
+  useCollection,
+  useDiscovered,
+  useEvolutions,
+  useHistory,
+} from '@/features/collection/queries';
 import { useCompanionState } from '@/features/companion/queries';
 import { useTodayKey } from '@/features/daily/useDailyPokemon';
 import { formatDateKey, toDateKey } from '@/lib/date';
@@ -34,7 +39,7 @@ function describe(history: number, discovered: number) {
 
 /** Discovered count of a backup, counted like the Pokédex does. */
 function backupDiscovered(backup: BackupFile) {
-  return discoveredEntries(backup.history, backup.collection).length;
+  return discoveredEntries(backup.history, backup.collection, backup.evolutions).length;
 }
 
 export function DataSection() {
@@ -44,6 +49,7 @@ export function DataSection() {
   const history = useHistory();
   const collection = useCollection();
   const companion = useCompanionState();
+  const evolutions = useEvolutions();
   const discovered = useDiscovered();
   const userId = useUserId();
   const restore = useRestoreBackup();
@@ -52,20 +58,22 @@ export function DataSection() {
   const [pending, setPending] = useState<Pending>(null);
   const [notice, setNotice] = useState<Notice>(null);
 
-  const ready = history.data && collection.data && companion.data && userId.data;
+  const ready = history.data && collection.data && companion.data && evolutions.data && userId.data;
   const days = history.data?.length ?? 0;
   const found = discovered.data?.length ?? 0;
   const captured = discovered.data?.filter((e) => e.captured).length ?? 0;
 
   // Built synchronously from cached data: the share sheet only opens inside the tap.
   const handleSave = async () => {
-    if (!history.data || !collection.data || !companion.data || !userId.data) return;
+    if (!history.data || !collection.data || !companion.data || !evolutions.data || !userId.data)
+      return;
     const backup = createBackup(
       {
         userId: userId.data,
         history: history.data,
         collection: collection.data,
         companion: companion.data,
+        evolutions: evolutions.data,
       },
       skin,
     );

@@ -101,10 +101,30 @@ function pathFor(evolution: Evolution, req: Requirement, ctx: EvolutionContext):
   };
 }
 
-/** Ready first, then fewer unmet conditions besides days, then fewer days missing. */
-function compare(a: EvolutionPath, b: EvolutionPath): number {
+/**
+ * Ready first, then fewer unmet conditions besides days, then fewer days missing; on a
+ * tie, the way that spends no item (evolving never uses up an item it doesn't need).
+ */
+export function compare(a: EvolutionPath, b: EvolutionPath): number {
   const unmet = (p: EvolutionPath) => p.checks.filter((c) => !c.ok && c.kind !== 'days').length;
-  return Number(b.ready) - Number(a.ready) || unmet(a) - unmet(b) || a.daysLeft - b.daysLeft;
+  const spends = (p: EvolutionPath) => Number(p.requirement.item !== undefined);
+  return (
+    Number(b.ready) - Number(a.ready) ||
+    unmet(a) - unmet(b) ||
+    a.daysLeft - b.daysLeft ||
+    spends(a) - spends(b)
+  );
+}
+
+/**
+ * The most promising way of one evolution for this individual, or undefined when every
+ * way needs the other gender.
+ */
+export function bestPath(evolution: Evolution, ctx: EvolutionContext): EvolutionPath | undefined {
+  return evolution.requirements
+    .filter((r) => !r.gender || r.gender === ctx.gender)
+    .map((r) => pathFor(evolution, r, ctx))
+    .sort(compare)[0];
 }
 
 /**
@@ -114,11 +134,8 @@ function compare(a: EvolutionPath, b: EvolutionPath): number {
 export function evolutionPaths(pokemonId: number, ctx: EvolutionContext): EvolutionPath[] {
   const paths: EvolutionPath[] = [];
   for (const evolution of evolutionsFrom(pokemonId)) {
-    const options = evolution.requirements
-      .filter((r) => !r.gender || r.gender === ctx.gender)
-      .map((r) => pathFor(evolution, r, ctx))
-      .sort(compare);
-    if (options[0]) paths.push(options[0]);
+    const path = bestPath(evolution, ctx);
+    if (path) paths.push(path);
   }
   return paths.sort(compare);
 }

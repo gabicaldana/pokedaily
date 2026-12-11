@@ -13,6 +13,7 @@ import { backfillGenders, capturePokemon } from './captureService';
 export const collectionKeys = {
   history: ['history'] as const,
   collection: ['collection'] as const,
+  evolutions: ['evolutions'] as const,
 };
 
 async function readHistory() {
@@ -63,18 +64,28 @@ export function useCollection() {
   });
 }
 
+/** Evolutions done by the user, in the order they were made. */
+export function useEvolutions() {
+  return useQuery({
+    queryKey: collectionKeys.evolutions,
+    queryFn: () => getStorage().getEvolutions(),
+    staleTime: Infinity,
+  });
+}
+
 /** Discovered Pokémon (revealed ones only), or undefined while loading. */
 export function useDiscovered() {
   const history = useHistory();
   const collection = useCollection();
+  const evolutions = useEvolutions();
   const data = useMemo(
     () =>
-      history.data && collection.data
-        ? discoveredEntries(history.data, collection.data)
+      history.data && collection.data && evolutions.data
+        ? discoveredEntries(history.data, collection.data, evolutions.data)
         : undefined,
-    [history.data, collection.data],
+    [history.data, collection.data, evolutions.data],
   );
-  return { data, isError: history.isError || collection.isError };
+  return { data, isError: history.isError || collection.isError || evolutions.isError };
 }
 
 /**

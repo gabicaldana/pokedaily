@@ -1,5 +1,6 @@
 import type { HistoryEntry, SpeciesIndexEntry } from '@/domain/models';
-import { missingDays, seenOnTime } from '@/domain/history';
+import { excludedFromDraw } from '@/domain/drawPool';
+import { missingDays } from '@/domain/history';
 import { creditBondDay } from '@/features/companion/companionService';
 import type { AppStorage } from '@/services/storage/storage';
 import { selectDailyPokemon } from './selectDailyPokemon';
@@ -17,13 +18,12 @@ export async function ensureDailyEntry(
   const existing = history.find((e) => e.dateKey === dateKey);
   if (existing) return existing;
 
-  const userId = await storage.getUserId();
-  // Exclude Pokémon already met on earlier days. Missed days (never revealed, or only
-  // peeked at later) go back into the pool. Only *earlier* days count, so the result
-  // doesn't depend on future/dev-only entries.
-  const excludeIds = new Set(
-    history.filter((e) => e.dateKey < dateKey && seenOnTime(e)).map((e) => e.pokemonId),
-  );
+  const [userId, evolutions] = await Promise.all([storage.getUserId(), storage.getEvolutions()]);
+  // Exclude the Pokémon the user had before this day: met on earlier days, or obtained
+  // by evolving (whose previous form goes back into the pool). Missed days (never
+  // revealed, or only peeked at later) go back too. Only *earlier* days count, so the
+  // result doesn't depend on future/dev-only entries.
+  const excludeIds = excludedFromDraw(history, evolutions, dateKey);
   const pokemonId = selectDailyPokemon({ userId, dateKey, index, excludeIds });
 
   const entry: HistoryEntry = { dateKey, pokemonId, revealedAt: null };
@@ -44,8 +44,8 @@ export async function ensureDailyEntry(
 /**
  * Gives the days the app wasn't opened (between the first day and yesterday) their draw,
  * still hidden, so the History can show them as "???" and peek at them later. Each pick
- * is the same one that day would have had: same seed, and the Pokémon met on time before
- * it excluded. No Pokédex rows are added: missed days never go into the Pokédex.
+ * is the same one that day would have had: same seed, and the same Pokémon excluded
+ * (see excludedFromDraw). No Pokédex rows are added: missed days never go into the Pokédex.
  */
 export async function fillMissedDays(
   storage: AppStorage,
@@ -56,15 +56,14 @@ export async function fillMissedDays(
   const days = missingDays(history, todayKey);
   if (days.length === 0) return 0;
 
-  const userId = await storage.getUserId();
-  const onTime = history.filter(seenOnTime);
+  const [userId, evolutions] = await Promise.all([storage.getUserId(), storage.getEvolutions()]);
   const entries: HistoryEntry[] = days.map((dateKey) => ({
     dateKey,
     pokemonId: selectDailyPokemon({
       userId,
       dateKey,
       index,
-      excludeIds: new Set(onTime.filter((e) => e.dateKey < dateKey).map((e) => e.pokemonId)),
+      excludeIds: excludedFromDraw(history, evolutions, dateKey),
     }),
     revealedAt: null,
   }));

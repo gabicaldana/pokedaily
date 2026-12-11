@@ -35,6 +35,7 @@ const data: UserData = {
     },
   },
   companion: { pokemonId: 7, lastBondDay: '2026-12-04' },
+  evolutions: [{ dateKey: '2026-12-05', from: 7, to: 8 }],
 };
 
 describe('backup', () => {
@@ -58,13 +59,44 @@ describe('backup', () => {
         history: [{ dateKey: '2026-12-01', pokemonId: 7, revealedAt: null }],
         collection: {},
         companion: NO_COMPANION,
+        evolutions: [],
       }),
       version: 1,
     };
     delete v1.companion;
+    delete v1.evolutions;
     const parsed = parseBackup(JSON.stringify(v1));
     expect(parsed.history[0]).not.toHaveProperty('item');
     expect(parsed.companion).toEqual(NO_COMPANION);
+    expect(parsed.evolutions).toEqual([]);
+  });
+
+  it('still loads version 2 copies (no evolutions yet)', () => {
+    const v2: Record<string, unknown> = { ...createBackup(data), version: 2 };
+    delete v2.evolutions;
+    const parsed = parseBackup(JSON.stringify(v2));
+    expect(parsed.version).toBe(3);
+    expect(parsed.companion).toEqual(data.companion);
+    expect(parsed.evolutions).toEqual([]);
+  });
+
+  it('keeps the evolutions in order and rejects damaged ones', () => {
+    const evolutions = [
+      { dateKey: '2026-12-06', from: 133, to: 134, item: 'water-stone' },
+      { dateKey: '2026-12-05', from: 7, to: 8 },
+    ];
+    const file = { ...createBackup(data), evolutions };
+    expect(parseBackup(JSON.stringify(file)).evolutions).toEqual(evolutions);
+    for (const bad of [
+      [{ dateKey: '2026-12-05', from: 7, to: 7 }],
+      [{ dateKey: '2026-13-05', from: 7, to: 8 }],
+      [{ dateKey: '2026-12-05', from: 7, to: 8, item: 'Pedra Água' }],
+      [{ dateKey: '2026-12-05', from: 7 }],
+      { 0: { dateKey: '2026-12-05', from: 7, to: 8 } },
+    ]) {
+      const broken = { ...createBackup(data), evolutions: bad };
+      expect(() => parseBackup(JSON.stringify(broken))).toThrow(/evoluções/);
+    }
   });
 
   it('checks the companion and drops it if it is not captured in the copy', () => {
@@ -154,8 +186,10 @@ describe('storage export / replace / clear', () => {
     ]);
     expect(await storage.getCollection()).toEqual(data.collection);
     expect(await storage.getCompanion()).toEqual(data.companion);
+    expect(await storage.getEvolutions()).toEqual(data.evolutions);
 
     await storage.clearAll();
+    expect(await storage.getEvolutions()).toEqual([]);
     expect(await storage.getHistory()).toEqual([]);
     expect(await storage.getCollection()).toEqual({});
     expect(await storage.getCompanion()).toEqual(NO_COMPANION);

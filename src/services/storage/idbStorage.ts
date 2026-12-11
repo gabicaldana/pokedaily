@@ -1,14 +1,29 @@
-import { clear, createStore, get, set, setMany, update, type UseStore } from 'idb-keyval';
+import {
+  clear,
+  createStore,
+  get,
+  promisifyRequest,
+  set,
+  setMany,
+  update,
+  type UseStore,
+} from 'idb-keyval';
 import { NO_COMPANION } from '@/domain/companion';
-import type { CollectionEntry, CompanionState, HistoryEntry } from '@/domain/models';
+import type {
+  CollectionEntry,
+  CompanionState,
+  EvolutionEvent,
+  HistoryEntry,
+} from '@/domain/models';
 import { createMemoryStorage } from './memoryStorage';
-import type { AppStorage } from './storage';
+import { checkEvolution, type AppStorage } from './storage';
 
 const KEYS = {
   userId: 'userId',
   history: 'history',
   collection: 'collection',
   companion: 'companion',
+  evolutions: 'evolutions',
 } as const;
 
 function generateId(): string {
@@ -82,6 +97,39 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
       await set(KEYS.companion, state, store);
     },
 
+    async getEvolutions() {
+      return (await get<EvolutionEvent[]>(KEYS.evolutions, store)) ?? [];
+    },
+
+    async saveEvolution(change) {
+      // Read, check and write in one readwrite transaction: a second tap or another tab
+      // either sees the whole evolution or none of it.
+      await store('readwrite', (kv) => {
+        const collectionReq = kv.get(KEYS.collection) as IDBRequest<
+          Record<number, CollectionEntry> | undefined
+        >;
+        const evolutionsReq = kv.get(KEYS.evolutions) as IDBRequest<EvolutionEvent[] | undefined>;
+        return new Promise<void>((resolve, reject) => {
+          // Requests run in order: when the second one is done, so is the first.
+          evolutionsReq.onsuccess = () => {
+            try {
+              const collection = { ...(collectionReq.result ?? {}) };
+              checkEvolution(collection, change.event);
+              for (const entry of change.entries) collection[entry.pokemonId] = entry;
+              kv.put(collection, KEYS.collection);
+              kv.put([...(evolutionsReq.result ?? []), change.event], KEYS.evolutions);
+              if (change.companion) kv.put(change.companion, KEYS.companion);
+              resolve(promisifyRequest(kv.transaction));
+            } catch (err) {
+              kv.transaction.abort();
+              reject(err);
+            }
+          };
+          evolutionsReq.onerror = () => reject(evolutionsReq.error);
+        });
+      });
+    },
+
     async replaceAll(data) {
       // One transaction: either the whole backup lands or nothing changes.
       await setMany(
@@ -90,6 +138,7 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
           [KEYS.history, data.history],
           [KEYS.collection, data.collection],
           [KEYS.companion, data.companion],
+          [KEYS.evolutions, data.evolutions],
         ],
         store,
       );

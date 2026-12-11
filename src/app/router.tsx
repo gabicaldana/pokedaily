@@ -4,6 +4,7 @@ import { TodayPage } from '@/pages/TodayPage';
 import { PokedexPage } from '@/pages/PokedexPage';
 import { HistoryPage } from '@/pages/HistoryPage';
 import { PokemonDetailPage } from '@/pages/PokemonDetailPage';
+import { EvolvePage } from '@/pages/EvolvePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { BrandLabPage } from '@/pages/BrandLabPage';
 import { SettingsPage } from '@/pages/SettingsPage';
@@ -17,6 +18,7 @@ export const router = createBrowserRouter(
         { path: 'pokedex', element: <PokedexPage /> },
         { path: 'historico', element: <HistoryPage /> },
         { path: 'pokemon/:id', element: <PokemonDetailPage /> },
+        { path: 'pokemon/:id/evoluir', element: <EvolvePage /> },
         { path: 'ajustes', element: <SettingsPage /> },
         ...(import.meta.env.DEV ? [{ path: 'marca', element: <BrandLabPage /> }] : []),
         { path: '*', element: <NotFoundPage /> },

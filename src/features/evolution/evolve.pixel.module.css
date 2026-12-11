@@ -1,0 +1,183 @@
+/* ---------- Evolve screen ---------- */
+
+.stack {
+  display: grid;
+  gap: 18px;
+}
+
+.current {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.portrait,
+.target {
+  composes: screen from '../../styles/pixel.module.css';
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: var(--px);
+}
+
+.who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 1.3rem;
+  overflow-wrap: break-word;
+}
+
+.days {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--brand-700);
+  font-weight: 700;
+}
+
+.text {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.options {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  composes: frame from '../../styles/pixel.module.css';
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+/* Only the other gender can take this way: shown, but faded. */
+.optionDim {
+  composes: option;
+  background: var(--paper-2);
+  color: var(--text-muted);
+}
+
+.optionDim .target {
+  opacity: 0.6;
+}
+
+.optionHead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.dex {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.targetName {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: break-word;
+}
+
+/* Undiscovered species: a flat dark shape, nothing more. */
+.silhouette {
+  display: grid;
+  place-items: center;
+  filter: brightness(0);
+  opacity: 0.55;
+}
+
+.status {
+  composes: outline from '../../styles/pixel.module.css';
+  margin: var(--px);
+  padding: 6px 10px;
+  background: var(--paper-2);
+  font-size: 1rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.evolveButton {
+  justify-self: start;
+}
+
+/* ---------- Confirmation ---------- */
+
+.confirm {
+  composes: dialog from '../../styles/pixel.module.css';
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: none;
+  color: var(--ink);
+}
+
+.confirm::backdrop {
+  background: rgb(29 43 34 / 0.55);
+}
+
+.confirmBody {
+  display: grid;
+  gap: 12px;
+  padding: 18px 16px;
+}
+
+.confirmTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.confirmList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 1rem;
+}
+
+.confirmItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+.itemSprite {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger-ink);
+  font-weight: 700;
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}

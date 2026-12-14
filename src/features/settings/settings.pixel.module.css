@@ -204,3 +204,16 @@
   color: var(--danger-ink);
   box-shadow: 0 0 0 var(--px) var(--danger-ink);
 }
+
+/* fixes a restored copy will get: square bullets, like the dialogue box */
+.fixList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: square;
+}
+
+.fixList li::marker {
+  color: var(--danger-ink);
+}

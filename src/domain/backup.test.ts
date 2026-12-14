@@ -99,13 +99,13 @@ describe('backup', () => {
     }
   });
 
-  it('checks the companion and drops it if it is not captured in the copy', () => {
+  it('checks the companion (whether it is captured is left to reviewBackup)', () => {
     const released = {
       ...createBackup(data),
       companion: { pokemonId: 25, lastBondDay: '2026-12-04' },
     };
     expect(parseBackup(JSON.stringify(released)).companion).toEqual({
-      pokemonId: null,
+      pokemonId: 25,
       lastBondDay: '2026-12-04',
     });
     for (const companion of [{ pokemonId: '7', lastBondDay: null }, { pokemonId: 7 }, 7]) {

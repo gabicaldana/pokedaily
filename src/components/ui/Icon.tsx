@@ -29,17 +29,19 @@ interface Props {
   name: IconName;
   /** Size for the pixel skin (multiples of 16). The pastel skin uses ~¾ of it. */
   size?: number;
+  /** Size in the pastel skin when ~¾ of `size` is too small to read (gender, paw). */
+  pastelSize?: number;
   className?: string;
   label?: string;
 }
 
 /** Skin-aware icon: pixel sprite in the pixel skin, soft SVG symbol in the pastel skin. */
-export function Icon({ name, size = 32, className, label }: Props) {
+export function Icon({ name, size = 32, pastelSize: pastel, className, label }: Props) {
   const { skin } = useSkin();
   if (skin === 'pixel') {
     return <PixelIcon name={name} size={size} className={className} label={label} />;
   }
-  const pastelSize = Math.max(14, Math.round(size * 0.72));
+  const pastelSize = pastel ?? Math.max(14, Math.round(size * 0.72));
   const Line = PASTEL_LINE_ICONS[name];
   if (Line) {
     return (

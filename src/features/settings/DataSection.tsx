@@ -7,7 +7,9 @@ import {
   parseBackup,
   type BackupFile,
 } from '@/domain/backup';
+import { describeFix, reviewBackup, type BackupFix } from '@/domain/backupReview';
 import { discoveredEntries } from '@/domain/collection';
+import { speciesName } from '@/domain/speciesIndex';
 import {
   useCollection,
   useDiscovered,
@@ -16,6 +18,7 @@ import {
 } from '@/features/collection/queries';
 import { useCompanionState } from '@/features/companion/queries';
 import { useTodayKey } from '@/features/daily/useDailyPokemon';
+import { useTerms } from '@/features/pokemon/queries';
 import { formatDateKey, toDateKey } from '@/lib/date';
 import { saveFile } from '@/lib/file';
 import { useSkin } from '@/theme/useSkin';
@@ -23,7 +26,9 @@ import { ConfirmBox } from './ConfirmBox';
 import { useClearUserData, useRestoreBackup, useUserId } from './useUserData';
 import { useSettingsStyles } from './useSettingsStyles';
 
-type Pending = { kind: 'restore'; backup: BackupFile } | { kind: 'clear' } | null;
+/** A restore waiting for confirmation: the copy as reviewed, and what the review fixed. */
+type Pending =
+  { kind: 'restore'; backup: BackupFile; fixes: BackupFix[] } | { kind: 'clear' } | null;
 type Notice = { tone: 'ok' | 'error'; text: string; toToday?: boolean } | null;
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -52,6 +57,7 @@ export function DataSection() {
   const evolutions = useEvolutions();
   const discovered = useDiscovered();
   const userId = useUserId();
+  const terms = useTerms();
   const restore = useRestoreBackup();
   const clear = useClearUserData();
   const fileInput = useRef<HTMLInputElement>(null);
@@ -95,7 +101,9 @@ export function DataSection() {
     if (!file) return;
     setNotice(null);
     try {
-      setPending({ kind: 'restore', backup: parseBackup(await file.text()) });
+      const parsed = parseBackup(await file.text());
+      const { data, fixes } = reviewBackup(parsed, todayKey);
+      setPending({ kind: 'restore', backup: { ...parsed, ...data }, fixes });
     } catch (error) {
       setNotice({
         tone: 'error',
@@ -104,13 +112,19 @@ export function DataSection() {
     }
   };
 
-  const confirmRestore = (backup: BackupFile) =>
+  const fixNames = {
+    pokemon: speciesName,
+    item: (slug: string) => terms.data?.item(slug).text ?? slug,
+  };
+
+  const confirmRestore = (backup: BackupFile, fixes: number) =>
     restore.mutate(backup, {
       onSuccess: () => {
         setPending(null);
+        const corrected = fixes > 0 ? `, com ${plural(fixes, 'correção', 'correções')}` : '';
         setNotice({
           tone: 'ok',
-          text: `Cópia restaurada: ${describe(backup.history.length, backupDiscovered(backup))}.`,
+          text: `Cópia restaurada${corrected}: ${describe(backup.history.length, backupDiscovered(backup))}.`,
           toToday: true,
         });
       },
@@ -165,15 +179,29 @@ export function DataSection() {
         {pending?.kind === 'restore' ? (
           <ConfirmBox
             title="Restaurar esta cópia?"
-            confirmLabel="Restaurar"
+            confirmLabel={pending.fixes.length ? 'Restaurar com as correções' : 'Restaurar'}
             busy={restore.isPending}
-            onConfirm={() => confirmRestore(pending.backup)}
+            onConfirm={() => confirmRestore(pending.backup, pending.fixes.length)}
             onCancel={() => setPending(null)}
           >
             <p>
               Cópia de {formatDateKey(toDateKey(new Date(pending.backup.exportedAt)))}, com{' '}
               {describe(pending.backup.history.length, backupDiscovered(pending.backup))}.
             </p>
+            {pending.fixes.length > 0 && (
+              <>
+                <p>
+                  {pending.fixes.length === 1
+                    ? 'Esta cópia tem 1 ponto incoerente. Ao restaurar, o app vai corrigi-lo assim:'
+                    : `Esta cópia tem ${pending.fixes.length} pontos incoerentes. Ao restaurar, o app vai corrigi-los assim:`}
+                </p>
+                <ul className={styles.fixList}>
+                  {pending.fixes.map((fix, i) => (
+                    <li key={i}>{describeFix(fix, fixNames)}</li>
+                  ))}
+                </ul>
+              </>
+            )}
             <p>Os dados atuais deste aparelho serão substituídos por ela.</p>
           </ConfirmBox>
         ) : (

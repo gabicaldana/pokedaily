@@ -1,0 +1,158 @@
+import 'fake-indexeddb/auto';
+import { createStore } from 'idb-keyval';
+import { describe, expect, it } from 'vitest';
+import { createBackup, parseBackup, type UserData } from '@/domain/backup';
+import { reviewBackup } from '@/domain/backupReview';
+import { bagFrom } from '@/domain/bag';
+import { discoveredEntries } from '@/domain/collection';
+import { activeCompanion } from '@/domain/companion';
+import { excludedFromDraw } from '@/domain/drawPool';
+import { createIdbStorage } from './idbStorage';
+import { createMemoryStorage } from './memoryStorage';
+import type { AppStorage } from './storage';
+
+const TODAY = '2026-12-10';
+
+const met = (dateKey: string, pokemonId: number, item?: string | null) => ({
+  dateKey,
+  pokemonId,
+  revealedAt: `${dateKey}T12:00:00.000Z`,
+  late: false,
+  ...(item !== undefined ? { item } : {}),
+});
+
+/** A v3 user: items, a companion with bond days, an evolution and a late reveal. */
+const user: UserData = {
+  userId: 'misty',
+  history: [
+    met('2026-12-01', 133, 'water-stone'),
+    met('2026-12-02', 7, 'water-stone'),
+    { dateKey: '2026-12-03', pokemonId: 25, revealedAt: '2026-12-05T08:00:00.000Z', late: true },
+    met('2026-12-04', 4, null),
+  ],
+  collection: {
+    133: {
+      pokemonId: 133,
+      discoveredAt: '2026-12-01T12:00:00.000Z',
+      captured: false,
+      favorite: true,
+      gender: 'female',
+      bondDays: 2,
+    },
+    134: {
+      pokemonId: 134,
+      discoveredAt: '2026-12-03T18:00:00.000Z',
+      captured: true,
+      favorite: false,
+      gender: 'female',
+      bondDays: 0,
+      evolvedFrom: { pokemonId: 133, dateKey: '2026-12-03' },
+    },
+    7: {
+      pokemonId: 7,
+      discoveredAt: '2026-12-02T12:00:00.000Z',
+      captured: true,
+      favorite: false,
+      gender: 'male',
+      bondDays: 1,
+    },
+    25: {
+      pokemonId: 25,
+      discoveredAt: '2026-12-03T00:00:00.000Z',
+      captured: false,
+      favorite: false,
+    },
+    4: {
+      pokemonId: 4,
+      discoveredAt: '2026-12-04T12:00:00.000Z',
+      captured: true,
+      favorite: false,
+      gender: 'male',
+    },
+  },
+  companion: { pokemonId: 7, lastBondDay: '2026-12-04' },
+  evolutions: [{ dateKey: '2026-12-03', from: 133, to: 134, item: 'water-stone' }],
+};
+
+async function readAll(storage: AppStorage): Promise<UserData> {
+  return {
+    userId: await storage.getUserId(),
+    history: await storage.getHistory(),
+    collection: await storage.getCollection(),
+    companion: await storage.getCompanion(),
+    evolutions: await storage.getEvolutions(),
+  };
+}
+
+/** What the screens show, computed from the data: must not change across a round trip. */
+const derived = (d: UserData) => ({
+  bag: bagFrom(d.history, d.evolutions),
+  draw: [...excludedFromDraw(d.history, d.evolutions, TODAY)].sort((a, b) => a - b),
+  discovered: discoveredEntries(d.history, d.collection, d.evolutions)
+    .map((e) => e.pokemonId)
+    .sort((a, b) => a - b),
+  companion: activeCompanion(d.companion, d.collection)?.pokemonId ?? null,
+});
+
+const byDay = (d: UserData) => ({
+  ...d,
+  history: [...d.history].sort((a, b) => a.dateKey.localeCompare(b.dateKey)),
+});
+
+let stores = 0;
+const storages: [string, () => AppStorage][] = [
+  ['memory', () => createMemoryStorage('brock', () => 'fresh-id')],
+  ['IndexedDB', () => createIdbStorage(createStore(`pokedaily-test-${++stores}`, 'kv'))],
+];
+
+describe.each(storages)('backup v3 round trip (%s)', (_name, create) => {
+  it('saves, wipes and restores everything, and the screens show the same', async () => {
+    const storage = create();
+    await storage.replaceAll(user);
+    const before = await readAll(storage);
+
+    const text = JSON.stringify(createBackup(before, 'pastel', new Date(`${TODAY}T20:00:00Z`)));
+
+    await storage.clearAll();
+    const wiped = await readAll(storage);
+    expect(wiped.history).toEqual([]);
+    expect(wiped.collection).toEqual({});
+    expect(wiped.evolutions).toEqual([]);
+    expect(wiped.userId).not.toBe('misty');
+
+    const file = parseBackup(text);
+    expect(file.version).toBe(3);
+    expect(file.skin).toBe('pastel');
+    const { data, fixes } = reviewBackup(file, TODAY);
+    expect(fixes).toEqual([]);
+    await storage.replaceAll(data);
+
+    const after = await readAll(storage);
+    expect(byDay(after)).toEqual(byDay(user));
+    expect(derived(after)).toEqual(derived(user));
+    expect(derived(after)).toEqual({
+      bag: { 'water-stone': 1 },
+      draw: [4, 7, 134],
+      discovered: [4, 7, 133, 134],
+      companion: 7,
+    });
+  });
+
+  it('restores the corrected data of an incoherent copy', async () => {
+    const storage = create();
+    const incoherent: UserData = {
+      ...user,
+      collection: { ...user.collection, 133: { ...user.collection[133]!, captured: true } },
+      companion: { pokemonId: 133, lastBondDay: '2026-12-04' },
+    };
+    const file = parseBackup(JSON.stringify(createBackup(incoherent)));
+    const { data, fixes } = reviewBackup(file, TODAY);
+    expect(fixes.map((f) => f.kind)).toEqual(['recaptureBlocked', 'companionNotCaptured']);
+
+    await storage.replaceAll(data);
+    const after = await readAll(storage);
+    expect(after.collection[133]?.captured).toBe(false);
+    expect(after.companion).toEqual({ pokemonId: null, lastBondDay: '2026-12-04' });
+    expect(reviewBackup(after, TODAY).fixes).toEqual([]);
+  });
+});

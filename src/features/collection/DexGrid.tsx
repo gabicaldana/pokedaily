@@ -58,9 +58,9 @@ function DexCard({ slot, companion }: { slot: DexSlot; companion: boolean }) {
         </span>
         {(entry.captured || entry.favorite || companion) && (
           <span className={styles.cardBadges}>
-            {companion && <Icon name="companion" size={16} label="Companheiro" />}
-            {entry.captured && <Icon name="ball" size={16} label="Capturado" />}
-            {entry.favorite && <Icon name="heart" size={16} label="Favorito" />}
+            {companion && <Icon name="companion" size={16} pastelSize={16} label="Companheiro" />}
+            {entry.captured && <Icon name="ball" size={16} pastelSize={16} label="Capturado" />}
+            {entry.favorite && <Icon name="heart" size={16} pastelSize={16} label="Favorito" />}
           </span>
         )}
       </Link>

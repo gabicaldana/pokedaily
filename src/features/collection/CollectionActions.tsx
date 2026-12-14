@@ -76,7 +76,7 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
         >
           <Icon name="ball" size={32} />
           {entry.captured ? 'Capturado' : 'Capturar'}
-          {gender && <Icon name={gender} size={16} label={GENDER_LABELS[gender]} />}
+          {gender && <Icon name={gender} size={16} pastelSize={16} label={GENDER_LABELS[gender]} />}
         </button>
         <button
           type="button"

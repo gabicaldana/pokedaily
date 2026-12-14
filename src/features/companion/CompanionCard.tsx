@@ -38,7 +38,7 @@ export function CompanionCard({ todayKey, revealed }: Props) {
   const picker = picking && <CompanionPicker onClose={() => setPicking(false)} />;
   const title = (
     <p className={styles.eyebrow}>
-      <Icon name="companion" size={16} />
+      <Icon name="companion" size={16} pastelSize={16} />
       Companheiro
     </p>
   );
@@ -100,7 +100,12 @@ export function CompanionCard({ todayKey, revealed }: Props) {
           <h2 className={styles.name}>
             {name}
             {entry.gender && (
-              <Icon name={entry.gender} size={16} label={GENDER_LABELS[entry.gender]} />
+              <Icon
+                name={entry.gender}
+                size={16}
+                pastelSize={16}
+                label={GENDER_LABELS[entry.gender]}
+              />
             )}
           </h2>
           <p className={styles.days}>{bondDaysLabel(entry.bondDays ?? 0)}</p>

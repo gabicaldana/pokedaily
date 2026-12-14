@@ -115,7 +115,12 @@ export function EvolveScreen({ pokemonId }: { pokemonId: number }) {
           <h2 className={styles.name}>
             {name}
             {entry.gender && (
-              <Icon name={entry.gender} size={16} label={GENDER_LABELS[entry.gender]} />
+              <Icon
+                name={entry.gender}
+                size={16}
+                pastelSize={16}
+                label={GENDER_LABELS[entry.gender]}
+              />
             )}
           </h2>
           <p className={styles.days}>{bondDaysLabel(ctx.bondDays)}</p>

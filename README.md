@@ -31,6 +31,7 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 
 - **Visual do app:** Pixel art (padrão) ou Clássico. Cada componente tem as duas versões (`X.pixel.module.css` e `X.pastel.module.css`).
 - **Seus dados:** salvar uma cópia (arquivo JSON com ID, histórico, Pokédex, companheiro, evoluções e visual; no celular abre o menu de compartilhar), restaurar uma cópia (substitui os dados do aparelho, com confirmação) e apagar tudo (gera um ID novo, então o sorteio recomeça). Formato e validação em [`src/domain/backup.ts`](src/domain/backup.ts).
+  - Arquivo danificado é recusado. Uma cópia bem formada mas incoerente (data depois de hoje, item ou evolução que não existem, item gasto antes de chegar à mochila, forma anterior capturada sem ter reaparecido, companheiro não capturado) é corrigida, e a confirmação lista cada correção antes de restaurar ([`src/domain/backupReview.ts`](src/domain/backupReview.ts)). Pokémon evoluído que foi solto depois, ou forma anterior capturada de novo depois de reaparecer, não são incoerências.
 - **Arquivos para usar sem internet:** mostra quantas imagens e respostas da PokéAPI estão no cache do service worker e permite liberar esse espaço (o app em si continua pré-carregado).
 
 ## Como funciona o Pokémon do dia

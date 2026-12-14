@@ -205,3 +205,16 @@
   background: var(--danger-bg);
   color: var(--danger-ink);
 }
+
+/* fixes a restored copy will get */
+.fixList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.fixList li::marker {
+  color: var(--danger-ink);
+}

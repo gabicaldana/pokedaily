@@ -125,13 +125,10 @@ function parseCollectionEntry(v: unknown): CollectionEntry {
 }
 
 /**
- * The companion of a backup. Absent in version 1; a companion that isn't captured in
- * the copy is dropped, keeping the day already counted.
+ * The companion of a backup; absent in version 1. Whether it is captured in the copy is
+ * checked by domain/backupReview, which lists the fix.
  */
-function parseCompanion(
-  v: unknown,
-  collection: Readonly<Record<number, CollectionEntry>>,
-): CompanionState {
+function parseCompanion(v: unknown): CompanionState {
   if (v === undefined) return NO_COMPANION;
   if (
     !isObject(v) ||
@@ -140,8 +137,7 @@ function parseCompanion(
   ) {
     throw new BackupError('O companheiro desta cópia está danificado.');
   }
-  const pokemonId = v.pokemonId !== null && collection[v.pokemonId]?.captured ? v.pokemonId : null;
-  return { pokemonId, lastBondDay: v.lastBondDay };
+  return { pokemonId: v.pokemonId, lastBondDay: v.lastBondDay };
 }
 
 function parseEvolution(v: unknown): EvolutionEvent {
@@ -171,7 +167,10 @@ function parseEvolutions(v: unknown): EvolutionEvent[] {
   return v.map(parseEvolution);
 }
 
-/** Parses the text of a backup file, checking every field; throws BackupError. */
+/**
+ * Parses the text of a backup file, checking every field; throws BackupError. Whether the
+ * parts agree with each other is checked afterwards by reviewBackup (domain/backupReview).
+ */
 export function parseBackup(text: string): BackupFile {
   let raw: unknown;
   try {
@@ -214,7 +213,7 @@ export function parseBackup(text: string): BackupFile {
     userId: raw.userId,
     history: [...byDay.values()].sort((a, b) => a.dateKey.localeCompare(b.dateKey)),
     collection,
-    companion: parseCompanion(raw.companion, collection),
+    companion: parseCompanion(raw.companion),
     evolutions: parseEvolutions(raw.evolutions),
     ...(typeof raw.skin === 'string' ? { skin: raw.skin } : {}),
   };

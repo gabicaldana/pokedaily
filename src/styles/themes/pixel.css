@@ -18,6 +18,9 @@
 }
 
 [data-theme='pixel'] {
+  /* Pixelify Sans draws its fi ligature like an A (ficou → Acou): letters stay separate. */
+  font-variant-ligatures: none;
+
   /* Pixel grid */
   --px: 3px; /* one "art pixel" for borders and shadows */
 

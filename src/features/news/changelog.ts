@@ -1,0 +1,31 @@
+/**
+ * What changed in each published version, newest first, shown once by the
+ * "Oba! Nova atualização!" window (NewsGate) and kept in Ajustes > Sobre.
+ *
+ * Every published release adds an entry here and bumps package.json to the same
+ * version (a test checks it). The lines are chosen by the project owner before each
+ * release: PT-BR, no emojis, official names only.
+ */
+export interface Release {
+  /** Same as package.json "version". */
+  version: string;
+  /** Publication day, YYYY-MM-DD. */
+  date: string;
+  items: readonly string[];
+}
+
+export const RELEASES: readonly Release[] = [
+  {
+    version: '0.9.0',
+    date: '2026-12-14',
+    items: [
+      'Escolha um companheiro: ele ganha um dia de convivência a cada Pokémon do dia revelado no prazo.',
+      'Seus Pokémon agora evoluem! Veja os requisitos na página de cada um e toque em Evoluir.',
+      'Itens de evolução podem aparecer quando você captura o Pokémon do dia.',
+      'Cada Pokémon capturado agora tem gênero, e algumas evoluções dependem dele.',
+      'Nova Mochila no menu de baixo: veja seus itens e quem pode usá-los.',
+      'Restaurar uma cópia ficou mais seguro: se algo não fizer sentido, o app mostra o que vai corrigir antes.',
+      'A cada atualização, esta janela conta o que mudou no PokéDaily.',
+    ],
+  },
+];

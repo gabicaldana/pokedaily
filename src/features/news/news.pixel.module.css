@@ -1,0 +1,113 @@
+/* "Oba! Nova atualização!" window, pixel skin: RPG dialogue box over a dotted dark backdrop. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(circle, rgb(29 43 34 / 0.18) 1px, transparent 1.5px) 0 0 / 6px 6px,
+    rgb(29 43 34 / 0.82);
+  animation: fadeIn 240ms steps(3, jump-none) both;
+}
+
+.dialog {
+  composes: dialog from '../../styles/pixel.module.css';
+  width: min(100%, 380px);
+  max-height: calc(100dvh - 48px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 20px 18px 18px;
+  animation: popIn 300ms steps(3, jump-none) both;
+}
+
+.burst {
+  left: 50%;
+  top: 36px;
+}
+
+.header {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--brand-700);
+}
+
+.body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  line-height: 1.4;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  line-height: 1.6;
+}
+
+.release {
+  display: grid;
+  gap: 8px;
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: square;
+}
+
+.list li::marker {
+  color: var(--brand-700);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .dialog {
+    animation: none;
+  }
+}
+
+.icon {
+  image-rendering: pixelated;
+}

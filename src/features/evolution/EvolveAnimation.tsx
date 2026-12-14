@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/primitives';
+import { SparkleBurst } from '@/components/ui/SparkleBurst';
 import { artworkUrl, spriteUrl } from '@/features/pokemon/spriteUrls';
 import { useSkin } from '@/theme/useSkin';
 import { flickerKeyframes, flickerTimes } from './flicker';
@@ -17,17 +18,6 @@ const PIXEL = { total: 4800, final: 4600, flickerFrom: 1100, flickerTo: 4100 };
 const SOFT = { final: 3700 };
 /** Reduced motion: a plain crossfade. */
 const CALM_FINAL = 900;
-
-/** Sparkles thrown out at the end, as [dx, dy] in px. */
-const SPARKLES: readonly [number, number][] = [
-  [-96, -60],
-  [0, -112],
-  [96, -60],
-  [-110, 30],
-  [110, 30],
-  [-56, 96],
-  [56, 96],
-];
 
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -116,13 +106,9 @@ export function EvolveAnimation({ from, to, fromName, toName, onDone }: Props) {
             {image(to, styles.toImg)}
           </span>
         </span>
-        {SPARKLES.map(([dx, dy], i) => (
-          <span
-            key={i}
-            className={styles.sparkle}
-            style={{ '--dx': `${dx}px`, '--dy': `${dy}px`, '--i': i } as CSSProperties}
-          />
-        ))}
+        {!calm && (
+          <SparkleBurst pixel={pixel} delay={pixel ? 4400 : 3100} className={styles.burst} />
+        )}
       </div>
       <span className={styles.flash} aria-hidden="true" />
 

@@ -213,56 +213,11 @@
   }
 }
 
-/* ---------- Sparkles ---------- */
+/* ---------- Sparkles (components/ui/SparkleBurst) ---------- */
 
-.sparkle {
-  position: absolute;
+.burst {
   left: 50%;
   top: 140px;
-  width: 16px;
-  height: 16px;
-  margin: -8px 0 0 -8px;
-  background: var(--highlight-200, #ffe680);
-  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  opacity: 0;
-  animation: sparkle 900ms ease-out calc(3100ms + var(--i) * 40ms) forwards;
-}
-
-.pixel .sparkle {
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  background: #fff6c8;
-  clip-path: polygon(
-    33% 0,
-    67% 0,
-    67% 33%,
-    100% 33%,
-    100% 67%,
-    67% 67%,
-    67% 100%,
-    33% 100%,
-    33% 67%,
-    0 67%,
-    0 33%,
-    33% 33%
-  );
-  animation-delay: calc(4400ms + var(--i) * 40ms);
-  animation-timing-function: steps(5, jump-none);
-}
-
-@keyframes sparkle {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0) scale(0.4);
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--dx), var(--dy)) scale(1);
-  }
 }
 
 /* ---------- Message and buttons ---------- */
@@ -326,8 +281,7 @@
   }
 
   .flash,
-  .halo,
-  .sparkle {
+  .halo {
     display: none;
   }
 

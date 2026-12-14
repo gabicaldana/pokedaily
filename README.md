@@ -25,6 +25,7 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 - Publicado no GitHub Pages pelo workflow `.github/workflows/deploy.yml` a cada push na `main` (roda typecheck, lint e testes antes).
 - Service worker (vite-plugin-pwa/Workbox): app pré-carregado para uso offline; dados da PokéAPI em _stale-while-revalidate_ e sprites/artes em _cache-first_.
 - Quando sai uma versão nova, o app mostra um aviso com o botão **Atualizar**.
+- Na primeira abertura depois de uma atualização, a janela **Oba! Nova atualização!** mostra as novidades uma vez (quem acabou de instalar não vê). Em Ajustes > Sobre, **Ver novidades** mostra todas. As novidades ficam em [`src/features/news/changelog.ts`](src/features/news/changelog.ts): cada versão publicada ganha uma entrada e sobe o `version` do `package.json` para o mesmo número (um teste confere).
 - Os dados (Pokémon do dia, histórico) ficam no aparelho, então cada dispositivo tem a própria sequência.
 
 ## Ajustes

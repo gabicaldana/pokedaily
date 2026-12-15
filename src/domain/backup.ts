@@ -1,4 +1,5 @@
 import { isDateKey } from '@/lib/date';
+import { sortPurchases } from './coins';
 import { NO_COMPANION } from './companion';
 import type {
   CollectionEntry,
@@ -6,6 +7,7 @@ import type {
   EvolutionEvent,
   Gender,
   HistoryEntry,
+  Purchase,
 } from './models';
 
 /** Everything the app keeps about one user (the skin lives apart, in localStorage). */
@@ -16,6 +18,8 @@ export interface UserData {
   companion: CompanionState;
   /** Evolutions done, in the order they were made (the bag and the draw depend on it). */
   evolutions: EvolutionEvent[];
+  /** Shop purchases; the coin balance is computed from them and the history. */
+  purchases: Purchase[];
 }
 
 /** File written by "Salvar cópia". */
@@ -29,10 +33,11 @@ export interface BackupFile extends UserData {
 export const BACKUP_FORMAT = 'pokedaily-backup';
 /**
  * 2: captures keep their gender and the item that came with them; the companion and its
- * bond days. 3: the evolutions done. Versions 1 (no companion) and 2 still load, with no
- * evolutions.
+ * bond days. 3: the evolutions done. 4: the shop purchases. Older versions still load,
+ * with what they lack left empty (no companion in 1, no evolutions before 3, no purchases
+ * before 4).
  */
-export const BACKUP_VERSION = 3;
+export const BACKUP_VERSION = 4;
 
 /** A file that can't be restored; `message` is shown to the user as is. */
 export class BackupError extends Error {
@@ -49,6 +54,7 @@ export function createBackup(data: UserData, skin?: string, now = new Date()): B
     collection: data.collection,
     companion: data.companion,
     evolutions: data.evolutions,
+    purchases: sortPurchases(data.purchases),
     ...(skin ? { skin } : {}),
   };
 }
@@ -167,6 +173,30 @@ function parseEvolutions(v: unknown): EvolutionEvent[] {
   return v.map(parseEvolution);
 }
 
+const isPrice = (v: unknown): v is number =>
+  typeof v === 'number' && Number.isInteger(v) && v > 0 && v <= 10_000;
+
+function parsePurchase(v: unknown): Purchase {
+  if (
+    !isObject(v) ||
+    typeof v.dateKey !== 'string' ||
+    !isDateKey(v.dateKey) ||
+    !isTimestamp(v.at) ||
+    !isSlug(v.item) ||
+    !isPrice(v.price)
+  ) {
+    throw new BackupError('As compras desta cópia estão danificadas.');
+  }
+  return { dateKey: v.dateKey, at: v.at, item: v.item, price: v.price };
+}
+
+/** Purchases of a backup, oldest first; absent before version 4. */
+function parsePurchases(v: unknown): Purchase[] {
+  if (v === undefined) return [];
+  if (!Array.isArray(v)) throw new BackupError('As compras desta cópia estão danificadas.');
+  return sortPurchases(v.map(parsePurchase));
+}
+
 /**
  * Parses the text of a backup file, checking every field; throws BackupError. Whether the
  * parts agree with each other is checked afterwards by reviewBackup (domain/backupReview).
@@ -215,6 +245,7 @@ export function parseBackup(text: string): BackupFile {
     collection,
     companion: parseCompanion(raw.companion),
     evolutions: parseEvolutions(raw.evolutions),
+    purchases: parsePurchases(raw.purchases),
     ...(typeof raw.skin === 'string' ? { skin: raw.skin } : {}),
   };
 }

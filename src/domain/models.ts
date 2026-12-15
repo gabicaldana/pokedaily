@@ -93,6 +93,20 @@ export interface EvolutionEvent {
   item?: string;
 }
 
+/**
+ * One item bought in the shop (see domain/coins and domain/shop). The coin balance is
+ * never stored: it is the coins earned (from the history) minus these prices.
+ */
+export interface Purchase {
+  /** Local date of the purchase, YYYY-MM-DD. */
+  dateKey: string;
+  /** ISO timestamp; also tells purchases of the same day apart. */
+  at: string;
+  item: string;
+  /** Coins paid, frozen at purchase time (later price changes don't touch old balances). */
+  price: number;
+}
+
 export type StatName = 'hp' | 'attack' | 'defense' | 'special-attack' | 'special-defense' | 'speed';
 
 export interface Pokemon {

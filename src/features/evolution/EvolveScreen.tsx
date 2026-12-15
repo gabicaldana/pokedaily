@@ -13,6 +13,7 @@ import {
   useCollection,
   useDiscovered,
   useEvolutions,
+  usePurchases,
   useHistory,
 } from '@/features/collection/queries';
 import { BondMeter, RequirementTags } from '@/features/companion/EvolutionRequirements';
@@ -36,6 +37,7 @@ export function EvolveScreen({ pokemonId }: { pokemonId: number }) {
   const history = useHistory().data;
   const collection = useCollection().data;
   const evolutions = useEvolutions().data;
+  const purchases = usePurchases().data;
   const companion = useCompanionState().data;
   const discovered = useDiscovered().data;
   const hour = useHour();
@@ -61,7 +63,7 @@ export function EvolveScreen({ pokemonId }: { pokemonId: number }) {
     );
   }
 
-  if (!history || !collection || !evolutions || !companion || !discovered) {
+  if (!history || !collection || !evolutions || !purchases || !companion || !discovered) {
     return (
       <div className={styles.stack} aria-busy="true">
         <Skeleton width="100%" height={100} />
@@ -84,7 +86,15 @@ export function EvolveScreen({ pokemonId }: { pokemonId: number }) {
     );
   }
 
-  const ctx = evolutionContext(entry, history, collection, getIndexEntry, hour, evolutions);
+  const ctx = evolutionContext(
+    entry,
+    history,
+    collection,
+    getIndexEntry,
+    hour,
+    evolutions,
+    purchases,
+  );
   const options = evolveOptions(pokemonId, ctx, collection);
   const known = new Set(discovered.map((d) => d.pokemonId));
   const label = (id: number) => (known.has(id) ? speciesName(id) : '???');

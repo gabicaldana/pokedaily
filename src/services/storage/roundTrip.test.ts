@@ -4,12 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { createBackup, parseBackup, type UserData } from '@/domain/backup';
 import { reviewBackup } from '@/domain/backupReview';
 import { bagFrom } from '@/domain/bag';
+import { coinBalance } from '@/domain/coins';
 import { discoveredEntries } from '@/domain/collection';
 import { activeCompanion } from '@/domain/companion';
 import { excludedFromDraw } from '@/domain/drawPool';
 import { createIdbStorage } from './idbStorage';
 import { createMemoryStorage } from './memoryStorage';
-import type { AppStorage } from './storage';
+import { PurchaseConflict, type AppStorage } from './storage';
 
 const TODAY = '2026-12-10';
 
@@ -21,7 +22,7 @@ const met = (dateKey: string, pokemonId: number, item?: string | null) => ({
   ...(item !== undefined ? { item } : {}),
 });
 
-/** A v3 user: items, a companion with bond days, an evolution and a late reveal. */
+/** A v4 user: items, a companion with bond days, an evolution and a late reveal. */
 const user: UserData = {
   userId: 'misty',
   history: [
@@ -72,6 +73,7 @@ const user: UserData = {
   },
   companion: { pokemonId: 7, lastBondDay: '2026-12-04' },
   evolutions: [{ dateKey: '2026-12-03', from: 133, to: 134, item: 'water-stone' }],
+  purchases: [],
 };
 
 async function readAll(storage: AppStorage): Promise<UserData> {
@@ -81,12 +83,14 @@ async function readAll(storage: AppStorage): Promise<UserData> {
     collection: await storage.getCollection(),
     companion: await storage.getCompanion(),
     evolutions: await storage.getEvolutions(),
+    purchases: await storage.getPurchases(),
   };
 }
 
 /** What the screens show, computed from the data: must not change across a round trip. */
 const derived = (d: UserData) => ({
-  bag: bagFrom(d.history, d.evolutions),
+  bag: bagFrom(d.history, d.evolutions, d.purchases),
+  coins: coinBalance(d.history, d.purchases),
   draw: [...excludedFromDraw(d.history, d.evolutions, TODAY)].sort((a, b) => a - b),
   discovered: discoveredEntries(d.history, d.collection, d.evolutions)
     .map((e) => e.pokemonId)
@@ -105,7 +109,7 @@ const storages: [string, () => AppStorage][] = [
   ['IndexedDB', () => createIdbStorage(createStore(`pokedaily-test-${++stores}`, 'kv'))],
 ];
 
-describe.each(storages)('backup v3 round trip (%s)', (_name, create) => {
+describe.each(storages)('backup v4 round trip (%s)', (_name, create) => {
   it('saves, wipes and restores everything, and the screens show the same', async () => {
     const storage = create();
     await storage.replaceAll(user);
@@ -121,7 +125,7 @@ describe.each(storages)('backup v3 round trip (%s)', (_name, create) => {
     expect(wiped.userId).not.toBe('misty');
 
     const file = parseBackup(text);
-    expect(file.version).toBe(3);
+    expect(file.version).toBe(4);
     expect(file.skin).toBe('pastel');
     const { data, fixes } = reviewBackup(file, TODAY);
     expect(fixes).toEqual([]);
@@ -132,6 +136,7 @@ describe.each(storages)('backup v3 round trip (%s)', (_name, create) => {
     expect(derived(after)).toEqual(derived(user));
     expect(derived(after)).toEqual({
       bag: { 'water-stone': 1 },
+      coins: 3,
       draw: [4, 7, 134],
       discovered: [4, 7, 133, 134],
       companion: 7,
@@ -154,6 +159,59 @@ describe.each(storages)('backup v3 round trip (%s)', (_name, create) => {
     expect(after.collection[133]?.captured).toBe(false);
     expect(after.companion).toEqual({ pokemonId: null, lastBondDay: '2026-12-04' });
     expect(reviewBackup(after, TODAY).fixes).toEqual([]);
+  });
+});
+
+describe.each(storages)('purchases (%s)', (_name, create) => {
+  /** Ten days revealed on time: ten coins. */
+  const saver: UserData = {
+    ...user,
+    history: Array.from({ length: 10 }, (_, i) => met(`2026-11-${String(i + 20)}`, i + 10, null)),
+    collection: {},
+    companion: { pokemonId: null, lastBondDay: null },
+    evolutions: [],
+  };
+  const stone = {
+    dateKey: '2026-11-29',
+    at: '2026-11-29T13:00:00.000Z',
+    item: 'fire-stone',
+    price: 10,
+  };
+
+  it('spends coins atomically and refuses what cannot be paid', async () => {
+    const storage = create();
+    await storage.replaceAll(saver);
+    await storage.savePurchase(stone);
+    expect(await storage.getPurchases()).toEqual([stone]);
+    await expect(
+      storage.savePurchase({ ...stone, at: '2026-11-29T13:01:00.000Z' }),
+    ).rejects.toBeInstanceOf(PurchaseConflict);
+    const both = await Promise.allSettled([
+      storage.savePurchase({ ...stone, at: '2026-11-29T14:00:00.000Z' }),
+      storage.savePurchase({ ...stone, at: '2026-11-29T14:00:01.000Z' }),
+    ]);
+    expect(both.every((r) => r.status === 'rejected')).toBe(true);
+    expect(await storage.getPurchases()).toEqual([stone]);
+  });
+
+  it('go into the backup, come back on restore and are wiped by "Apagar tudo"', async () => {
+    const storage = create();
+    await storage.replaceAll(saver);
+    await storage.savePurchase(stone);
+    const before = await readAll(storage);
+    expect(coinBalance(before.history, before.purchases)).toBe(0);
+    expect(bagFrom(before.history, before.evolutions, before.purchases)).toEqual({
+      'fire-stone': 1,
+    });
+
+    const text = JSON.stringify(createBackup(before));
+    await storage.clearAll();
+    expect(await storage.getPurchases()).toEqual([]);
+
+    const { data, fixes } = reviewBackup(parseBackup(text), TODAY);
+    expect(fixes).toEqual([]);
+    await storage.replaceAll(data);
+    expect(await storage.getPurchases()).toEqual([stone]);
   });
 });
 

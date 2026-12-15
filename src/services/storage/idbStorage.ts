@@ -15,9 +15,10 @@ import type {
   CompanionState,
   EvolutionEvent,
   HistoryEntry,
+  Purchase,
 } from '@/domain/models';
 import { createMemoryStorage } from './memoryStorage';
-import { checkEvolution, type AppStorage, type PushDevice } from './storage';
+import { checkEvolution, checkPurchase, type AppStorage, type PushDevice } from './storage';
 
 const KEYS = {
   userId: 'userId',
@@ -25,6 +26,7 @@ const KEYS = {
   collection: 'collection',
   companion: 'companion',
   evolutions: 'evolutions',
+  purchases: 'purchases',
   push: 'push',
 } as const;
 
@@ -132,6 +134,33 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
       });
     },
 
+    async getPurchases() {
+      return (await get<Purchase[]>(KEYS.purchases, store)) ?? [];
+    },
+
+    async savePurchase(purchase) {
+      // Same idea as saveEvolution: the balance is checked and the purchase written in one
+      // readwrite transaction, so two quick taps can't spend the same coins twice.
+      await store('readwrite', (kv) => {
+        const historyReq = kv.get(KEYS.history) as IDBRequest<HistoryEntry[] | undefined>;
+        const purchasesReq = kv.get(KEYS.purchases) as IDBRequest<Purchase[] | undefined>;
+        return new Promise<void>((resolve, reject) => {
+          purchasesReq.onsuccess = () => {
+            try {
+              const purchases = purchasesReq.result ?? [];
+              checkPurchase(historyReq.result ?? [], purchases, purchase);
+              kv.put([...purchases, purchase], KEYS.purchases);
+              resolve(promisifyRequest(kv.transaction));
+            } catch (err) {
+              kv.transaction.abort();
+              reject(err);
+            }
+          };
+          purchasesReq.onerror = () => reject(purchasesReq.error);
+        });
+      });
+    },
+
     async getPushDevice() {
       return (await get<PushDevice>(KEYS.push, store)) ?? null;
     },
@@ -150,6 +179,7 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
           [KEYS.collection, data.collection],
           [KEYS.companion, data.companion],
           [KEYS.evolutions, data.evolutions],
+          [KEYS.purchases, data.purchases],
         ],
         store,
       );

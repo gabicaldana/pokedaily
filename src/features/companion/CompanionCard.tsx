@@ -12,6 +12,7 @@ import {
   useCollection,
   useDiscovered,
   useEvolutions,
+  usePurchases,
   useHistory,
 } from '@/features/collection/queries';
 import { useHour } from '@/features/evolution/queries';
@@ -124,11 +125,20 @@ function EvolutionProgress({ entry, name }: { entry: CollectionEntry; name: stri
   const history = useHistory().data;
   const collection = useCollection().data;
   const evolutions = useEvolutions().data;
+  const purchases = usePurchases().data;
   const discovered = useDiscovered().data;
   const hour = useHour();
-  if (!history || !collection || !evolutions || !discovered) return null;
+  if (!history || !collection || !evolutions || !purchases || !discovered) return null;
 
-  const ctx = evolutionContext(entry, history, collection, getIndexEntry, hour, evolutions);
+  const ctx = evolutionContext(
+    entry,
+    history,
+    collection,
+    getIndexEntry,
+    hour,
+    evolutions,
+    purchases,
+  );
   const options = evolveOptions(entry.pokemonId, ctx, collection);
   const known = new Set(discovered.map((d) => d.pokemonId));
   // Species not discovered yet stay secret, as in the Pokédex.

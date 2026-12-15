@@ -33,8 +33,8 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 
 - **Notificações:** ativa os avisos neste aparelho, com um interruptor para cada aviso (meia-noite e 8h). Explica quando não dá: iPhone/iPad sem o app instalado na tela de início, permissão negada ou navegador sem suporte.
 - **Visual do app:** Pixel art (padrão) ou Clássico. Cada componente tem as duas versões (`X.pixel.module.css` e `X.pastel.module.css`).
-- **Seus dados:** salvar uma cópia (arquivo JSON com ID, histórico, Pokédex, companheiro, evoluções e visual; no celular abre o menu de compartilhar), restaurar uma cópia (substitui os dados do aparelho, com confirmação) e apagar tudo (gera um ID novo, então o sorteio recomeça, e desativa as notificações). A inscrição de notificações não entra na cópia, e restaurar uma cópia não a desfaz. Formato e validação em [`src/domain/backup.ts`](src/domain/backup.ts).
-  - Arquivo danificado é recusado. Uma cópia bem formada mas incoerente (data depois de hoje, item ou evolução que não existem, item gasto antes de chegar à mochila, forma anterior capturada sem ter reaparecido, companheiro não capturado) é corrigida, e a confirmação lista cada correção antes de restaurar ([`src/domain/backupReview.ts`](src/domain/backupReview.ts)). Pokémon evoluído que foi solto depois, ou forma anterior capturada de novo depois de reaparecer, não são incoerências.
+- **Seus dados:** salvar uma cópia (arquivo JSON com ID, histórico, Pokédex, companheiro, evoluções, compras da loja e visual; no celular abre o menu de compartilhar), restaurar uma cópia (substitui os dados do aparelho, com confirmação) e apagar tudo (gera um ID novo, então o sorteio recomeça, e desativa as notificações). A inscrição de notificações não entra na cópia, e restaurar uma cópia não a desfaz. Formato e validação em [`src/domain/backup.ts`](src/domain/backup.ts).
+  - Arquivo danificado é recusado. Uma cópia bem formada mas incoerente (data depois de hoje, item ou evolução que não existem, item gasto antes de chegar à mochila, compra de item que a loja não vende ou que custou mais moedas do que havia até aquele dia, forma anterior capturada sem ter reaparecido, companheiro não capturado) é corrigida, e a confirmação lista cada correção antes de restaurar ([`src/domain/backupReview.ts`](src/domain/backupReview.ts)). Pokémon evoluído que foi solto depois, ou forma anterior capturada de novo depois de reaparecer, não são incoerências.
 - **Arquivos para usar sem internet:** mostra quantas imagens e respostas da PokéAPI estão no cache do service worker e permite liberar esse espaço (o app em si continua pré-carregado).
 
 ## Como funciona o Pokémon do dia
@@ -53,7 +53,14 @@ Código: [`src/features/daily/`](src/features/daily/).
 - Os requisitos oficiais viram dias de convivência, itens da mochila (que caem ao capturar), horário do aparelho, gênero e espécies capturadas ([`src/domain/evolutionRules.ts`](src/domain/evolutionRules.ts)).
 - Qualquer Pokémon capturado que cumpra os requisitos evolui na tela `/pokemon/:id/evoluir`. A espécie nova fica capturada; a anterior continua na Pokédex e só pode ser capturada de novo depois de reaparecer como Pokémon do dia.
 - Cada evolução é gravada como um registro (`EvolutionEvent`) numa única transação.
-- **Mochila** (`/mochila`, no menu de baixo): os itens de evolução que você tem, quantos, e quais Pokémon capturados podem usar cada um, com link para a tela Evoluir. Nada é gravado: a mochila é calculada do histórico menos os itens gastos ([`src/domain/bagContents.ts`](src/domain/bagContents.ts)).
+- **Mochila** (`/mochila`, no menu de baixo): os itens de evolução que você tem, quantos, e quais Pokémon capturados podem usar cada um, com link para a tela Evoluir. No topo, o saldo de moedas e o botão **Loja**. Nada é gravado: a mochila é calculada do histórico mais as compras, menos os itens gastos ([`src/domain/bagContents.ts`](src/domain/bagContents.ts)).
+
+## Moedas e loja
+
+- Cada dia em que o Pokémon do dia é revelado no próprio dia vale 1 moeda; revelar depois, pelo Histórico, não vale. Os dias revelados antes da versão 0.11.0 também contam. Hoje mostra "+1 moeda" e o saldo depois da revelação.
+- O saldo não é gravado: são as moedas ganhas (tiradas do histórico) menos as compras ([`src/domain/coins.ts`](src/domain/coins.ts)).
+- **Loja** (`/mochila/loja`): os itens de evolução que podem cair nas capturas, em Pedras (10 moedas) e Outros itens (20 moedas), com a linha "Útil para" quando algum Pokémon capturado pode usar o item ([`src/domain/shop.ts`](src/domain/shop.ts)). Comprar pede confirmação.
+- Cada compra é gravada (`Purchase`: dia, hora, item e o preço pago) numa transação que confere o saldo, então dois toques não compram duas vezes.
 
 ## Notificações
 
@@ -82,7 +89,7 @@ Os dois usam a mesma tag, então o das 8h substitui o da meia-noite. Tocar no av
 src/
   app/          providers, rotas, layout
   pages/        páginas (finas)
-  features/     daily, pokemon, collection, companion, evolution, bag, history, settings, pwa, notifications
+  features/     daily, pokemon, collection, companion, evolution, bag, shop, history, settings, pwa, notifications
   sw/           service worker (cache offline e notificações)
   components/ui primitivos visuais
   services/     pokeapi (cliente tipado + mappers), storage (IndexedDB)

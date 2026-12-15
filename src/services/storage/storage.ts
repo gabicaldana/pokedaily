@@ -1,9 +1,11 @@
 import type { UserData } from '@/domain/backup';
+import { coinBalance } from '@/domain/coins';
 import type {
   CollectionEntry,
   CompanionState,
   EvolutionEvent,
   HistoryEntry,
+  Purchase,
 } from '@/domain/models';
 
 /** Everything one evolution writes (see domain/evolve). */
@@ -26,6 +28,22 @@ export interface PushDevice {
   secret: string;
   notifyMidnight: boolean;
   notifyMorning: boolean;
+}
+
+/** Not enough coins for this purchase (a second tap, another tab): nothing was written. */
+export class PurchaseConflict extends Error {
+  override name = 'PurchaseConflict';
+}
+
+/** Throws PurchaseConflict unless the balance still pays for `purchase`. */
+export function checkPurchase(
+  history: readonly HistoryEntry[],
+  purchases: readonly Purchase[],
+  purchase: Purchase,
+): void {
+  if (coinBalance(history, purchases) < purchase.price) {
+    throw new PurchaseConflict('Moedas insuficientes para esta compra.');
+  }
 }
 
 /** The data changed under an evolution (a second tap, another tab): nothing was written. */
@@ -55,6 +73,13 @@ export interface AppStorage {
    * captured or the new species already is.
    */
   saveEvolution(change: EvolutionChange): Promise<void>;
+  /** Shop purchases, in the order they were made. */
+  getPurchases(): Promise<Purchase[]>;
+  /**
+   * Records a purchase, checking the balance against what is stored in the same write.
+   * Throws PurchaseConflict, writing nothing, if the coins no longer pay for it.
+   */
+  savePurchase(purchase: Purchase): Promise<void>;
   getPushDevice(): Promise<PushDevice | null>;
   /** Saves the push registration, or deletes it with null. */
   savePushDevice(device: PushDevice | null): Promise<void>;

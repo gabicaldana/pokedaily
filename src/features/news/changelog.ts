@@ -16,6 +16,14 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '0.11.0',
+    date: '2026-12-15',
+    items: [
+      'Novo: moedas! Cada Pokémon do dia revelado no próprio dia vale 1 moeda, e os dias que você já revelou também contam.',
+      'A Mochila ganhou uma Loja: troque moedas por pedras (10 moedas) e outros itens de evolução (20 moedas).',
+    ],
+  },
+  {
     version: '0.10.0',
     date: '2026-12-15',
     items: [

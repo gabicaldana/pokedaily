@@ -4,8 +4,9 @@ import type {
   CompanionState,
   EvolutionEvent,
   HistoryEntry,
+  Purchase,
 } from '@/domain/models';
-import { checkEvolution, type AppStorage, type PushDevice } from './storage';
+import { checkEvolution, checkPurchase, type AppStorage, type PushDevice } from './storage';
 
 /** In-memory AppStorage — used in tests and as a fallback when IndexedDB is unavailable. */
 export function createMemoryStorage(
@@ -17,6 +18,7 @@ export function createMemoryStorage(
   let collection: Record<number, CollectionEntry> = {};
   let companion: CompanionState = NO_COMPANION;
   let evolutions: EvolutionEvent[] = [];
+  let purchases: Purchase[] = [];
   let push: PushDevice | null = null;
   const sortedHistory = () => [...history].sort((a, b) => b.dateKey.localeCompare(a.dateKey));
   return {
@@ -45,6 +47,11 @@ export function createMemoryStorage(
       evolutions = [...evolutions, change.event];
       if (change.companion) companion = { ...change.companion };
     },
+    getPurchases: async () => [...purchases],
+    savePurchase: async (purchase) => {
+      checkPurchase(history, purchases, purchase);
+      purchases = [...purchases, { ...purchase }];
+    },
     getPushDevice: async () => (push ? { ...push } : null),
     savePushDevice: async (device) => {
       push = device ? { ...device } : null;
@@ -55,6 +62,7 @@ export function createMemoryStorage(
       collection = { ...data.collection };
       companion = { ...data.companion };
       evolutions = [...data.evolutions];
+      purchases = [...data.purchases];
     },
     clearAll: async () => {
       id = null;
@@ -62,6 +70,7 @@ export function createMemoryStorage(
       collection = {};
       companion = NO_COMPANION;
       evolutions = [];
+      purchases = [];
       push = null;
     },
   };

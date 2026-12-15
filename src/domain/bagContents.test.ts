@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bagEntries } from './bagContents';
+import { bagEntries, itemUsers } from './bagContents';
 import type { EvolutionContext } from './evolutionRules';
 import type { CollectionEntry } from './models';
 
@@ -62,5 +62,19 @@ describe('bagEntries', () => {
 
     const [, thunder] = bagEntries(ctx(bag), dex(caught(25), caught(133)));
     expect(thunder!.users.map((u) => u.pokemonId)).toEqual([25, 133]);
+  });
+});
+
+describe('itemUsers', () => {
+  it('lists who could use an item that is not in the bag (for the shop)', () => {
+    const users = itemUsers(ctx({}), dex(caught(133), caught(440, { bondDays: 3 })));
+    expect(users.get('water-stone')).toEqual([{ pokemonId: 133, to: 134, ready: true }]);
+    expect(users.get('oval-stone')).toEqual([{ pokemonId: 440, to: 113, ready: true }]);
+    expect(users.get('moon-stone')).toBeUndefined();
+  });
+
+  it('still checks the other conditions', () => {
+    const users = itemUsers(ctx({}, 22), dex(caught(440, { bondDays: 3 })));
+    expect(users.get('oval-stone')).toEqual([{ pokemonId: 440, to: 113, ready: false }]);
   });
 });

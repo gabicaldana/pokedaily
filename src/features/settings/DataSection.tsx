@@ -15,6 +15,7 @@ import {
   useDiscovered,
   useEvolutions,
   useHistory,
+  usePurchases,
 } from '@/features/collection/queries';
 import { useCompanionState } from '@/features/companion/queries';
 import { useTodayKey } from '@/features/daily/useDailyPokemon';
@@ -55,6 +56,7 @@ export function DataSection() {
   const collection = useCollection();
   const companion = useCompanionState();
   const evolutions = useEvolutions();
+  const purchases = usePurchases();
   const discovered = useDiscovered();
   const userId = useUserId();
   const terms = useTerms();
@@ -64,14 +66,27 @@ export function DataSection() {
   const [pending, setPending] = useState<Pending>(null);
   const [notice, setNotice] = useState<Notice>(null);
 
-  const ready = history.data && collection.data && companion.data && evolutions.data && userId.data;
+  const ready =
+    history.data &&
+    collection.data &&
+    companion.data &&
+    evolutions.data &&
+    purchases.data &&
+    userId.data;
   const days = history.data?.length ?? 0;
   const found = discovered.data?.length ?? 0;
   const captured = discovered.data?.filter((e) => e.captured).length ?? 0;
 
   // Built synchronously from cached data: the share sheet only opens inside the tap.
   const handleSave = async () => {
-    if (!history.data || !collection.data || !companion.data || !evolutions.data || !userId.data)
+    if (
+      !history.data ||
+      !collection.data ||
+      !companion.data ||
+      !evolutions.data ||
+      !purchases.data ||
+      !userId.data
+    )
       return;
     const backup = createBackup(
       {
@@ -80,6 +95,7 @@ export function DataSection() {
         collection: collection.data,
         companion: companion.data,
         evolutions: evolutions.data,
+        purchases: purchases.data,
       },
       skin,
     );

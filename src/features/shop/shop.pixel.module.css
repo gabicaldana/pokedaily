@@ -1,0 +1,239 @@
+/* Coins and shop, pixel skin: a wallet tag, framed shelf rows and an RPG dialogue box. */
+
+.page {
+  display: grid;
+  gap: 16px;
+}
+
+.action {
+  margin-top: 16px;
+}
+
+/* Wallet: on the Bag screen it sits above the list, in the shop it is part of the grid. */
+.wallet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page > .wallet {
+  margin-bottom: 0;
+}
+
+.balance {
+  composes: outline from '../../styles/pixel.module.css';
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 6px;
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.balanceText {
+  font-size: 1.15rem;
+}
+
+.balanceNumber {
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+}
+
+.shopLink {
+  gap: 6px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.hint a {
+  color: var(--brand-700);
+  font-weight: 700;
+}
+
+.bought {
+  composes: screen from '../../styles/pixel.module.css';
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: var(--px);
+  padding: 8px 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.section {
+  display: grid;
+  gap: 10px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: normal;
+  color: var(--text-muted);
+}
+
+.shelf {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  composes: frame from '../../styles/pixel.module.css';
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.spriteBox {
+  composes: screen from '../../styles/pixel.module.css';
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: var(--px);
+}
+
+.sprite {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.15rem;
+  overflow-wrap: break-word;
+}
+
+.users,
+.held {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  overflow-wrap: break-word;
+}
+
+.buy {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--ink);
+}
+
+.missing {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Phones: the price and the button go under the name, which keeps the whole width. */
+@media (max-width: 399px) {
+  .item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .buy {
+    grid-column: 1 / -1;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+}
+
+/* "+1 moeda" on Today. */
+.gain {
+  composes: outline from '../../styles/pixel.module.css';
+  display: inline-flex;
+  justify-self: center;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 12px 2px 4px;
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.gainText {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+}
+
+.gainBalance {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* Confirmation dialog. */
+.confirm {
+  composes: dialog from '../../styles/pixel.module.css';
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: none;
+  color: var(--ink);
+}
+
+.confirm::backdrop {
+  background: rgb(29 43 34 / 0.55);
+}
+
+.confirmBody {
+  display: grid;
+  gap: 12px;
+  padding: 18px 16px;
+}
+
+.confirmTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.confirmText {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger-ink);
+  font-weight: 700;
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}

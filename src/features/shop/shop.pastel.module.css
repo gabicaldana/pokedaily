@@ -1,0 +1,242 @@
+/* Coins and shop, Classic skin: a soft pill for the wallet, rounded shelf cards. */
+
+.page {
+  display: grid;
+  gap: 14px;
+}
+
+.action {
+  margin-top: 16px;
+}
+
+.wallet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.page > .wallet {
+  margin-bottom: 0;
+}
+
+.balance {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 16px 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--highlight-100);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.balanceText {
+  font-weight: 600;
+}
+
+.balanceNumber {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.shopLink {
+  gap: 6px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.hint a {
+  color: var(--primary-strong);
+  font-weight: 800;
+}
+
+.bought {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--brand-100);
+  color: var(--primary-strong);
+  font-weight: 800;
+}
+
+.section {
+  display: grid;
+  gap: 10px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.shelf {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.spriteBox {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--brand-50);
+}
+
+.sprite {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.users,
+.held {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  overflow-wrap: break-word;
+}
+
+.buy {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+}
+
+.missing {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 399px) {
+  .item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .buy {
+    grid-column: 1 / -1;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+}
+
+.gain {
+  display: inline-flex;
+  justify-self: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 14px 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--highlight-100);
+  color: var(--text);
+}
+
+.gainText {
+  font-weight: 800;
+}
+
+.gainBalance {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.confirm {
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.confirm::backdrop {
+  background: rgb(34 54 42 / 0.4);
+}
+
+.confirmBody {
+  display: grid;
+  gap: 12px;
+  padding: 20px 18px;
+}
+
+.confirmTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.confirmText {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger-ink);
+  font-weight: 700;
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}

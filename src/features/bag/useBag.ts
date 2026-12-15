@@ -2,7 +2,12 @@ import { useMemo } from 'react';
 import { bagEntries, type BagEntry } from '@/domain/bagContents';
 import { evolutionContext } from '@/domain/companion';
 import { getIndexEntry } from '@/domain/speciesIndex';
-import { useCollection, useEvolutions, useHistory } from '@/features/collection/queries';
+import {
+  useCollection,
+  useEvolutions,
+  useHistory,
+  usePurchases,
+} from '@/features/collection/queries';
 import { useHour } from '@/features/evolution/queries';
 
 /** Stand-in entry: bond days and gender are taken from each Pokémon by bagEntries. */
@@ -16,10 +21,11 @@ export function useBag(): { entries?: BagEntry[]; isError: boolean } {
   const history = useHistory();
   const collection = useCollection();
   const evolutions = useEvolutions();
+  const purchases = usePurchases();
   const hour = useHour();
 
   const entries = useMemo(() => {
-    if (!history.data || !collection.data || !evolutions.data) return undefined;
+    if (!history.data || !collection.data || !evolutions.data || !purchases.data) return undefined;
     const ctx = evolutionContext(
       NOBODY,
       history.data,
@@ -27,9 +33,13 @@ export function useBag(): { entries?: BagEntry[]; isError: boolean } {
       getIndexEntry,
       hour,
       evolutions.data,
+      purchases.data,
     );
     return bagEntries(ctx, collection.data);
-  }, [history.data, collection.data, evolutions.data, hour]);
+  }, [history.data, collection.data, evolutions.data, purchases.data, hour]);
 
-  return { entries, isError: history.isError || collection.isError || evolutions.isError };
+  return {
+    entries,
+    isError: history.isError || collection.isError || evolutions.isError || purchases.isError,
+  };
 }

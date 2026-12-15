@@ -13,6 +13,7 @@ import type {
   CompanionState,
   EvolutionEvent,
   HistoryEntry,
+  Purchase,
   SpeciesIndexEntry,
 } from './models';
 
@@ -62,6 +63,7 @@ export function evolutionContext(
   lookup: (id: number) => Pick<SpeciesIndexEntry, 'types'> | undefined,
   hour: number,
   evolutions: readonly EvolutionEvent[] = [],
+  purchases: readonly Purchase[] = [],
 ): EvolutionContext {
   const owned = new Set<number>();
   const ownedTypes = new Set<string>();
@@ -72,7 +74,7 @@ export function evolutionContext(
   }
   return {
     bondDays: entry.bondDays ?? 0,
-    bag: bagFrom(history, evolutions),
+    bag: bagFrom(history, evolutions, purchases),
     gender: entry.gender,
     hour,
     owned,

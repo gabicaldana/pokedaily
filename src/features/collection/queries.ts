@@ -14,6 +14,7 @@ export const collectionKeys = {
   history: ['history'] as const,
   collection: ['collection'] as const,
   evolutions: ['evolutions'] as const,
+  purchases: ['purchases'] as const,
 };
 
 async function readHistory() {
@@ -69,6 +70,15 @@ export function useEvolutions() {
   return useQuery({
     queryKey: collectionKeys.evolutions,
     queryFn: () => getStorage().getEvolutions(),
+    staleTime: Infinity,
+  });
+}
+
+/** Shop purchases, in the order they were made (the bag and the coins depend on them). */
+export function usePurchases() {
+  return useQuery({
+    queryKey: collectionKeys.purchases,
+    queryFn: () => getStorage().getPurchases(),
     staleTime: Infinity,
   });
 }

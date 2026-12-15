@@ -17,6 +17,7 @@ import {
   useCollection,
   useDiscovered,
   useEvolutions,
+  usePurchases,
   useHistory,
   useUpdateCollectionEntry,
 } from './queries';
@@ -137,10 +138,19 @@ function EvolveAction({ entry }: { entry: CollectionEntry }) {
   const history = useHistory().data;
   const collection = useCollection().data;
   const evolutions = useEvolutions().data;
+  const purchases = usePurchases().data;
   const hour = useHour();
-  if (!history || !collection || !evolutions) return null;
+  if (!history || !collection || !evolutions || !purchases) return null;
 
-  const ctx = evolutionContext(entry, history, collection, getIndexEntry, hour, evolutions);
+  const ctx = evolutionContext(
+    entry,
+    history,
+    collection,
+    getIndexEntry,
+    hour,
+    evolutions,
+    purchases,
+  );
   const options = evolveOptions(entry.pokemonId, ctx, collection);
   if (options.length === 0) return null;
   const ready = options.some((o) => o.canEvolve);

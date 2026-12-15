@@ -36,6 +36,9 @@ const data: UserData = {
   },
   companion: { pokemonId: 7, lastBondDay: '2026-12-04' },
   evolutions: [{ dateKey: '2026-12-05', from: 7, to: 8 }],
+  purchases: [
+    { dateKey: '2026-12-05', at: '2026-12-05T11:00:00.000Z', item: 'fire-stone', price: 10 },
+  ],
 };
 
 describe('backup', () => {
@@ -60,6 +63,7 @@ describe('backup', () => {
         collection: {},
         companion: NO_COMPANION,
         evolutions: [],
+        purchases: [],
       }),
       version: 1,
     };
@@ -75,7 +79,7 @@ describe('backup', () => {
     const v2: Record<string, unknown> = { ...createBackup(data), version: 2 };
     delete v2.evolutions;
     const parsed = parseBackup(JSON.stringify(v2));
-    expect(parsed.version).toBe(3);
+    expect(parsed.version).toBe(4);
     expect(parsed.companion).toEqual(data.companion);
     expect(parsed.evolutions).toEqual([]);
   });
@@ -96,6 +100,37 @@ describe('backup', () => {
     ]) {
       const broken = { ...createBackup(data), evolutions: bad };
       expect(() => parseBackup(JSON.stringify(broken))).toThrow(/evoluções/);
+    }
+  });
+
+  it('still loads version 3 copies (no purchases yet)', () => {
+    const v3: Record<string, unknown> = { ...createBackup(data), version: 3 };
+    delete v3.purchases;
+    const parsed = parseBackup(JSON.stringify(v3));
+    expect(parsed.version).toBe(4);
+    expect(parsed.purchases).toEqual([]);
+  });
+
+  it('keeps the purchases in order and rejects damaged ones', () => {
+    const later = {
+      dateKey: '2026-12-06',
+      at: '2026-12-06T09:00:00.000Z',
+      item: 'up-grade',
+      price: 20,
+    };
+    const file = { ...createBackup(data), purchases: [later, ...data.purchases] };
+    expect(parseBackup(JSON.stringify(file)).purchases).toEqual([...data.purchases, later]);
+    for (const bad of [
+      [{ ...later, price: 0 }],
+      [{ ...later, price: 2.5 }],
+      [{ ...later, price: '20' }],
+      [{ ...later, item: 'Pedra Fogo' }],
+      [{ ...later, dateKey: '2026-12-32' }],
+      [{ ...later, at: 'ontem' }],
+      { 0: later },
+    ]) {
+      const broken = { ...createBackup(data), purchases: bad };
+      expect(() => parseBackup(JSON.stringify(broken))).toThrow(/compras/);
     }
   });
 

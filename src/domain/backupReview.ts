@@ -1,10 +1,12 @@
 import evolutionItems from '@/data/evolution-items.json';
 import { formatDateKey } from '@/lib/date';
 import type { UserData } from './backup';
+import { coinsEarned, sortPurchases } from './coins';
 import { evolutions as ALL_EVOLUTIONS } from './evolutionRules';
 import { recaptureBlock } from './evolve';
 import { seenOnTime } from './history';
-import type { CollectionEntry, EvolutionEvent, HistoryEntry } from './models';
+import type { CollectionEntry, EvolutionEvent, HistoryEntry, Purchase } from './models';
+import { SHOP_ITEMS } from './shop';
 
 /**
  * Something in a backup that is well formed but doesn't add up, and how it was fixed.
@@ -28,7 +30,13 @@ export type BackupFix =
   /** A species marked as evolved with no matching evolution: the mark was removed. */
   | { kind: 'orphanEvolvedFrom'; pokemonId: number; from: number }
   /** The companion isn't captured: no companion (the day already counted stays). */
-  | { kind: 'companionNotCaptured'; pokemonId: number };
+  | { kind: 'companionNotCaptured'; pokemonId: number }
+  /** A purchase dated after today was removed. */
+  | { kind: 'futurePurchase'; dateKey: string; item: string }
+  /** A purchase of something the shop doesn't sell was removed. */
+  | { kind: 'unknownPurchase'; dateKey: string; item: string }
+  /** A purchase the coins earned by then didn't pay for was removed. */
+  | { kind: 'purchaseNotAffordable'; dateKey: string; item: string; price: number };
 
 export interface BackupReview {
   data: UserData;
@@ -40,6 +48,8 @@ export interface ReviewRules {
   evolutionPairs: ReadonlySet<string>;
   /** Item slugs the app knows. */
   items: ReadonlySet<string>;
+  /** Items the shop sells (all of them when absent). */
+  shopItems?: ReadonlySet<string>;
 }
 
 const pairKey = (from: number, to: number) => `${from}>${to}`;
@@ -47,21 +57,24 @@ const pairKey = (from: number, to: number) => `${from}>${to}`;
 export const DEFAULT_REVIEW_RULES: ReviewRules = {
   evolutionPairs: new Set(ALL_EVOLUTIONS.map((e) => pairKey(e.from, e.to))),
   items: new Set(Object.keys(evolutionItems)),
+  shopItems: new Set(SHOP_ITEMS),
 };
 
 /**
- * Evolutions whose item was really in the bag when they happened. Items gained on a day
- * can be spent that same day; evolutions are taken in date order, keeping their order
+ * Evolutions whose item was really in the bag when they happened (from a capture or the
+ * shop). Items gained on a day can be spent that same day; evolutions are taken in date order, keeping their order
  * within a day. An evolution whose item wasn't there keeps happening, spending nothing.
  */
 function spendOnlyOwnedItems(
   history: readonly HistoryEntry[],
   evolutions: readonly EvolutionEvent[],
+  purchases: readonly Purchase[],
   fixes: BackupFix[],
 ): EvolutionEvent[] {
-  const gains = history
-    .filter((h): h is HistoryEntry & { item: string } => typeof h.item === 'string')
-    .sort((a, b) => a.dateKey.localeCompare(b.dateKey));
+  const gains = [
+    ...history.filter((h): h is HistoryEntry & { item: string } => typeof h.item === 'string'),
+    ...purchases,
+  ].sort((a, b) => a.dateKey.localeCompare(b.dateKey));
   const order = evolutions
     .map((event, index) => ({ event, index }))
     .sort((a, b) => a.event.dateKey.localeCompare(b.event.dateKey) || a.index - b.index);
@@ -81,6 +94,41 @@ function spendOnlyOwnedItems(
     } else {
       fixes.push({ kind: 'itemNotOwned', ...event, item: event.item });
       kept[index] = { dateKey: event.dateKey, from: event.from, to: event.to };
+    }
+  }
+  return kept;
+}
+
+/**
+ * Purchases that could happen: not after today, of an item on sale, and paid by the coins
+ * earned up to that day (coins of a day can be spent that same day). Taken in the order
+ * they were made; one that the balance didn't cover is dropped and the next ones are
+ * checked against what is left.
+ */
+function reviewPurchases(
+  purchases: readonly Purchase[],
+  history: readonly HistoryEntry[],
+  todayKey: string,
+  rules: ReviewRules,
+  fixes: BackupFix[],
+): Purchase[] {
+  const kept: Purchase[] = [];
+  let spent = 0;
+  for (const p of sortPurchases(purchases)) {
+    if (p.dateKey > todayKey) {
+      fixes.push({ kind: 'futurePurchase', dateKey: p.dateKey, item: p.item });
+    } else if (rules.shopItems && !rules.shopItems.has(p.item)) {
+      fixes.push({ kind: 'unknownPurchase', dateKey: p.dateKey, item: p.item });
+    } else if (coinsEarned(history, p.dateKey) - spent < p.price) {
+      fixes.push({
+        kind: 'purchaseNotAffordable',
+        dateKey: p.dateKey,
+        item: p.item,
+        price: p.price,
+      });
+    } else {
+      spent += p.price;
+      kept.push(p);
     }
   }
   return kept;
@@ -131,15 +179,18 @@ export function reviewBackup(
     return { ...h, item: null };
   });
 
-  // 3. Evolutions that exist, spending only items that were in the bag.
+  // 3. Purchases of items on sale, each paid by the coins earned up to its day.
+  const purchases = reviewPurchases(input.purchases, history, todayKey, rules, fixes);
+
+  // 4. Evolutions that exist, spending only items that were in the bag.
   evolutions = evolutions.filter((e) => {
     if (rules.evolutionPairs.has(pairKey(e.from, e.to))) return true;
     fixes.push({ kind: 'unknownEvolution', from: e.from, to: e.to });
     return false;
   });
-  evolutions = spendOnlyOwnedItems(history, evolutions, fixes);
+  evolutions = spendOnlyOwnedItems(history, evolutions, purchases, fixes);
 
-  // 4. The Pokédex agrees with the evolutions kept.
+  // 5. The Pokédex agrees with the evolutions kept.
   const done = new Set(evolutions.map((e) => pairKey(e.from, e.to)));
   const collection: Record<number, CollectionEntry> = {};
   for (const original of Object.values(input.collection)) {
@@ -160,14 +211,14 @@ export function reviewBackup(
     collection[entry.pokemonId] = entry;
   }
 
-  // 5. The companion is someone captured.
+  // 6. The companion is someone captured.
   if (companion.pokemonId !== null && !collection[companion.pokemonId]?.captured) {
     fixes.push({ kind: 'companionNotCaptured', pokemonId: companion.pokemonId });
     companion = { ...companion, pokemonId: null };
   }
 
   return {
-    data: { userId: input.userId, history, collection, companion, evolutions },
+    data: { userId: input.userId, history, collection, companion, evolutions, purchases },
     fixes,
   };
 }
@@ -202,5 +253,11 @@ export function describeFix(fix: BackupFix, names: FixNames): string {
       return `${names.pokemon(fix.pokemonId)} continua capturado, mas sem a marca de que evoluiu de ${names.pokemon(fix.from)}, porque essa evolução não está na cópia.`;
     case 'companionNotCaptured':
       return `${names.pokemon(fix.pokemonId)} não estava capturado e deixou de ser o companheiro.`;
+    case 'futurePurchase':
+      return `A compra de ${names.item(fix.item)} tem data depois de hoje e foi removida.`;
+    case 'unknownPurchase':
+      return `A compra de um item que a loja não vende (${fix.item}) foi removida.`;
+    case 'purchaseNotAffordable':
+      return `A compra de ${names.item(fix.item)} em ${shortDate(fix.dateKey)} custou mais moedas do que havia até aquele dia e foi removida.`;
   }
 }

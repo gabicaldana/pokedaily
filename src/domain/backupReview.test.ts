@@ -56,6 +56,7 @@ const coherent: UserData = {
   },
   companion: { pokemonId: 7, lastBondDay: '2026-12-02' },
   evolutions: [{ dateKey: '2026-12-02', from: 133, to: 134, item: 'water-stone' }],
+  purchases: [],
 };
 
 describe('reviewBackup', () => {
@@ -204,6 +205,66 @@ describe('reviewBackup', () => {
     expect(data.companion).toEqual({ pokemonId: null, lastBondDay: '2026-12-02' });
   });
 
+  it('keeps purchases paid by the coins of their day, and lets them pay for evolutions', () => {
+    // Ten days on time (11-30 to 12-09): ten coins by 12-09, and the stone bought that day
+    // is what Eevee used on the same day.
+    const days = Array.from({ length: 10 }, (_, i) => {
+      const d = new Date(Date.UTC(2026, 10, 30 + i)).toISOString().slice(0, 10);
+      return met(d, 200 + i, null);
+    });
+    const copy: UserData = {
+      ...coherent,
+      history: [met('2026-11-29', 133, null), ...days],
+      collection: {
+        ...coherent.collection,
+        135: {
+          pokemonId: 135,
+          discoveredAt: '2026-12-09T12:00:00.000Z',
+          captured: true,
+          favorite: false,
+          evolvedFrom: { pokemonId: 133, dateKey: '2026-12-09' },
+        },
+      },
+      companion: { pokemonId: null, lastBondDay: null },
+      evolutions: [{ dateKey: '2026-12-09', from: 133, to: 135, item: 'thunder-stone' }],
+      purchases: [
+        { dateKey: '2026-12-09', at: '2026-12-09T12:00:00.000Z', item: 'thunder-stone', price: 10 },
+      ],
+    };
+    const { data, fixes } = reviewBackup(copy, TODAY);
+    expect(fixes.filter((f) => f.kind.includes('urchase') || f.kind === 'itemNotOwned')).toEqual(
+      [],
+    );
+    expect(data.purchases).toEqual(copy.purchases);
+    expect(data.evolutions).toEqual(copy.evolutions);
+  });
+
+  it('removes purchases from the future, of items not sold, or not paid for', () => {
+    const buy = (dateKey: string, at: string, item: string) => ({
+      dateKey,
+      at: `${dateKey}T${at}:00.000Z`,
+      item,
+      price: 10,
+    });
+    // Two days on time (12-01 and 12-02): two coins, not enough for a stone.
+    const copy: UserData = {
+      ...coherent,
+      purchases: [
+        buy('2026-12-11', '08:00', 'fire-stone'),
+        buy('2026-12-05', '12:00', 'master-ball'),
+        buy('2026-12-05', '09:00', 'fire-stone'),
+      ],
+    };
+    const { data, fixes } = reviewBackup(copy, TODAY);
+    expect(fixes).toEqual([
+      { kind: 'purchaseNotAffordable', dateKey: '2026-12-05', item: 'fire-stone', price: 10 },
+      { kind: 'unknownPurchase', dateKey: '2026-12-05', item: 'master-ball' },
+      { kind: 'futurePurchase', dateKey: '2026-12-11', item: 'fire-stone' },
+    ]);
+    expect(data.purchases).toEqual([]);
+    expect(reviewBackup(data, TODAY).fixes).toEqual([]);
+  });
+
   it('changes nothing the second time', () => {
     const messy: UserData = {
       ...coherent,
@@ -250,6 +311,9 @@ describe('describeFix', () => {
       { kind: 'recaptureBlocked', pokemonId: 133 },
       { kind: 'orphanEvolvedFrom', pokemonId: 134, from: 133 },
       { kind: 'companionNotCaptured', pokemonId: 7 },
+      { kind: 'futurePurchase', dateKey: '2026-12-11', item: 'water-stone' },
+      { kind: 'unknownPurchase', dateKey: '2026-12-05', item: 'master-ball' },
+      { kind: 'purchaseNotAffordable', dateKey: '2026-12-05', item: 'water-stone', price: 10 },
     ];
     const text = all.map((f) => describeFix(f, names));
     expect(text).toEqual([
@@ -263,6 +327,9 @@ describe('describeFix', () => {
       'Eevee volta a descoberto: só pode ser capturado de novo quando reaparecer como Pokémon do dia.',
       'Vaporeon continua capturado, mas sem a marca de que evoluiu de Eevee, porque essa evolução não está na cópia.',
       'Squirtle não estava capturado e deixou de ser o companheiro.',
+      'A compra de Water Stone tem data depois de hoje e foi removida.',
+      'A compra de um item que a loja não vende (master-ball) foi removida.',
+      'A compra de Water Stone em 05/12 custou mais moedas do que havia até aquele dia e foi removida.',
     ]);
   });
 });

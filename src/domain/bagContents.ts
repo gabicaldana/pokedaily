@@ -19,15 +19,17 @@ export interface BagEntry {
 }
 
 /**
- * The bag item by item, with who can use each one. A way counts only if this individual
- * can take it (not the other gender's) and its new species is not already captured.
+ * Who could spend each item, held or not: the captured Pokémon with a way of evolving that
+ * uses it. A way counts only if this individual can take it (not the other gender's) and
+ * its new species is not already captured. `ready` says whether every other condition
+ * of that way is met too, so holding the item would let it evolve right now.
  * `ctx` holds what every Pokémon shares (bag, hour, owned species); bond days and gender
  * come from each entry.
  */
-export function bagEntries(
+export function itemUsers(
   ctx: EvolutionContext,
   collection: Readonly<Record<number, CollectionEntry>>,
-): BagEntry[] {
+): Map<string, BagUser[]> {
   const users = new Map<string, BagUser[]>();
   for (const entry of Object.values(collection)) {
     if (!entry.captured) continue;
@@ -37,9 +39,13 @@ export function bagEntries(
       // The same item can appear in two ways (e.g. one per time of day): keep the best.
       const byItem = new Map<string, boolean>();
       for (const req of evolution.requirements) {
-        if (!req.item || !ctx.bag[req.item]) continue;
+        if (!req.item) continue;
         if (req.gender && req.gender !== entry.gender) continue;
-        const ready = checkRequirement(req, own).every((c) => c.ok);
+        const holding = {
+          ...own,
+          bag: { ...own.bag, [req.item]: Math.max(1, own.bag[req.item] ?? 0) },
+        };
+        const ready = checkRequirement(req, holding).every((c) => c.ok);
         byItem.set(req.item, ready || (byItem.get(req.item) ?? false));
       }
       for (const [item, ready] of byItem) {
@@ -49,13 +55,21 @@ export function bagEntries(
       }
     }
   }
+  for (const list of users.values()) {
+    list.sort(
+      (a, b) => Number(b.ready) - Number(a.ready) || a.pokemonId - b.pokemonId || a.to - b.to,
+    );
+  }
+  return users;
+}
+
+/** The bag item by item, with who can use each one (see itemUsers). */
+export function bagEntries(
+  ctx: EvolutionContext,
+  collection: Readonly<Record<number, CollectionEntry>>,
+): BagEntry[] {
+  const users = itemUsers(ctx, collection);
   return Object.entries(ctx.bag)
     .filter(([, count]) => count > 0)
-    .map(([item, count]) => ({
-      item,
-      count,
-      users: (users.get(item) ?? []).sort(
-        (a, b) => Number(b.ready) - Number(a.ready) || a.pokemonId - b.pokemonId || a.to - b.to,
-      ),
-    }));
+    .map(([item, count]) => ({ item, count, users: users.get(item) ?? [] }));
 }

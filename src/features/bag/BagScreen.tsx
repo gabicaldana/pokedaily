@@ -56,7 +56,10 @@ export function BagScreen() {
   if (sorted.length === 0) {
     return (
       <EmptyState icon="bag" title="Sua mochila está vazia">
-        <p>Às vezes, ao capturar o Pokémon do dia, ele traz um item de evolução.</p>
+        <p>
+          Às vezes, ao capturar o Pokémon do dia, ele traz um item de evolução. Você também pode
+          comprar itens na Loja.
+        </p>
         <ButtonLink to="/" className={styles.action}>
           Ver o Pokémon de hoje
         </ButtonLink>

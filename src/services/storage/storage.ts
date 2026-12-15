@@ -15,6 +15,19 @@ export interface EvolutionChange {
   companion?: CompanionState;
 }
 
+/**
+ * This device's push registration (Stage 10.2). Kept apart from the user's data: it is
+ * not in the backup and a restore keeps it, but "Apagar tudo" deletes it.
+ */
+export interface PushDevice {
+  /** Row id on the server (UUID). */
+  id: string;
+  /** Random secret that proves the row is ours; the server keeps only its hash. */
+  secret: string;
+  notifyMidnight: boolean;
+  notifyMorning: boolean;
+}
+
 /** The data changed under an evolution (a second tap, another tab): nothing was written. */
 export class EvolutionConflict extends Error {
   override name = 'EvolutionConflict';
@@ -42,6 +55,9 @@ export interface AppStorage {
    * captured or the new species already is.
    */
   saveEvolution(change: EvolutionChange): Promise<void>;
+  getPushDevice(): Promise<PushDevice | null>;
+  /** Saves the push registration, or deletes it with null. */
+  savePushDevice(device: PushDevice | null): Promise<void>;
   /** Swaps all stored data for `data` (restoring a backup). */
   replaceAll(data: UserData): Promise<void>;
   /** Deletes everything, user id included: the next draw starts a new sequence. */

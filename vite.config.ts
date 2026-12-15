@@ -7,8 +7,6 @@ import { fileURLToPath, URL } from 'node:url';
 /** Public path. GitHub Pages serves the app from /pokedaily/ (set in the deploy workflow). */
 const base = process.env.BASE_PATH ?? '/';
 
-const DAY = 24 * 60 * 60;
-
 const { version } = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
 ) as {
@@ -47,44 +45,14 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
+      // Our own service worker (src/sw/sw.ts): the caching rules live there, plus push.
+      strategies: 'injectManifest',
+      srcDir: 'src/sw',
+      filename: 'sw.ts',
+      injectManifest: {
         // App shell + latin font subsets (other scripts' subsets load on demand).
         globPatterns: ['**/*.{js,css,html,svg,png}', '**/*-latin-*.woff2'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        navigateFallback: `${base}index.html`,
-        cleanupOutdatedCaches: true,
-        runtimeCaching: [
-          {
-            // Pokémon data barely changes: serve from cache, refresh in background.
-            urlPattern: ({ url }) => url.origin === 'https://pokeapi.co',
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'pokeapi',
-              expiration: { maxEntries: 600, maxAgeSeconds: 60 * DAY },
-              cacheableResponse: { statuses: [200] },
-            },
-          },
-          {
-            // Sprites and artwork are immutable.
-            urlPattern: ({ url }) =>
-              url.origin === 'https://raw.githubusercontent.com' &&
-              url.pathname.startsWith('/PokeAPI/sprites/'),
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'pokemon-images',
-              expiration: { maxEntries: 800, maxAgeSeconds: 180 * DAY },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-          {
-            urlPattern: ({ request }) => request.destination === 'font',
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'fonts',
-              expiration: { maxEntries: 60, maxAgeSeconds: 365 * DAY },
-            },
-          },
-        ],
       },
       devOptions: { enabled: false },
     }),
@@ -98,6 +66,6 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'supabase/functions/_shared/**/*.test.ts'],
   },
 });

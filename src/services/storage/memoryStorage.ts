@@ -5,7 +5,7 @@ import type {
   EvolutionEvent,
   HistoryEntry,
 } from '@/domain/models';
-import { checkEvolution, type AppStorage } from './storage';
+import { checkEvolution, type AppStorage, type PushDevice } from './storage';
 
 /** In-memory AppStorage — used in tests and as a fallback when IndexedDB is unavailable. */
 export function createMemoryStorage(
@@ -17,6 +17,7 @@ export function createMemoryStorage(
   let collection: Record<number, CollectionEntry> = {};
   let companion: CompanionState = NO_COMPANION;
   let evolutions: EvolutionEvent[] = [];
+  let push: PushDevice | null = null;
   const sortedHistory = () => [...history].sort((a, b) => b.dateKey.localeCompare(a.dateKey));
   return {
     getUserId: async () => (id ??= generateId()),
@@ -44,6 +45,10 @@ export function createMemoryStorage(
       evolutions = [...evolutions, change.event];
       if (change.companion) companion = { ...change.companion };
     },
+    getPushDevice: async () => (push ? { ...push } : null),
+    savePushDevice: async (device) => {
+      push = device ? { ...device } : null;
+    },
     replaceAll: async (data) => {
       id = data.userId;
       history = [...data.history];
@@ -57,6 +62,7 @@ export function createMemoryStorage(
       collection = {};
       companion = NO_COMPANION;
       evolutions = [];
+      push = null;
     },
   };
 }

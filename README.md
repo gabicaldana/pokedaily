@@ -23,15 +23,17 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 ## PWA e publicação
 
 - Publicado no GitHub Pages pelo workflow `.github/workflows/deploy.yml` a cada push na `main` (roda typecheck, lint e testes antes).
-- Service worker (vite-plugin-pwa/Workbox): app pré-carregado para uso offline; dados da PokéAPI em _stale-while-revalidate_ e sprites/artes em _cache-first_.
+- Service worker próprio ([`src/sw/sw.ts`](src/sw/sw.ts), vite-plugin-pwa em modo _injectManifest_ com Workbox): app pré-carregado para uso offline; dados da PokéAPI em _stale-while-revalidate_ e sprites/artes em _cache-first_. Também recebe as notificações (veja abaixo).
 - Quando sai uma versão nova, o app mostra um aviso com o botão **Atualizar**.
 - Na primeira abertura depois de uma atualização, a janela **Oba! Nova atualização!** mostra as novidades uma vez (quem acabou de instalar não vê). Em Ajustes > Sobre, **Ver novidades** mostra todas. As novidades ficam em [`src/features/news/changelog.ts`](src/features/news/changelog.ts): cada versão publicada ganha uma entrada e sobe o `version` do `package.json` para o mesmo número (um teste confere).
 - Os dados (Pokémon do dia, histórico) ficam no aparelho, então cada dispositivo tem a própria sequência.
+- O workflow `.github/workflows/keepalive.yml` chama o servidor de notificações uma vez por dia, para o projeto gratuito do Supabase não ser pausado depois de 7 dias parado.
 
 ## Ajustes
 
+- **Notificações:** ativa os avisos neste aparelho, com um interruptor para cada aviso (meia-noite e 8h). Explica quando não dá: iPhone/iPad sem o app instalado na tela de início, permissão negada ou navegador sem suporte.
 - **Visual do app:** Pixel art (padrão) ou Clássico. Cada componente tem as duas versões (`X.pixel.module.css` e `X.pastel.module.css`).
-- **Seus dados:** salvar uma cópia (arquivo JSON com ID, histórico, Pokédex, companheiro, evoluções e visual; no celular abre o menu de compartilhar), restaurar uma cópia (substitui os dados do aparelho, com confirmação) e apagar tudo (gera um ID novo, então o sorteio recomeça). Formato e validação em [`src/domain/backup.ts`](src/domain/backup.ts).
+- **Seus dados:** salvar uma cópia (arquivo JSON com ID, histórico, Pokédex, companheiro, evoluções e visual; no celular abre o menu de compartilhar), restaurar uma cópia (substitui os dados do aparelho, com confirmação) e apagar tudo (gera um ID novo, então o sorteio recomeça, e desativa as notificações). A inscrição de notificações não entra na cópia, e restaurar uma cópia não a desfaz. Formato e validação em [`src/domain/backup.ts`](src/domain/backup.ts).
   - Arquivo danificado é recusado. Uma cópia bem formada mas incoerente (data depois de hoje, item ou evolução que não existem, item gasto antes de chegar à mochila, forma anterior capturada sem ter reaparecido, companheiro não capturado) é corrigida, e a confirmação lista cada correção antes de restaurar ([`src/domain/backupReview.ts`](src/domain/backupReview.ts)). Pokémon evoluído que foi solto depois, ou forma anterior capturada de novo depois de reaparecer, não são incoerências.
 - **Arquivos para usar sem internet:** mostra quantas imagens e respostas da PokéAPI estão no cache do service worker e permite liberar esse espaço (o app em si continua pré-carregado).
 
@@ -53,19 +55,43 @@ Código: [`src/features/daily/`](src/features/daily/).
 - Cada evolução é gravada como um registro (`EvolutionEvent`) numa única transação.
 - **Mochila** (`/mochila`, no menu de baixo): os itens de evolução que você tem, quantos, e quais Pokémon capturados podem usar cada um, com link para a tela Evoluir. Nada é gravado: a mochila é calculada do histórico menos os itens gastos ([`src/domain/bagContents.ts`](src/domain/bagContents.ts)).
 
+## Notificações
+
+Avisos por Web Push, com o título "PokéDaily":
+
+- **À meia-noite** (horário do aparelho): "Um Pokémon novo está esperando por você. Toque para revelar!"
+- **Às 8h**, só se o Pokémon de hoje ainda não foi revelado: "Seu Pokémon de hoje ainda está esperando para ser revelado."
+
+Os dois usam a mesma tag, então o das 8h substitui o da meia-noite. Tocar no aviso abre a tela Hoje. Depois da primeira revelação, a tela Hoje convida uma vez a ativar.
+
+**Como funciona** ([`src/features/notifications/`](src/features/notifications/) e [`supabase/`](supabase/)):
+
+1. O app pede permissão, inscreve o navegador com a chave VAPID pública e chama a Edge Function `push` com a inscrição, o fuso horário, os avisos escolhidos e o dia da última revelação. Ele sincroniza de novo ao abrir e depois de cada revelação.
+2. Cada aparelho tem um ID e um segredo aleatórios (IndexedDB). O servidor guarda só o hash do segredo. A tabela `push_subscriptions` tem RLS ligado, sem policies e sem permissão para `anon`/`authenticated`: só as funções, com a secret key, chegam a ela.
+3. O pg_cron chama a função `send-due` a cada 15 minutos. Ela manda o aviso devido no fuso de cada aparelho (janelas de 2 h a partir de 0h e 8h, no máximo uma vez por dia) e apaga as inscrições que o serviço de push diz que acabaram. As regras ficam em [`supabase/functions/_shared/schedule.ts`](supabase/functions/_shared/schedule.ts), testadas pelo Vitest.
+
+**Configuração** (valores públicos no `.env`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_VAPID_PUBLIC_KEY`; sem eles, a seção Notificações some):
+
+- Segredos fora do repositório: a chave privada VAPID vai para o projeto com `npx supabase secrets set --env-file <arquivo> --remote=<ref>`, e a secret key do projeto fica no Vault (`pokedaily_secret_key`), de onde o pg_cron a lê.
+- Deploy das funções: `npx supabase functions deploy push send-due --remote=<ref> --use-api` (as duas com `verify_jwt = false` em [`supabase/config.toml`](supabase/config.toml)).
+- Banco: os arquivos de [`supabase/migrations/`](supabase/migrations/), rodados no SQL Editor do painel.
+
 ## Estrutura
 
 ```
 src/
   app/          providers, rotas, layout
   pages/        páginas (finas)
-  features/     daily, pokemon, collection, companion, evolution, bag, history, settings, pwa
+  features/     daily, pokemon, collection, companion, evolution, bag, history, settings, pwa, notifications
+  sw/           service worker (cache offline e notificações)
   components/ui primitivos visuais
-  services/     pokeapi (cliente tipado + mappers), storage (IndexedDB; futuro Supabase)
+  services/     pokeapi (cliente tipado + mappers), storage (IndexedDB)
   domain/       modelos, raridade, curiosidades, índice de espécies
   lib/          random, datas, formatação, textos PT-BR
   styles/       tokens e temas (pixel e pastel)
 ```
+
+`supabase/` tem as Edge Functions (`push`, `send-due`, código comum em `_shared/`) e as migrations do banco.
 
 ## Textos em português (PT-BR)
 

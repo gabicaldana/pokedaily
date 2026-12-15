@@ -1,0 +1,21 @@
+{
+  // Shared Edge Function code (Deno) checked with the app's tools: the same modules run
+  // in the functions and in Vitest. Imports keep the .ts extension, as Deno requires.
+  "compilerOptions": {
+    "tsBuildInfoFile": "../../../node_modules/.tmp/tsconfig.supabase-shared.tsbuildinfo",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noUncheckedIndexedAccess": true,
+    "types": []
+  },
+  "include": ["**/*.ts"]
+}

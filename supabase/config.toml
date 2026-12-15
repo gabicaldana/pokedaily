@@ -1,0 +1,11 @@
+# Supabase CLI settings for the two Edge Functions (deploy with --project-ref).
+project_id = "pokedaily"
+
+# Called by the app from any browser, with the publishable key: there is no user login,
+# so no JWT to check. Each device proves it owns its row with its own secret.
+[functions.push]
+verify_jwt = false
+
+# Called only by pg_cron. The function itself checks the secret key in the apikey header.
+[functions.send-due]
+verify_jwt = false

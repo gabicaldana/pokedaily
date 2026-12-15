@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import type { BackupFile } from '@/domain/backup';
+import { disablePush } from '@/features/notifications/pushService';
+import { pushConfig, pushDeviceQueryKey } from '@/features/notifications/usePush';
 import { getStorage } from '@/services/storage/idbStorage';
 import { isSkin } from '@/theme/skins';
 import { useSkin } from '@/theme/useSkin';
@@ -24,6 +26,7 @@ function resetUserQueries(queryClient: QueryClient) {
   void queryClient.invalidateQueries({ queryKey: ['collection'] });
   void queryClient.invalidateQueries({ queryKey: ['companion'] });
   void queryClient.invalidateQueries({ queryKey: ['evolutions'] });
+  void queryClient.invalidateQueries({ queryKey: pushDeviceQueryKey });
 }
 
 export function useRestoreBackup() {
@@ -48,7 +51,11 @@ export function useRestoreBackup() {
 export function useClearUserData() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: () => getStorage().clearAll(),
+    mutationFn: async () => {
+      // Notices off first (best effort: the browser side ends even with the server down).
+      if (pushConfig) await disablePush(getStorage(), pushConfig).catch(() => undefined);
+      await getStorage().clearAll();
+    },
     onSettled: () => resetUserQueries(queryClient),
   });
 }

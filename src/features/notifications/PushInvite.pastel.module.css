@@ -1,0 +1,36 @@
+/* Today: one-time invite to turn the daily notices on (classic skin). */
+.invite {
+  display: grid;
+  gap: 12px;
+  animation: appear 500ms var(--ease-out) 800ms both;
+}
+
+.question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  font-size: 0.92rem;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

@@ -16,6 +16,15 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '0.10.0',
+    date: '2026-12-15',
+    items: [
+      'Novo: notificações! Ative em Ajustes e receba um aviso à meia-noite, quando o Pokémon do dia chegar.',
+      'Às 8h, um lembrete se você ainda não tiver revelado o Pokémon do dia. Escolha em Ajustes quais avisos quer receber.',
+      'No iPhone e no iPad, as notificações funcionam com o PokéDaily instalado na tela de início.',
+    ],
+  },
+  {
     version: '0.9.0',
     date: '2026-12-14',
     items: [

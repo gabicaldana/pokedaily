@@ -7,6 +7,7 @@ import { useInstallState } from '@/features/pwa/usePwa';
 import type { Skin } from '@/theme/skins';
 import { AboutSection } from '@/features/settings/AboutSection';
 import { DataSection } from '@/features/settings/DataSection';
+import { NotificationsSection } from '@/features/notifications/NotificationsSection';
 import { OfflineFilesSection } from '@/features/settings/OfflineFilesSection';
 import { useSettingsStyles } from '@/features/settings/useSettingsStyles';
 import { useSkin } from '@/theme/useSkin';
@@ -62,6 +63,7 @@ export function SettingsPage() {
         <p className={styles.note}>A escolha fica salva neste aparelho.</p>
       </Card>
 
+      <NotificationsSection />
       <DataSection />
 
       <Card className={styles.group}>

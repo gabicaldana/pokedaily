@@ -156,3 +156,42 @@ describe.each(storages)('backup v3 round trip (%s)', (_name, create) => {
     expect(reviewBackup(after, TODAY).fixes).toEqual([]);
   });
 });
+
+describe.each(storages)('push device (%s)', (_name, create) => {
+  const device = {
+    id: '3f2b8c1e-9a4d-4e6f-8b21-5c7d9e0a1b2c',
+    secret: 's'.repeat(43),
+    notifyMidnight: true,
+    notifyMorning: false,
+  };
+
+  it('saves, reads and deletes it', async () => {
+    const storage = create();
+    expect(await storage.getPushDevice()).toBeNull();
+    await storage.savePushDevice(device);
+    expect(await storage.getPushDevice()).toEqual(device);
+    await storage.savePushDevice({ ...device, notifyMorning: true });
+    expect(await storage.getPushDevice()).toEqual({ ...device, notifyMorning: true });
+    await storage.savePushDevice(null);
+    expect(await storage.getPushDevice()).toBeNull();
+  });
+
+  it('stays out of the backup and survives a restore', async () => {
+    const storage = create();
+    await storage.replaceAll(user);
+    await storage.savePushDevice(device);
+    const text = JSON.stringify(createBackup(await readAll(storage)));
+    expect(text).not.toContain(device.secret);
+    expect(text).not.toContain(device.id);
+
+    await storage.replaceAll(reviewBackup(parseBackup(text), TODAY).data);
+    expect(await storage.getPushDevice()).toEqual(device);
+  });
+
+  it('goes with "Apagar tudo"', async () => {
+    const storage = create();
+    await storage.savePushDevice(device);
+    await storage.clearAll();
+    expect(await storage.getPushDevice()).toBeNull();
+  });
+});

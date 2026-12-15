@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { HistoryEntry } from '@/domain/models';
 import { speciesIndex } from '@/domain/speciesIndex';
 import { getTodayKey } from '@/lib/date';
+import { pushSyncQueryKey } from '@/features/notifications/usePush';
 import { getStorage } from '@/services/storage/idbStorage';
 import { ensureDailyEntry, markRevealed } from './dailyService';
 
@@ -63,6 +64,8 @@ function useReveal(late: boolean) {
       // Revealing on time may have given the companion its bond day.
       void queryClient.invalidateQueries({ queryKey: ['companion'] });
       void queryClient.invalidateQueries({ queryKey: ['collection'] });
+      // Today's reveal: the server can skip the 8h notice.
+      if (!late) void queryClient.invalidateQueries({ queryKey: pushSyncQueryKey });
     },
   });
 }

@@ -4,3 +4,6 @@ dev-dist
 *.local
 .cache
 coverage
+
+# Supabase CLI working files (linked project, version cache)
+supabase/.temp

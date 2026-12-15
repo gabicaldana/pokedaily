@@ -1,0 +1,39 @@
+/* Today: one-time invite to turn the daily notices on (pixel skin). */
+.invite {
+  display: grid;
+  gap: 12px;
+  animation: appear 480ms steps(4, end) 700ms both;
+}
+
+.question {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 12px;
+  padding-bottom: calc(var(--px) * 2); /* room for the button lip */
+}
+
+/* Side by side when they fit, stacked at full width on narrow phones (320 px). */
+.actions > * {
+  flex: 1 1 auto;
+}
+
+.error {
+  margin: var(--px);
+  padding: 8px 12px;
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  box-shadow: 0 0 0 var(--px) var(--danger-ink);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

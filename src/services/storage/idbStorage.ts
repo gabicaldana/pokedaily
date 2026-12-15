@@ -5,6 +5,7 @@ import {
   promisifyRequest,
   set,
   setMany,
+  del,
   update,
   type UseStore,
 } from 'idb-keyval';
@@ -16,7 +17,7 @@ import type {
   HistoryEntry,
 } from '@/domain/models';
 import { createMemoryStorage } from './memoryStorage';
-import { checkEvolution, type AppStorage } from './storage';
+import { checkEvolution, type AppStorage, type PushDevice } from './storage';
 
 const KEYS = {
   userId: 'userId',
@@ -24,6 +25,7 @@ const KEYS = {
   collection: 'collection',
   companion: 'companion',
   evolutions: 'evolutions',
+  push: 'push',
 } as const;
 
 function generateId(): string {
@@ -128,6 +130,15 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
           evolutionsReq.onerror = () => reject(evolutionsReq.error);
         });
       });
+    },
+
+    async getPushDevice() {
+      return (await get<PushDevice>(KEYS.push, store)) ?? null;
+    },
+
+    async savePushDevice(device) {
+      if (device) await set(KEYS.push, device, store);
+      else await del(KEYS.push, store);
     },
 
     async replaceAll(data) {

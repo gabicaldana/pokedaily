@@ -8,6 +8,7 @@ import { Icon } from '@/components/ui/Icon';
 import { CollectionActions } from '@/features/collection/CollectionActions';
 import { CompanionCard } from '@/features/companion/CompanionCard';
 import { DailyHero } from '@/features/daily/DailyHero';
+import { PushInvite } from '@/features/notifications/PushInvite';
 import { useDailyEntry, useRevealDaily } from '@/features/daily/useDailyPokemon';
 import { CuriosityList, FlavorTextCard, QuickFacts } from '@/features/pokemon/InfoCards';
 import { usePokemon, useSpecies } from '@/features/pokemon/queries';
@@ -92,6 +93,8 @@ export function TodayPage() {
             </ButtonLink>
           </div>
         )}
+
+        {revealed && <PushInvite />}
 
         <CompanionCard todayKey={daily.dateKey} revealed={revealed} />
       </div>

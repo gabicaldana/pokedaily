@@ -91,6 +91,25 @@ function renderIcon(size: number, scale: number): Buffer {
   return encodePng(size, size, px);
 }
 
+/**
+ * Android status-bar badge: only the alpha channel shows, in one colour. The outline and
+ * the top half stay solid; the white bottom half and the button's centre are see-through,
+ * so it still reads as a Poké Ball.
+ */
+function renderBadge(size: number, scale: number): Buffer {
+  const px = new Uint8Array(size * size * 4); // transparent
+  const solid = new Set(['K', 'T', 'U', 'D']);
+  const art = 16 * scale;
+  const off = Math.floor((size - art) / 2);
+  for (const r of spriteRuns(POKEBALL_SPRITE)) {
+    if (!solid.has(r.c)) continue;
+    for (let y = off + r.y * scale; y < off + (r.y + 1) * scale; y++)
+      for (let x = off + r.x * scale; x < off + (r.x + r.w) * scale; x++)
+        px.set([255, 255, 255, 255], (y * size + x) * 4);
+  }
+  return encodePng(size, size, px);
+}
+
 const OUT = 'public/icons';
 mkdirSync(OUT, { recursive: true });
 const ICONS: [file: string, size: number, scale: number][] = [
@@ -103,6 +122,9 @@ for (const [file, size, scale] of ICONS) {
   writeFileSync(`${OUT}/${file}`, renderIcon(size, scale));
   console.log(`✓ ${OUT}/${file}`);
 }
+
+writeFileSync(`${OUT}/badge-96.png`, renderBadge(96, 5));
+console.log(`✓ ${OUT}/badge-96.png`);
 
 const rects = spriteRuns(POKEBALL_SPRITE)
   .map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="1" fill="${COLORS[r.c]}"/>`)

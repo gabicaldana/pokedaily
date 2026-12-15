@@ -282,14 +282,16 @@
 
 .nameLink {
   color: inherit;
-  text-decoration: underline;
+  text-decoration: none;
   text-decoration-color: var(--brand-200);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
-.nameLink:hover {
-  color: var(--primary-strong);
+/* No underline at rest; it shows under the mouse or keyboard focus. */
+.nameLink:hover,
+.nameLink:focus-visible {
+  text-decoration: underline;
 }
 
 .emptyFilter {

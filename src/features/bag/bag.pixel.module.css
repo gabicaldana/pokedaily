@@ -135,7 +135,13 @@
 /* The name opens the item page. */
 .name a {
   color: inherit;
-  text-decoration: underline;
+  text-decoration: none;
   text-decoration-thickness: var(--px);
   text-underline-offset: 3px;
+}
+
+/* No underline at rest; it shows under the mouse or keyboard focus. */
+.name a:hover,
+.name a:focus-visible {
+  text-decoration: underline;
 }

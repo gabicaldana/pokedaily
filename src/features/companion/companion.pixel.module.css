@@ -184,6 +184,12 @@
   color: var(--ink);
   font-weight: 700;
   font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.stripName:hover,
+.stripName:focus-visible {
+  text-decoration: underline;
 }
 
 .stripDays {
@@ -287,7 +293,13 @@
 /* An item tag opens the item page. */
 .tagLink {
   color: inherit;
-  text-decoration: underline;
+  text-decoration: none;
   text-decoration-thickness: var(--px);
   text-underline-offset: 3px;
+}
+
+/* No underline at rest; it shows under the mouse or keyboard focus. */
+.tagLink:hover,
+.tagLink:focus-visible {
+  text-decoration: underline;
 }

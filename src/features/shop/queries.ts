@@ -4,7 +4,8 @@ import { bagFrom } from '@/domain/bag';
 import { itemUsers, type BagUser } from '@/domain/bagContents';
 import { coinBalance } from '@/domain/coins';
 import { evolutionContext } from '@/domain/companion';
-import { SHOP_ITEMS, isStone, itemPrice } from '@/domain/shop';
+import { itemCategory, type ItemCategory } from '@/domain/itemCatalog';
+import { SHOP_ITEMS, itemPrice } from '@/domain/shop';
 import { getIndexEntry } from '@/domain/speciesIndex';
 import {
   collectionKeys,
@@ -32,22 +33,22 @@ export function useCoins(): { balance?: number; isError: boolean } {
 export interface ShopRow {
   item: string;
   price: number;
-  stone: boolean;
+  category: ItemCategory;
   /** How many are already in the bag. */
   held: number;
   /** Captured Pokémon that could evolve with it. */
   users: BagUser[];
 }
 
-/** The shop shelf, stones first, with who could use each item. Undefined while loading. */
-export function useShop(): { rows?: ShopRow[]; isError: boolean } {
+/** What the shop and the item page derive from the saved data. Undefined while loading. */
+function useItemState() {
   const history = useHistory();
   const collection = useCollection();
   const evolutions = useEvolutions();
   const purchases = usePurchases();
   const hour = useHour();
 
-  const rows = useMemo(() => {
+  const state = useMemo(() => {
     if (!history.data || !collection.data || !evolutions.data || !purchases.data) return undefined;
     const nobody = { pokemonId: 0, discoveredAt: '', captured: false, favorite: false };
     const ctx = evolutionContext(
@@ -59,20 +60,43 @@ export function useShop(): { rows?: ShopRow[]; isError: boolean } {
       evolutions.data,
       purchases.data,
     );
-    const users = itemUsers(ctx, collection.data);
-    const bag = bagFrom(history.data, evolutions.data, purchases.data);
-    return SHOP_ITEMS.map((item) => ({
-      item,
-      price: itemPrice(item)!,
-      stone: isStone(item),
-      held: bag[item] ?? 0,
-      users: users.get(item) ?? [],
-    }));
+    return {
+      users: itemUsers(ctx, collection.data),
+      bag: bagFrom(history.data, evolutions.data, purchases.data),
+      collection: collection.data,
+    };
   }, [history.data, collection.data, evolutions.data, purchases.data, hour]);
 
+  const isError = history.isError || collection.isError || evolutions.isError || purchases.isError;
+  return { state, isError };
+}
+
+/** The shop shelf, stones first, with who could use each item. Undefined while loading. */
+export function useShop(): { rows?: ShopRow[]; isError: boolean } {
+  const { state, isError } = useItemState();
+  const rows = useMemo(
+    () =>
+      state &&
+      SHOP_ITEMS.map((item) => ({
+        item,
+        price: itemPrice(item)!,
+        category: itemCategory(item) ?? 'held',
+        held: state.bag[item] ?? 0,
+        users: state.users.get(item) ?? [],
+      })),
+    [state],
+  );
+  return { rows, isError };
+}
+
+/** One item for its page: how many you hold and who could use it now. */
+export function useItemDetail(item: string) {
+  const { state, isError } = useItemState();
   return {
-    rows,
-    isError: history.isError || collection.isError || evolutions.isError || purchases.isError,
+    held: state ? (state.bag[item] ?? 0) : undefined,
+    users: state?.users.get(item) ?? [],
+    collection: state?.collection,
+    isError,
   };
 }
 

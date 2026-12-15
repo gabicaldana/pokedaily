@@ -131,3 +131,11 @@
   line-height: 2;
   color: var(--ink);
 }
+
+/* The name opens the item page. */
+.name a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--px);
+  text-underline-offset: 3px;
+}

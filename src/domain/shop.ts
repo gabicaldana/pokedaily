@@ -1,21 +1,11 @@
+import { STONE_ITEMS } from './itemCatalog';
 import { DROPPABLE_ITEMS } from './items';
 
 /**
  * The shop sells the evolution items that can also drop when capturing (domain/items):
  * the evolution stones for 10 coins and every other item for 20.
  */
-export const STONES: readonly string[] = [
-  'fire-stone',
-  'water-stone',
-  'thunder-stone',
-  'leaf-stone',
-  'moon-stone',
-  'sun-stone',
-  'shiny-stone',
-  'dusk-stone',
-  'dawn-stone',
-  'ice-stone',
-];
+export const STONES: readonly string[] = STONE_ITEMS;
 
 export const STONE_PRICE = 10;
 export const ITEM_PRICE = 20;

@@ -1,0 +1,185 @@
+{
+  "auspicious-armor": {
+    "n": "Armadura Auspiciosa",
+    "d": "Uma armadura antiga que, dizem, protege e traz boa sorte. Alguns Pokémon evoluem assim que a usam."
+  },
+  "berry-sweet": {
+    "n": "Doce de Fruta",
+    "d": "Um docinho de confeitaria em forma de fruta. Alguns Pokémon evoluem assim que recebem um doce como este."
+  },
+  "black-augurite": {
+    "n": "Augurita Negra",
+    "d": "Uma pedra negra e lustrosa que se parte em lâminas afiadas. Alguns Pokémon evoluem assim que a usam."
+  },
+  "chipped-pot": {
+    "n": "Bule Lascado",
+    "d": "Um bule lascado, antigo e autêntico. É raro encontrar um assim. Alguns Pokémon evoluem assim que o usam."
+  },
+  "clover-sweet": {
+    "n": "Doce de Trevo",
+    "d": "Um docinho de confeitaria em forma de trevo. Alguns Pokémon evoluem assim que recebem um doce como este."
+  },
+  "cracked-pot": {
+    "n": "Bule Rachado",
+    "d": "Um bule rachado, uma imitação bem comum. Alguns Pokémon evoluem assim que o usam."
+  },
+  "dawn-stone": {
+    "n": "Pedra da Alvorada",
+    "d": "Uma pedra que cintila como a primeira luz da manhã. Alguns Pokémon evoluem assim que a usam. Para alguns, só funciona com machos ou só com fêmeas."
+  },
+  "deep-sea-scale": {
+    "n": "Escama Abissal",
+    "d": "Uma escama em tons de rosa que brilha, vinda das profundezas do mar. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "deep-sea-tooth": {
+    "n": "Dente Abissal",
+    "d": "Um dente pontiagudo e prateado, vindo das profundezas do mar. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "dragon-scale": {
+    "d": "Uma escama grossa e resistente, que guarda a força dos dragões. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "dubious-disc": {
+    "n": "Disco Duvidoso",
+    "d": "Um disco transparente com dados estranhos, de origem duvidosa. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "dusk-stone": {
+    "d": "Uma pedra escura como o anoitecer, que parece puxar o olhar para dentro. Alguns Pokémon evoluem assim que a usam."
+  },
+  "electirizer": {
+    "n": "Eletrizador",
+    "d": "Uma caixa que guarda uma quantidade enorme de energia elétrica. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "fire-stone": {
+    "n": "Pedra do Fogo",
+    "d": "Uma pedra estranha que guarda um calor que nunca se apaga. Alguns Pokémon evoluem assim que a usam."
+  },
+  "flower-sweet": {
+    "n": "Doce de Flor",
+    "d": "Um docinho de confeitaria em forma de flor. Alguns Pokémon evoluem assim que recebem um doce como este."
+  },
+  "ice-stone": {
+    "n": "Pedra do Gelo",
+    "d": "Uma pedra fria como um bloco de gelo, com um floco de neve desenhado. Alguns Pokémon evoluem assim que a usam."
+  },
+  "kings-rock": {
+    "d": "Uma coroa de pedra que dá um ar de realeza a quem a carrega. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "leaf-stone": {
+    "n": "Pedra da Folha",
+    "d": "Uma pedra com o desenho de uma folha, que cheira a mata fresca. Alguns Pokémon evoluem assim que a usam."
+  },
+  "love-sweet": {
+    "n": "Doce de Coração",
+    "d": "Um docinho de confeitaria em forma de coração. Alguns Pokémon evoluem assim que recebem um doce como este."
+  },
+  "magmarizer": {
+    "n": "Magmatizador",
+    "d": "Uma caixa que guarda uma quantidade enorme de energia de magma. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "malicious-armor": {
+    "n": "Armadura Maligna",
+    "d": "Uma armadura antiga, carregada de rancor. Alguns Pokémon evoluem assim que a usam."
+  },
+  "masterpiece-teacup": {
+    "n": "Xícara Primorosa",
+    "d": "Uma xícara de chá autêntica, obra de um grande artesão. Alguns Pokémon evoluem assim que a usam."
+  },
+  "metal-alloy": {
+    "n": "Liga Metálica",
+    "d": "Uma liga muito resistente, feita de vários metais. Alguns Pokémon evoluem assim que a usam."
+  },
+  "metal-coat": {
+    "d": "Uma película de metal especial que endurece o corpo de quem a carrega. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "moon-stone": {
+    "n": "Pedra da Lua",
+    "d": "Uma pedra escura que brilha como o céu da noite. Dizem que caiu do espaço. Alguns Pokémon evoluem assim que a usam."
+  },
+  "oval-stone": {
+    "n": "Pedra Oval",
+    "d": "Uma pedra lisa e redonda como um ovo. Alguns Pokémon evoluem carregando-a durante o dia, depois de alguns dias como companheiros."
+  },
+  "peat-block": {
+    "n": "Bloco de Turfa",
+    "d": "Um bloco de terra de pântano, macio e cheio de matéria antiga. Alguns Pokémon evoluem assim que o usam."
+  },
+  "prism-scale": {
+    "n": "Escama Prismática",
+    "d": "Uma escama misteriosa que reflete as cores do arco-íris. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "protector": {
+    "n": "Protetor",
+    "d": "Uma proteção tão rígida e pesada que é difícil de carregar. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "razor-claw": {
+    "n": "Garra Afiada",
+    "d": "Uma garra afiada em forma de gancho. Alguns Pokémon evoluem carregando-a à noite, depois de alguns dias como companheiros."
+  },
+  "razor-fang": {
+    "n": "Presa Afiada",
+    "d": "Uma presa afiada e pontuda. Alguns Pokémon evoluem carregando-a à noite, depois de alguns dias como companheiros."
+  },
+  "reaper-cloth": {
+    "n": "Manto do Ceifador",
+    "d": "Um pano carregado de uma energia sombria, que envolve quem o veste. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "ribbon-sweet": {
+    "n": "Doce de Laço",
+    "d": "Um docinho de confeitaria em forma de laço. Alguns Pokémon evoluem assim que recebem um doce como este."
+  },
+  "sachet": {
+    "n": "Sachê",
+    "d": "Um saquinho de perfumes de cheiro forte, que nem todo mundo aprecia. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "scroll-of-darkness": {
+    "n": "Pergaminho da Escuridão",
+    "d": "Um pergaminho antigo que ensina os segredos do caminho da escuridão. Alguns Pokémon evoluem assim que o usam."
+  },
+  "scroll-of-waters": {
+    "n": "Pergaminho das Águas",
+    "d": "Um pergaminho antigo que ensina os segredos do caminho da água. Alguns Pokémon evoluem assim que o usam."
+  },
+  "shiny-stone": {
+    "n": "Pedra Brilhante",
+    "d": "Uma pedra que reluz com uma luz ofuscante. Alguns Pokémon evoluem assim que a usam."
+  },
+  "star-sweet": {
+    "n": "Doce de Estrela",
+    "d": "Um docinho de confeitaria em forma de estrela. Alguns Pokémon evoluem assim que recebem um doce como este."
+  },
+  "strawberry-sweet": {
+    "n": "Doce de Morango",
+    "d": "Um docinho de confeitaria em forma de morango. Alguns Pokémon evoluem assim que recebem um doce como este."
+  },
+  "sun-stone": {
+    "d": "Uma pedra vermelha e quente como o sol do meio-dia. Alguns Pokémon evoluem assim que a usam."
+  },
+  "sweet-apple": {
+    "d": "Uma maçã especial, muito doce. Alguns Pokémon evoluem assim que a recebem."
+  },
+  "syrupy-apple": {
+    "d": "Uma maçã especial, coberta por uma calda grossa e doce. Alguns Pokémon evoluem assim que a recebem."
+  },
+  "tart-apple": {
+    "d": "Uma maçã especial, tão azeda que faz careta. Alguns Pokémon evoluem assim que a recebem."
+  },
+  "thunder-stone": {
+    "n": "Pedra do Trovão",
+    "d": "Uma pedra com o desenho de um raio, que solta pequenas faíscas. Alguns Pokémon evoluem assim que a usam."
+  },
+  "unremarkable-teacup": {
+    "n": "Xícara Comum",
+    "d": "Uma xícara de chá sem nada de especial, uma imitação. Alguns Pokémon evoluem assim que a usam."
+  },
+  "up-grade": {
+    "d": "Um aparelho transparente cheio de dados, que aprimora um programa. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  },
+  "water-stone": {
+    "n": "Pedra da Água",
+    "d": "Uma pedra azul e transparente, com algo que parece água correndo por dentro. Alguns Pokémon evoluem assim que a usam."
+  },
+  "whipped-dream": {
+    "n": "Sonho de Chantili",
+    "d": "Um chantili macio e doce demais, que nem todo mundo consegue comer. Alguns Pokémon evoluem carregando este item, depois de alguns dias como companheiros."
+  }
+}

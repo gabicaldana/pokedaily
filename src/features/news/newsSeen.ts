@@ -18,8 +18,8 @@ export function compareVersions(a: string, b: string): number {
  * Releases to announce on opening the app, newest first.
  * - `seen` null and no earlier data: a new install, nothing to announce (the caller marks
  *   the latest version as seen).
- * - `seen` null with earlier data: someone using the app before news existed; only the
- *   latest release.
+ * - `seen` null with earlier data: someone using the app before news existed, who never
+ *   saw this window: every release.
  * - Otherwise every release newer than `seen`.
  */
 export function unseenReleases(
@@ -27,7 +27,7 @@ export function unseenReleases(
   seen: string | null,
   usedBefore: boolean,
 ): Release[] {
-  if (seen === null) return usedBefore ? releases.slice(0, 1) : [];
+  if (seen === null) return usedBefore ? [...releases] : [];
   return releases.filter((r) => compareVersions(r.version, seen) > 0);
 }
 

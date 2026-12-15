@@ -1,9 +1,11 @@
 import type { CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
 import type { EvolutionPath } from '@/domain/companion';
 import type { CheckKind, Requirement } from '@/domain/evolutionRules';
 import { formatDexNumber } from '@/lib/format';
 import { GENDER_LABELS, TIME_OF_DAY_LABELS, TYPE_LABELS } from '@/lib/i18n';
 import { itemSprite, useItemName } from './items';
+import { itemPath } from '@/features/items/itemPath';
 import { useCompanionStyles } from './useCompanionStyles';
 
 /** Bond days of one way of evolving, as an HP-style bar ("3 de 6 dias · faltam 3"). */
@@ -76,7 +78,9 @@ function Condition({ kind, req, label }: ConditionProps) {
           {sprite && (
             <img className={styles.tagSprite} src={sprite} alt="" width={24} height={24} />
           )}
-          <span lang={item?.lang}>{item?.text}</span>
+          <Link className={styles.tagLink} to={itemPath(req.item!)} lang={item?.lang}>
+            {item?.text}
+          </Link>
         </>
       );
     }

@@ -5,8 +5,10 @@ import { isPokemonType, type LocalizedText, type PokemonType } from '@/domain/mo
  *
  * English data comes from src/data/{moves,abilities}.json (scripts/build-moves-abilities.ts).
  * PT-BR names come from src/data/i18n/*-pt-BR.json (scripts/build-terms-pt.ts), which only
- * hold OFFICIAL Brazilian names, each tagged with its source. Anything missing there is
- * shown in English (lang="en"), never translated by us.
+ * hold OFFICIAL Brazilian names, each tagged with its source. Moves and abilities missing
+ * there are shown in English (lang="en"), never translated by us. Evolution items are
+ * the exception: src/data/i18n/items-pd-pt-BR.json (kept by hand) has our own names for
+ * the items without an official one (marked `translated`) and a description of each.
  */
 
 type MoveRow = [
@@ -20,6 +22,8 @@ type MoveRow = [
 type AbilityRow = [en: string, description: string];
 type PtName = { n: string; s: string };
 type PtDesc = { d: string; s: string };
+/** Our own name (only when there is no official one) and description of an item. */
+type PdItem = { n?: string; d: string };
 
 export type DamageClass = 'physical' | 'special' | 'status';
 const CLASSES: DamageClass[] = ['physical', 'special', 'status'];
@@ -40,10 +44,19 @@ export interface AbilityInfo {
   description: LocalizedText | null;
 }
 
+export interface ItemInfo {
+  name: string;
+  label: LocalizedText;
+  /** The English name, shown next to our own translations. */
+  english: string;
+  description: LocalizedText | null;
+}
+
 export interface Terms {
   move(name: string): MoveInfo;
   ability(name: string): AbilityInfo;
   item(name: string): LocalizedText;
+  itemInfo(name: string): ItemInfo;
 }
 
 const titleCase = (slug: string) =>
@@ -64,7 +77,16 @@ export function createTerms(data: {
   itemsPt: Record<string, PtName>;
   /** English names of evolution items (src/data/evolution-items.json). */
   itemsEn?: Record<string, { en: string }>;
+  itemsPd?: Record<string, PdItem>;
 }): Terms {
+  const english = (name: string) => data.itemsEn?.[name]?.en ?? titleCase(name);
+  const item = (name: string): LocalizedText => {
+    const own = data.itemsPd?.[name]?.n;
+    return (
+      pt(data.itemsPt[name]) ??
+      (own ? { text: own, lang: 'pt-BR', translated: true } : { text: english(name), lang: 'en' })
+    );
+  };
   return {
     move(name) {
       const row = data.moves[name];
@@ -92,17 +114,22 @@ export function createTerms(data: {
             : null,
       };
     },
-    item(name) {
-      return (
-        pt(data.itemsPt[name]) ?? { text: data.itemsEn?.[name]?.en ?? titleCase(name), lang: 'en' }
-      );
+    item,
+    itemInfo(name) {
+      const description = data.itemsPd?.[name]?.d;
+      return {
+        name,
+        label: item(name),
+        english: english(name),
+        description: description ? { text: description, lang: 'pt-BR' } : null,
+      };
     },
   };
 }
 
 /** Loads every table as separate lazy chunks (cached by the service worker). */
 export async function loadTerms(): Promise<Terms> {
-  const [moves, abilities, movesPt, abilitiesPt, abilitiesDescPt, itemsPt, itemsEn] =
+  const [moves, abilities, movesPt, abilitiesPt, abilitiesDescPt, itemsPt, itemsEn, itemsPd] =
     await Promise.all([
       import('@/data/moves.json'),
       import('@/data/abilities.json'),
@@ -111,6 +138,7 @@ export async function loadTerms(): Promise<Terms> {
       import('@/data/i18n/abilities-desc-pt-BR.json'),
       import('@/data/i18n/items-pt-BR.json'),
       import('@/data/evolution-items.json'),
+      import('@/data/i18n/items-pd-pt-BR.json'),
     ]);
   return createTerms({
     moves: moves.default as unknown as Record<string, MoveRow>,
@@ -120,5 +148,6 @@ export async function loadTerms(): Promise<Terms> {
     abilitiesDescPt: abilitiesDescPt.default as Record<string, PtDesc>,
     itemsPt: itemsPt.default as Record<string, PtName>,
     itemsEn: itemsEn.default,
+    itemsPd: itemsPd.default as Record<string, PdItem>,
   });
 }

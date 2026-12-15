@@ -16,6 +16,15 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '0.12.0',
+    date: '2026-12-15',
+    items: [
+      'Cada item agora tem uma ficha: toque no nome dele na Loja, na Mochila ou na tela Evoluir para ver para que serve e quais evoluções usam o item.',
+      'A Loja ganhou filtros: Pedras, Para segurar, Doces e maçãs, Relíquias e Úteis para você.',
+      'Ficou um tempo sem abrir o app? Esta janela agora mostra as novidades de todas as versões que você perdeu.',
+    ],
+  },
+  {
     version: '0.11.0',
     date: '2026-12-15',
     items: [

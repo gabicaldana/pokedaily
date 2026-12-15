@@ -25,7 +25,7 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 - Publicado no GitHub Pages pelo workflow `.github/workflows/deploy.yml` a cada push na `main` (roda typecheck, lint e testes antes).
 - Service worker próprio ([`src/sw/sw.ts`](src/sw/sw.ts), vite-plugin-pwa em modo _injectManifest_ com Workbox): app pré-carregado para uso offline; dados da PokéAPI em _stale-while-revalidate_ e sprites/artes em _cache-first_. Também recebe as notificações (veja abaixo).
 - Quando sai uma versão nova, o app mostra um aviso com o botão **Atualizar**.
-- Na primeira abertura depois de uma atualização, a janela **Oba! Nova atualização!** mostra as novidades uma vez (quem acabou de instalar não vê). Em Ajustes > Sobre, **Ver novidades** mostra todas. As novidades ficam em [`src/features/news/changelog.ts`](src/features/news/changelog.ts): cada versão publicada ganha uma entrada e sobe o `version` do `package.json` para o mesmo número (um teste confere).
+- Na primeira abertura depois de uma atualização, a janela **Oba! Nova atualização!** mostra as novidades de todas as versões que a pessoa ainda não viu, da mais nova para a mais antiga (quem acabou de instalar não vê). Em Ajustes > Sobre, **Ver novidades** mostra todas. As novidades ficam em [`src/features/news/changelog.ts`](src/features/news/changelog.ts): cada versão publicada ganha uma entrada e sobe o `version` do `package.json` para o mesmo número (um teste confere).
 - Os dados (Pokémon do dia, histórico) ficam no aparelho, então cada dispositivo tem a própria sequência.
 - O workflow `.github/workflows/keepalive.yml` chama o servidor de notificações uma vez por dia, para o projeto gratuito do Supabase não ser pausado depois de 7 dias parado.
 
@@ -59,7 +59,9 @@ Código: [`src/features/daily/`](src/features/daily/).
 
 - Cada dia em que o Pokémon do dia é revelado no próprio dia vale 1 moeda; revelar depois, pelo Histórico, não vale. Os dias revelados antes da versão 0.11.0 também contam. Hoje mostra "+1 moeda" e o saldo depois da revelação.
 - O saldo não é gravado: são as moedas ganhas (tiradas do histórico) menos as compras ([`src/domain/coins.ts`](src/domain/coins.ts)).
-- **Loja** (`/mochila/loja`): os itens de evolução que podem cair nas capturas, em Pedras (10 moedas) e Outros itens (20 moedas), com a linha "Útil para" quando algum Pokémon capturado pode usar o item ([`src/domain/shop.ts`](src/domain/shop.ts)). Comprar pede confirmação.
+- **Loja** (`/mochila/loja`): os itens de evolução que podem cair nas capturas; pedras custam 10 moedas e os outros itens, 20 ([`src/domain/shop.ts`](src/domain/shop.ts)). Cada item mostra a linha "Útil para" quando algum Pokémon capturado pode usá-lo. Comprar pede confirmação.
+- Filtros da Loja: Todos (separado por categoria), Úteis para você, Pedras, Para segurar, Doces e maçãs e Relíquias. O filtro fica no endereço (`?filtro=`), então voltar de um item mantém a escolha. As categorias estão em [`src/domain/itemCatalog.ts`](src/domain/itemCatalog.ts).
+- **Ficha do item** (`/mochila/itens/:item`, aberta pela Loja, pela Mochila e pelas etiquetas da tela Evoluir): imagem, categoria, preço (ou "Não vendido na Loja"), quantos você tem, uma descrição de uso e a lista de evoluções com o item e as outras condições. Espécie ainda não descoberta aparece como "???". Quem você capturou e pode evoluir ganha o link para a tela Evoluir.
 - Cada compra é gravada (`Purchase`: dia, hora, item e o preço pago) numa transação que confere o saldo, então dois toques não compram duas vezes.
 
 ## Notificações
@@ -117,7 +119,9 @@ Termos oficiais seguem as mídias brasileiras (ex.: "Poké Bola", "Fruta").
 
 As duas últimas fontes vêm do [TCGdex](https://github.com/tcgdex/cards-database) (MIT).
 
-O que não tem nome oficial aparece em inglês, sem tradução nossa. Hoje são cerca de 60% dos golpes. Ainda não existem nomes nem descrições oficiais de habilidades em PT-BR, nem textos dos jogos principais. "Pokémon Ventos e Ondas" (2027), o primeiro jogo principal em português, deve virar a fonte principal.
+O que não tem nome oficial aparece em inglês, sem tradução nossa. Hoje são cerca de 60% dos golpes.
+
+**Exceção, itens de evolução:** só 9 dos 48 têm nome oficial em PT-BR. Os outros 39 usam um nome traduzido pelo PokéDaily, de acordo com o contexto do item, e todos os 48 têm uma descrição nossa. Os dois ficam em [`src/data/i18n/items-pd-pt-BR.json`](src/data/i18n/items-pd-pt-BR.json), mantido à mão. Nome oficial sempre tem prioridade. A ficha do item mostra "Tradução PokéDaily" e o nome em inglês. Ainda não existem nomes nem descrições oficiais de habilidades em PT-BR, nem textos dos jogos principais. "Pokémon Ventos e Ondas" (2027), o primeiro jogo principal em português, deve virar a fonte principal.
 
 `npm run i18n:build` regenera `src/data/i18n/species-pt-BR.json`.
 

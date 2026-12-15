@@ -283,3 +283,11 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* An item tag opens the item page. */
+.tagLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--px);
+  text-underline-offset: 3px;
+}

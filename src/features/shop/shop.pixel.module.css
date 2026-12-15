@@ -237,3 +237,61 @@
   justify-content: flex-end;
   gap: 10px;
 }
+
+/* Category filters: a row of tabs that wraps on phones. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.filter,
+.filterOn {
+  composes: outline from '../../styles/pixel.module.css';
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 2px 12px;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.filter {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.filterOn {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.filter:focus-visible,
+.filterOn:focus-visible {
+  outline: calc(var(--px) * 2) solid var(--brand-500);
+  outline-offset: calc(var(--px) * 2);
+}
+
+.nameLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--px);
+  text-underline-offset: 3px;
+}
+
+.nameLink:hover {
+  color: var(--brand-700);
+}
+
+.emptyFilter {
+  composes: screen from '../../styles/pixel.module.css';
+  margin: var(--px);
+  padding: 12px 14px;
+  font-size: 1.05rem;
+  color: var(--ink);
+}

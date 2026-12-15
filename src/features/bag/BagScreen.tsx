@@ -8,6 +8,7 @@ import { useDiscovered } from '@/features/collection/queries';
 import { itemSprite, useItemName } from '@/features/companion/items';
 import { PokemonThumb } from '@/features/pokemon/PokemonThumb';
 import { useTerms } from '@/features/pokemon/queries';
+import { itemPath } from '@/features/items/itemPath';
 import { useSkin, useSkinStyles } from '@/theme/useSkin';
 import pastelStyles from './bag.pastel.module.css';
 import pixelStyles from './bag.pixel.module.css';
@@ -93,7 +94,7 @@ function BagItem({ entry, label }: { entry: BagEntry; label: (id: number) => str
           {sprite && <img className={styles.sprite} src={sprite} alt="" width={48} height={48} />}
         </span>
         <h2 className={styles.name} id={titleId} lang={name?.lang}>
-          {name?.text}
+          <Link to={itemPath(entry.item)}>{name?.text}</Link>
         </h2>
         <span className={styles.count} aria-label={`Quantidade: ${entry.count}`}>
           ×{entry.count}

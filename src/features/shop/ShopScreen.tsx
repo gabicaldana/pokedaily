@@ -1,40 +1,55 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Button, Skeleton } from '@/components/ui/primitives';
 import { EmptyState } from '@/components/ui/states';
 import { Icon } from '@/components/ui/Icon';
+import { ITEM_CATEGORIES, ITEM_CATEGORY_LABELS, type ItemCategory } from '@/domain/itemCatalog';
 import { speciesName } from '@/domain/speciesIndex';
 import { itemSprite, useItemName } from '@/features/companion/items';
+import { itemPath } from '@/features/items/itemPath';
 import { useTerms } from '@/features/pokemon/queries';
-import { PurchaseConflict } from '@/services/storage/storage';
 import { BuyConfirm } from './BuyConfirm';
+import { buyErrorMessage } from './buyErrorMessage';
 import { useBuyItem, useCoins, useShop, type ShopRow } from './queries';
-import { ShopError } from './shopService';
 import { useShopStyles } from './useShopStyles';
 import { Wallet } from './Wallet';
 
-const buyErrorMessage = (error: unknown) =>
-  error instanceof PurchaseConflict || error instanceof ShopError
-    ? error.message
-    : 'Não deu para concluir a compra. Tente de novo.';
+/** Shop filters, kept in the address (?filtro=) so coming back from an item keeps it. */
+const FILTERS = [
+  { key: 'todos', label: 'Todos' },
+  { key: 'uteis', label: 'Úteis para você' },
+  { key: 'pedras', label: ITEM_CATEGORY_LABELS.stone, category: 'stone' },
+  { key: 'segurar', label: ITEM_CATEGORY_LABELS.held, category: 'held' },
+  { key: 'doces', label: ITEM_CATEGORY_LABELS.sweet, category: 'sweet' },
+  { key: 'reliquias', label: ITEM_CATEGORY_LABELS.relic, category: 'relic' },
+] as const satisfies readonly { key: string; label: string; category?: ItemCategory }[];
 
-/** Shop: evolution items for coins, stones first, with who could use each one. */
+type FilterKey = (typeof FILTERS)[number]['key'];
+
+const toFilter = (value: string | null): FilterKey =>
+  FILTERS.find((f) => f.key === value)?.key ?? 'todos';
+
+/** Shop: evolution items for coins, filtered by kind, each linking to its page. */
 export function ShopScreen() {
   const styles = useShopStyles();
   const { rows, isError } = useShop();
   const { balance } = useCoins();
   const terms = useTerms().data;
   const buy = useBuyItem();
+  const [params, setParams] = useSearchParams();
+  const filter = toFilter(params.get('filtro'));
   const [chosen, setChosen] = useState<ShopRow | null>(null);
   const [bought, setBought] = useState<string | null>(null);
 
   // Stones keep their fixed order; the other items go by the name shown.
-  const others = useMemo(() => {
+  const sorted = useMemo(() => {
     if (!rows) return undefined;
     const name = (item: string) => terms?.item(item).text ?? item;
-    return rows
-      .filter((r) => !r.stone)
-      .sort((a, b) => name(a.item).localeCompare(name(b.item), 'pt-BR'));
+    return [...rows].sort(
+      (a, b) =>
+        Number(b.category === 'stone') - Number(a.category === 'stone') ||
+        (a.category === 'stone' ? 0 : name(a.item).localeCompare(name(b.item), 'pt-BR')),
+    );
   }, [rows, terms]);
 
   if (isError) {
@@ -48,7 +63,7 @@ export function ShopScreen() {
     );
   }
 
-  if (!rows || !others || balance === undefined) {
+  if (!sorted || balance === undefined) {
     return (
       <div className={styles.page} aria-busy="true">
         <Skeleton height={56} />
@@ -74,6 +89,27 @@ export function ShopScreen() {
     });
   };
 
+  const choose = (key: FilterKey) => {
+    setBought(null);
+    setParams(key === 'todos' ? {} : { filtro: key }, { replace: true });
+  };
+
+  const current = FILTERS.find((f) => f.key === filter)!;
+  const sections: { title: string; rows: ShopRow[] }[] =
+    filter === 'todos'
+      ? ITEM_CATEGORIES.map((c) => ({
+          title: ITEM_CATEGORY_LABELS[c],
+          rows: sorted.filter((r) => r.category === c),
+        })).filter((s) => s.rows.length > 0)
+      : [
+          {
+            title: current.label,
+            rows: sorted.filter((r) =>
+              'category' in current ? r.category === current.category : r.users.length > 0,
+            ),
+          },
+        ];
+
   return (
     <div className={styles.page}>
       <Wallet />
@@ -81,15 +117,39 @@ export function ShopScreen() {
         Cada Pokémon do dia revelado no próprio dia vale 1 moeda. O que você comprar vai direto para
         a <Link to="/mochila">Mochila</Link>.
       </p>
+
+      <div className={styles.filters} role="group" aria-label="Filtrar itens">
+        {FILTERS.map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            className={f.key === filter ? styles.filterOn : styles.filter}
+            aria-pressed={f.key === filter}
+            onClick={() => choose(f.key)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
       {bought && <BoughtNotice item={bought} />}
 
-      <ShelfSection
-        title="Pedras"
-        rows={rows.filter((r) => r.stone)}
-        balance={balance}
-        onBuy={open}
-      />
-      <ShelfSection title="Outros itens" rows={others} balance={balance} onBuy={open} />
+      {sections[0]?.rows.length === 0 ? (
+        <p className={styles.emptyFilter}>
+          Nenhum dos seus Pokémon capturados usa itens da Loja agora. Capture mais Pokémon do dia
+          para ver o que eles podem usar.
+        </p>
+      ) : (
+        sections.map((s) => (
+          <ShelfSection
+            key={s.title}
+            title={s.title}
+            rows={s.rows}
+            balance={balance}
+            onBuy={open}
+          />
+        ))
+      )}
 
       {chosen && (
         <BuyConfirm
@@ -106,7 +166,7 @@ export function ShopScreen() {
   );
 }
 
-function BoughtNotice({ item }: { item: string }) {
+export function BoughtNotice({ item }: { item: string }) {
   const styles = useShopStyles();
   const name = useItemName(item);
   return (
@@ -163,8 +223,10 @@ function ShelfItem({
         {sprite && <img className={styles.sprite} src={sprite} alt="" width={48} height={48} />}
       </span>
       <div className={styles.info}>
-        <h3 className={styles.name} lang={name?.lang}>
-          {name?.text}
+        <h3 className={styles.name}>
+          <Link to={itemPath(row.item)} className={styles.nameLink} lang={name?.lang}>
+            {name?.text}
+          </Link>
         </h3>
         {users.length > 0 && <p className={styles.users}>Útil para: {users.join(', ')}</p>}
         {row.held > 0 && <p className={styles.held}>Na mochila: {row.held}</p>}

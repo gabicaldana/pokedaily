@@ -12,8 +12,13 @@ describe('unseenReleases', () => {
     expect(unseenReleases(list, null, false)).toEqual([]);
   });
 
-  it('shows only the latest to someone who used the app before news existed', () => {
-    expect(versions(unseenReleases(list, null, true))).toEqual(['0.11.0']);
+  it('shows every release to someone who used the app before news existed', () => {
+    expect(versions(unseenReleases(list, null, true))).toEqual([
+      '0.11.0',
+      '0.10.2',
+      '0.10.0',
+      '0.9.0',
+    ]);
   });
 
   it('shows every release newer than the one seen, newest first', () => {

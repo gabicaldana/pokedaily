@@ -55,3 +55,11 @@
     var(--px) 0 0 0 var(--ink),
     calc(var(--px) * 3) calc(var(--px) * 3) 0 0 rgb(29 43 34 / 0.2);
 }
+
+/*
+ * The small margin above is for boxes inside the page. A modal <dialog> needs the
+ * browser's auto margin, or it sticks to the top-left corner instead of centring.
+ */
+:where(dialog.dialog:modal) {
+  margin: auto;
+}

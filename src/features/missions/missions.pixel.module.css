@@ -1,0 +1,471 @@
+/* Missions, pixel skin: framed place cards over the habitat scenes and comic-strip panels. */
+
+.page {
+  display: grid;
+  gap: 16px;
+}
+
+.action {
+  margin-top: 16px;
+}
+
+.counter {
+  composes: outline from '../../styles/pixel.module.css';
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 14px 2px 4px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger-ink);
+  font-weight: 700;
+}
+
+.section {
+  display: grid;
+  gap: 12px;
+}
+
+.section h2.sectionTitle {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: normal;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- Places ---------- */
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place {
+  composes: frame from '../../styles/pixel.module.css';
+  display: grid;
+  width: calc(100% - var(--px) * 2);
+  height: calc(100% - var(--px) * 2);
+  padding: 0;
+  border: none;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.place:hover:not(:disabled) {
+  transform: translate(calc(var(--px) * -1), calc(var(--px) * -1));
+}
+
+.place:focus-visible {
+  outline: calc(var(--px) * 2) solid var(--brand-500);
+  outline-offset: calc(var(--px) * 2);
+}
+
+.place:disabled {
+  cursor: default;
+}
+
+.place:disabled .placeScene {
+  filter: grayscale(0.85) opacity(0.6);
+}
+
+.placeScene {
+  position: relative;
+  display: block;
+  height: 84px;
+  overflow: hidden;
+  border-bottom: var(--px) solid var(--ink);
+}
+
+.placeInfo {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px 10px;
+}
+
+.placeName {
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.placeTypes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.placeCount {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Who goes ---------- */
+
+.pickerHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.backButton {
+  gap: 6px;
+}
+
+.banner {
+  composes: outline from '../../styles/pixel.module.css';
+  position: relative;
+  height: 96px;
+  overflow: hidden;
+}
+
+.members {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member {
+  composes: frame from '../../styles/pixel.module.css';
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - var(--px) * 2);
+  padding: 8px 10px;
+  border: none;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.member:hover:not(:disabled) {
+  background: var(--paper-2);
+}
+
+.member:focus-visible {
+  outline: calc(var(--px) * 2) solid var(--brand-500);
+  outline-offset: calc(var(--px) * 2);
+}
+
+.member:disabled {
+  cursor: default;
+  color: var(--text-muted);
+}
+
+.memberThumb {
+  composes: screen from '../../styles/pixel.module.css';
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: var(--px);
+}
+
+.memberInfo {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.memberName {
+  font-size: 1.2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.memberNote {
+  font-size: 0.95rem;
+}
+
+/* ---------- The mission out ---------- */
+
+.mission {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.missionScene {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  border-bottom: var(--px) solid var(--ink);
+}
+
+.missionThumb,
+.panelContent {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+}
+
+.missionBody {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.mission h2.missionTitle {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.missionText {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.progress {
+  composes: screen from '../../styles/pixel.module.css';
+  height: 18px;
+  margin: var(--px);
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--brand-500) 0 9px, var(--screen-dark) 9px 12px);
+  transition: width 400ms steps(6, end);
+}
+
+.openButton {
+  justify-self: start;
+  gap: 8px;
+}
+
+/* ---------- Send confirmation ---------- */
+
+.confirm {
+  composes: dialog from '../../styles/pixel.module.css';
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: none;
+  color: var(--ink);
+}
+
+.confirm::backdrop,
+.story::backdrop {
+  background: rgb(29 43 34 / 0.55);
+}
+
+.confirmBody {
+  display: grid;
+  gap: 12px;
+  padding: 18px 16px;
+}
+
+.confirmBody h2.confirmTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.confirmText {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.confirmNote {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------- The story (comic strip) ---------- */
+
+.story {
+  composes: dialog from '../../styles/pixel.module.css';
+  width: min(480px, calc(100vw - 16px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: none;
+  color: var(--ink);
+}
+
+.storyBody {
+  display: grid;
+  gap: 14px;
+  padding: 16px 14px;
+}
+
+.storyBody h2.storyTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 10px;
+  background: var(--ink);
+  list-style: none;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: #fffef6;
+  animation: panelIn 260ms steps(3, end) both;
+  animation-delay: calc(var(--i) * 650ms);
+}
+
+/* Leaving and the event side by side; coming back and the friend take a whole row. */
+.panel:nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.panelScene,
+.panelPlain {
+  position: relative;
+  height: 112px;
+  overflow: hidden;
+  border-bottom: var(--px) solid var(--ink);
+}
+
+.panelPlain {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--highlight-100, #fff3c4) 0 6px,
+    #fffef6 6px 12px
+  );
+}
+
+.panelPlain .panelContent {
+  position: static;
+  transform: none;
+}
+
+.panelFriend .panelScene {
+  height: 132px;
+}
+
+.caption {
+  margin: 0;
+  padding: 8px;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.loot {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lootItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.lootSprite {
+  image-rendering: pixelated;
+}
+
+.duo {
+  position: relative;
+  display: flex;
+  gap: 18px;
+}
+
+.friendBurst {
+  position: absolute;
+  inset: 0;
+}
+
+.nameLink {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  text-decoration-thickness: var(--px);
+  text-underline-offset: 3px;
+}
+
+/* No underline at rest; it shows under the mouse or keyboard focus. */
+.nameLink:hover,
+.nameLink:focus-visible {
+  text-decoration: underline;
+}
+
+.storyClose {
+  justify-self: end;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 359px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+
+  .place:hover:not(:disabled) {
+    transform: none;
+  }
+}

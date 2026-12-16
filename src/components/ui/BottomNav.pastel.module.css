@@ -5,7 +5,7 @@
   transform: translateX(-50%);
   width: min(440px, calc(100% - 32px));
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 4px;
   padding: 6px;
   background: var(--surface-glass);
@@ -33,6 +33,23 @@
     color var(--dur-med) var(--ease-out);
 }
 
+.iconBox {
+  position: relative;
+  display: flex;
+}
+
+/* A mission is back: a soft dot on the flag. */
+.dot {
+  position: absolute;
+  top: -2px;
+  right: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f07f6a;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
 .icon {
   width: 22px;
   height: 22px;
@@ -50,4 +67,18 @@
 
 .active .icon {
   transform: translateY(-1px) scale(1.08);
+}
+
+/* Six labels at 320 px: a wider bar, no side padding and a slightly smaller font. */
+@media (max-width: 340px) {
+  .nav {
+    width: calc(100% - 12px);
+    gap: 0;
+    padding: 4px;
+  }
+
+  .item {
+    padding-inline: 0;
+    font-size: 0.68rem;
+  }
 }

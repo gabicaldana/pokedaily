@@ -12,7 +12,8 @@ import type {
  * Pokémon the user has actually met: revealed on their own day. Draws still hidden (or
  * only peeked at later, from the History) are saved in the collection at draw time, so
  * they must be left out here. Collection rows with no history at all are kept, and so
- * are both species of every evolution (the new one may have been drawn but never met).
+ * are both species of every evolution (the new one may have been drawn but never met)
+ * and the Pokémon that came back from a mission.
  */
 export function discoveredEntries(
   history: readonly HistoryEntry[],
@@ -27,7 +28,11 @@ export function discoveredEntries(
   }
   for (const e of evolutions) met.add(e.from).add(e.to);
   return Object.values(collection).filter(
-    (c) => met.has(c.pokemonId) || !drawn.has(c.pokemonId) || c.evolvedFrom !== undefined,
+    (c) =>
+      met.has(c.pokemonId) ||
+      !drawn.has(c.pokemonId) ||
+      c.evolvedFrom !== undefined ||
+      c.metOnMission !== undefined,
   );
 }
 

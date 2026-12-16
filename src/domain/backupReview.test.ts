@@ -57,6 +57,7 @@ const coherent: UserData = {
   companion: { pokemonId: 7, lastBondDay: '2026-12-02' },
   evolutions: [{ dateKey: '2026-12-02', from: 133, to: 134, item: 'water-stone' }],
   purchases: [],
+  missions: [],
 };
 
 describe('reviewBackup', () => {

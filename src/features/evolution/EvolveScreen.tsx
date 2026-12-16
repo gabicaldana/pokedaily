@@ -13,6 +13,7 @@ import {
   useCollection,
   useDiscovered,
   useEvolutions,
+  useMissions,
   usePurchases,
   useHistory,
 } from '@/features/collection/queries';
@@ -38,6 +39,7 @@ export function EvolveScreen({ pokemonId }: { pokemonId: number }) {
   const collection = useCollection().data;
   const evolutions = useEvolutions().data;
   const purchases = usePurchases().data;
+  const missions = useMissions().data;
   const companion = useCompanionState().data;
   const discovered = useDiscovered().data;
   const hour = useHour();
@@ -63,7 +65,15 @@ export function EvolveScreen({ pokemonId }: { pokemonId: number }) {
     );
   }
 
-  if (!history || !collection || !evolutions || !purchases || !companion || !discovered) {
+  if (
+    !history ||
+    !collection ||
+    !evolutions ||
+    !purchases ||
+    !missions ||
+    !companion ||
+    !discovered
+  ) {
     return (
       <div className={styles.stack} aria-busy="true">
         <Skeleton width="100%" height={100} />
@@ -94,6 +104,7 @@ export function EvolveScreen({ pokemonId }: { pokemonId: number }) {
     hour,
     evolutions,
     purchases,
+    missions,
   );
   const options = evolveOptions(pokemonId, ctx, collection);
   const known = new Set(discovered.map((d) => d.pokemonId));

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { CaptureOutcome } from '@/domain/capture';
 import { evolutionContext } from '@/domain/companion';
 import { evolveOptions, recaptureBlock } from '@/domain/evolve';
+import { isBack, missionPlace, openMission, sameMission } from '@/domain/missions';
 import type { CollectionEntry, Pokemon } from '@/domain/models';
 import { getIndexEntry, speciesName } from '@/domain/speciesIndex';
 import { Icon } from '@/components/ui/Icon';
@@ -10,6 +11,7 @@ import { formatDateKey } from '@/lib/date';
 import { bondDaysLabel, GENDER_LABELS } from '@/lib/i18n';
 import { useChooseCompanion, useCompanion } from '@/features/companion/queries';
 import { useHour } from '@/features/evolution/queries';
+import { clockLabel, useNow } from '@/features/missions/queries';
 import { CaptureAnimation } from './capture/CaptureAnimation';
 import { CaptureReward } from './capture/CaptureReward';
 import {
@@ -17,6 +19,7 @@ import {
   useCollection,
   useDiscovered,
   useEvolutions,
+  useMissions,
   usePurchases,
   useHistory,
   useUpdateCollectionEntry,
@@ -33,6 +36,8 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
   const discovered = useDiscovered().data;
   const history = useHistory().data;
   const evolutions = useEvolutions().data;
+  const missions = useMissions().data;
+  const now = useNow();
   const update = useUpdateCollectionEntry();
   const capture = useCapture();
   const companion = useCompanion();
@@ -40,7 +45,7 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
   const [celebrating, setCelebrating] = useState(false);
   const [reward, setReward] = useState<CaptureOutcome | null>(null);
   const endCelebration = useCallback(() => setCelebrating(false), []);
-  if (!discovered || !history || !evolutions) return null;
+  if (!discovered || !history || !evolutions || !missions) return null;
 
   const entry = discovered.find((e) => e.pokemonId === pokemonId);
   if (!entry) {
@@ -56,6 +61,11 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
   const isCompanion = companion?.entry?.pokemonId === pokemonId;
   // A species the user evolved comes back only by meeting a new one.
   const blocked = entry.captured ? undefined : recaptureBlock(pokemonId, history, evolutions);
+  // Away on a mission (until what it brought is opened): it stays as it is.
+  const open = openMission(missions);
+  const away = open?.pokemonId === pokemonId ? open : undefined;
+  const awayAt = away && missionPlace(away.place)?.at;
+  const friendOf = entry.metOnMission && missions.find((m) => sameMission(m, entry.metOnMission!));
 
   return (
     <>
@@ -64,7 +74,7 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
           type="button"
           className={`${styles.action} ${styles.actionCapture}`}
           aria-pressed={entry.captured}
-          disabled={!!blocked}
+          disabled={!!blocked || !!away}
           onClick={() => {
             if (entry.captured) {
               setReward(null);
@@ -93,6 +103,7 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
             type="button"
             className={`${styles.action} ${styles.actionCompanion}`}
             aria-pressed={isCompanion}
+            disabled={!!away}
             onClick={() => choose.mutate(isCompanion ? null : pokemonId)}
           >
             <Icon name="companion" size={32} />
@@ -102,13 +113,29 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
             </span>
           </button>
         )}
-        {entry.captured && <EvolveAction entry={entry} />}
+        {entry.captured && !away && <EvolveAction entry={entry} />}
         {celebrating && <CaptureAnimation pokemon={pokemon} onDone={endCelebration} />}
       </div>
       {blocked && (
         <p className={styles.notDiscovered}>
           Você evoluiu seu {name}. Para capturar outro, ele precisa aparecer de novo como seu
           Pokémon do dia ou num encontro extra.
+        </p>
+      )}
+      {away && (
+        <p className={styles.evolvedFrom}>
+          {isBack(away, now)
+            ? `${name} voltou da missão ${awayAt ?? ''}. `
+            : `${name} está em missão ${awayAt ?? ''} até as ${clockLabel(away.endsAt)}. `}
+          <Link to="/missoes">{isBack(away, now) ? 'Ver o que trouxe' : 'Ver a missão'}</Link>.
+        </p>
+      )}
+      {friendOf && (
+        <p className={styles.evolvedFrom}>
+          Fez amizade com{' '}
+          <Link to={`/pokemon/${friendOf.pokemonId}`}>{speciesName(friendOf.pokemonId)}</Link> numa
+          missão {missionPlace(friendOf.place)?.at ?? ''} em{' '}
+          {formatDateKey(friendOf.reward?.dateKey ?? friendOf.dateKey)}.
         </p>
       )}
       {entry.evolvedFrom && (
@@ -139,8 +166,9 @@ function EvolveAction({ entry }: { entry: CollectionEntry }) {
   const collection = useCollection().data;
   const evolutions = useEvolutions().data;
   const purchases = usePurchases().data;
+  const missions = useMissions().data;
   const hour = useHour();
-  if (!history || !collection || !evolutions || !purchases) return null;
+  if (!history || !collection || !evolutions || !purchases || !missions) return null;
 
   const ctx = evolutionContext(
     entry,
@@ -150,6 +178,7 @@ function EvolveAction({ entry }: { entry: CollectionEntry }) {
     hour,
     evolutions,
     purchases,
+    missions,
   );
   const options = evolveOptions(entry.pokemonId, ctx, collection);
   if (options.length === 0) return null;

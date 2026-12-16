@@ -1,11 +1,20 @@
 import type { UserData } from '@/domain/backup';
 import { coinBalance } from '@/domain/coins';
 import { extraBlock, nextExtra } from '@/domain/extraDraws';
+import {
+  isBack,
+  memberBlock,
+  missionBlock,
+  missionPlace,
+  missionsOn,
+  sameMission,
+} from '@/domain/missions';
 import type {
   CollectionEntry,
   CompanionState,
   EvolutionEvent,
   HistoryEntry,
+  Mission,
   Purchase,
 } from '@/domain/models';
 
@@ -41,8 +50,9 @@ export function checkPurchase(
   history: readonly HistoryEntry[],
   purchases: readonly Purchase[],
   purchase: Purchase,
+  missions: readonly Mission[] = [],
 ): void {
-  if (coinBalance(history, purchases) < purchase.price) {
+  if (coinBalance(history, purchases, missions) < purchase.price) {
     throw new PurchaseConflict('Moedas insuficientes para esta compra.');
   }
 }
@@ -60,14 +70,73 @@ export function checkExtraReveal(
   history: readonly HistoryEntry[],
   purchases: readonly Purchase[],
   entry: HistoryEntry,
+  missions: readonly Mission[] = [],
 ): void {
   const next = nextExtra(history, entry.dateKey);
-  const block = extraBlock(history, entry.dateKey, coinBalance(history, purchases));
+  const block = extraBlock(history, entry.dateKey, coinBalance(history, purchases, missions));
   if (block === 'coins') {
     throw new ExtraRevealConflict('Moedas insuficientes para este encontro.');
   }
   if (block !== null || entry.extra !== next.n || entry.price !== next.price) {
     throw new ExtraRevealConflict('Este encontro já não é possível. Abra a tela de novo.');
+  }
+}
+
+/**
+ * The mission no longer fits what is stored (a second tap, another tab, the Pokémon left
+ * or became the companion): nothing was written.
+ */
+export class MissionConflict extends Error {
+  override name = 'MissionConflict';
+}
+
+/** Throws MissionConflict unless `mission` can be sent now. */
+export function checkMissionStart(
+  missions: readonly Mission[],
+  collection: Readonly<Record<number, CollectionEntry>>,
+  companion: CompanionState,
+  mission: Mission,
+  typesOf: (pokemonId: number) => readonly string[],
+): void {
+  const place = missionPlace(mission.place);
+  const block = missionBlock(missions, mission.dateKey);
+  if (block === 'tired') {
+    throw new MissionConflict('Hoje já foram duas missões. Amanhã tem mais.');
+  }
+  const slot = missionsOn(missions, mission.dateKey).length + 1;
+  if (
+    block !== null ||
+    !place ||
+    mission.slot !== slot ||
+    memberBlock(
+      place,
+      mission.pokemonId,
+      typesOf(mission.pokemonId),
+      collection,
+      companion.pokemonId,
+    )
+  ) {
+    throw new MissionConflict('Essa missão já não é possível. Abra a tela de novo.');
+  }
+}
+
+/** Throws MissionConflict unless `claimed` is a mission that is back and not opened yet. */
+export function checkMissionClaim(
+  missions: readonly Mission[],
+  collection: Readonly<Record<number, CollectionEntry>>,
+  claimed: Mission,
+): void {
+  const stored = missions.find((m) => sameMission(m, claimed));
+  const friend = claimed.reward?.friend;
+  if (
+    !stored ||
+    stored.claimedAt !== undefined ||
+    !claimed.claimedAt ||
+    !claimed.reward ||
+    !isBack(stored, new Date(claimed.claimedAt)) ||
+    (friend && collection[friend])
+  ) {
+    throw new MissionConflict('O que essa missão trouxe já foi aberto. Abra a tela de novo.');
   }
 }
 
@@ -113,6 +182,20 @@ export interface AppStorage {
    * Throws PurchaseConflict, writing nothing, if the coins no longer pay for it.
    */
   savePurchase(purchase: Purchase): Promise<void>;
+  /** Missions sent, in the order they were sent. */
+  getMissions(): Promise<Mission[]>;
+  /**
+   * Records a mission sent now, checking against what is stored in the same write (one at
+   * a time, two per day, a captured Pokémon that isn't the companion, a place of its type).
+   * Throws MissionConflict, writing nothing, when it no longer fits.
+   */
+  startMission(mission: Mission, typesOf: (pokemonId: number) => readonly string[]): Promise<void>;
+  /**
+   * Records what a mission brought (`claimed` with claimedAt and reward) and, when a new
+   * Pokémon came with it, its Pokédex row, all in one write. Throws MissionConflict,
+   * writing nothing, if it was already opened.
+   */
+  claimMission(claimed: Mission, friend?: CollectionEntry): Promise<void>;
   getPushDevice(): Promise<PushDevice | null>;
   /** Saves the push registration, or deletes it with null. */
   savePushDevice(device: PushDevice | null): Promise<void>;

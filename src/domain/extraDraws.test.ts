@@ -132,6 +132,7 @@ describe('extra reveals in backups', () => {
     companion: { pokemonId: null, lastBondDay: null },
     evolutions: [],
     purchases: [],
+    missions: [],
   };
 
   it('keep several entries on one day through a copy', () => {

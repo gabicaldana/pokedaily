@@ -16,6 +16,15 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '0.14.0',
+    date: '2026-12-16',
+    items: [
+      'Novo: missões! Na aba Missões, escolha um lugar e envie um Pokémon capturado. Cada lugar recebe os tipos que combinam com ele, como o Mar para os de Água.',
+      'Cada missão dura 5 horas. Dá para enviar uma por vez e até duas por dia; o companheiro fica com você.',
+      'Quando uma missão volta, a aba Missões ganha um aviso. Abra para ver a história do que aconteceu.',
+    ],
+  },
+  {
     version: '0.13.0',
     date: '2026-12-15',
     items: [

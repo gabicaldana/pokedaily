@@ -81,6 +81,40 @@ export interface CollectionEntry {
   bondDays?: number;
   /** Present when this Pokémon was obtained by evolving another one. */
   evolvedFrom?: { pokemonId: number; dateKey: string };
+  /** Present when this Pokémon befriended one sent on a mission (see domain/missions). */
+  metOnMission?: MissionKey;
+}
+
+/** Identity of a mission: the day it was sent and its order in that day (1, 2). */
+export interface MissionKey {
+  dateKey: string;
+  slot: number;
+}
+
+/**
+ * What a mission brought back (see domain/missions rollMissionReward). Rolled once, when
+ * it is received, and kept as it was: receiving or restoring again never rolls again.
+ */
+export interface MissionReward {
+  /** Local date it was received, YYYY-MM-DD (the coins and the item count from then). */
+  dateKey: string;
+  coins: number;
+  item: string | null;
+  /** A new species that came back with it, already captured. */
+  friend: number | null;
+}
+
+/** A captured Pokémon sent on a day mission (Stage 11.4). */
+export interface Mission extends MissionKey {
+  /** Place id (see domain/missions MISSION_PLACES). */
+  place: string;
+  pokemonId: number;
+  /** ISO timestamps. */
+  startedAt: string;
+  endsAt: string;
+  /** Absent until the user opens what it brought. */
+  claimedAt?: string;
+  reward?: MissionReward;
 }
 
 /** The chosen companion and the last day that gave a bond day (to any companion). */

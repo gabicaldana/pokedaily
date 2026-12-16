@@ -22,7 +22,10 @@ const met = (dateKey: string, pokemonId: number, item?: string | null) => ({
   ...(item !== undefined ? { item } : {}),
 });
 
-/** A v5 user: items, a companion with bond days, an evolution and a late reveal. */
+/**
+ * A v6 user: items, a companion with bond days, an evolution, a late reveal, a mission
+ * that brought a friend back and one still out.
+ */
 const user: UserData = {
   userId: 'misty',
   history: [
@@ -70,10 +73,37 @@ const user: UserData = {
       favorite: false,
       gender: 'male',
     },
+    120: {
+      pokemonId: 120,
+      discoveredAt: '2026-12-02T19:00:00.000Z',
+      captured: true,
+      favorite: false,
+      metOnMission: { dateKey: '2026-12-02', slot: 1 },
+    },
   },
   companion: { pokemonId: 7, lastBondDay: '2026-12-04' },
   evolutions: [{ dateKey: '2026-12-03', from: 133, to: 134, item: 'water-stone' }],
   purchases: [],
+  missions: [
+    {
+      dateKey: '2026-12-02',
+      slot: 1,
+      place: 'sea',
+      pokemonId: 7,
+      startedAt: '2026-12-02T13:00:00.000Z',
+      endsAt: '2026-12-02T18:00:00.000Z',
+      claimedAt: '2026-12-02T19:00:00.000Z',
+      reward: { dateKey: '2026-12-02', coins: 3, item: 'water-stone', friend: 120 },
+    },
+    {
+      dateKey: '2026-12-04',
+      slot: 1,
+      place: 'volcano',
+      pokemonId: 4,
+      startedAt: '2026-12-04T13:00:00.000Z',
+      endsAt: '2026-12-04T18:00:00.000Z',
+    },
+  ],
 };
 
 async function readAll(storage: AppStorage): Promise<UserData> {
@@ -84,14 +114,15 @@ async function readAll(storage: AppStorage): Promise<UserData> {
     companion: await storage.getCompanion(),
     evolutions: await storage.getEvolutions(),
     purchases: await storage.getPurchases(),
+    missions: await storage.getMissions(),
   };
 }
 
 /** What the screens show, computed from the data: must not change across a round trip. */
 const derived = (d: UserData) => ({
-  bag: bagFrom(d.history, d.evolutions, d.purchases),
-  coins: coinBalance(d.history, d.purchases),
-  draw: [...excludedFromDraw(d.history, d.evolutions, TODAY)].sort((a, b) => a - b),
+  bag: bagFrom(d.history, d.evolutions, d.purchases, d.missions),
+  coins: coinBalance(d.history, d.purchases, d.missions),
+  draw: [...excludedFromDraw(d.history, d.evolutions, TODAY, d.missions)].sort((a, b) => a - b),
   discovered: discoveredEntries(d.history, d.collection, d.evolutions)
     .map((e) => e.pokemonId)
     .sort((a, b) => a - b),
@@ -109,7 +140,7 @@ const storages: [string, () => AppStorage][] = [
   ['IndexedDB', () => createIdbStorage(createStore(`pokedaily-test-${++stores}`, 'kv'))],
 ];
 
-describe.each(storages)('backup v5 round trip (%s)', (_name, create) => {
+describe.each(storages)('backup v6 round trip (%s)', (_name, create) => {
   it('saves, wipes and restores everything, and the screens show the same', async () => {
     const storage = create();
     await storage.replaceAll(user);
@@ -125,7 +156,7 @@ describe.each(storages)('backup v5 round trip (%s)', (_name, create) => {
     expect(wiped.userId).not.toBe('misty');
 
     const file = parseBackup(text);
-    expect(file.version).toBe(5);
+    expect(file.version).toBe(6);
     expect(file.skin).toBe('pastel');
     const { data, fixes } = reviewBackup(file, TODAY);
     expect(fixes).toEqual([]);
@@ -135,10 +166,10 @@ describe.each(storages)('backup v5 round trip (%s)', (_name, create) => {
     expect(byDay(after)).toEqual(byDay(user));
     expect(derived(after)).toEqual(derived(user));
     expect(derived(after)).toEqual({
-      bag: { 'water-stone': 1 },
-      coins: 3,
-      draw: [4, 7, 134],
-      discovered: [4, 7, 133, 134],
+      bag: { 'water-stone': 2 },
+      coins: 6,
+      draw: [4, 7, 120, 134],
+      discovered: [4, 7, 120, 133, 134],
       companion: 7,
     });
   });
@@ -170,6 +201,7 @@ describe.each(storages)('purchases (%s)', (_name, create) => {
     collection: {},
     companion: { pokemonId: null, lastBondDay: null },
     evolutions: [],
+    missions: [],
   };
   const stone = {
     dateKey: '2026-11-29',

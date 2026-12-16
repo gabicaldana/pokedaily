@@ -6,8 +6,28 @@ import { evolutions as ALL_EVOLUTIONS } from './evolutionRules';
 import { dayEntry, entryKey } from './extraDraws';
 import { recaptureBlock } from './evolve';
 import { seenOnTime } from './history';
-import type { CollectionEntry, EvolutionEvent, HistoryEntry, Purchase } from './models';
+import { itemPool } from './items';
+import {
+  DAY_MISSIONS_PER_DAY,
+  MISSION_COINS_MAX,
+  MISSION_COINS_MIN,
+  fitsPlace,
+  missionCoins,
+  missionItems,
+  missionKey,
+  missionPlace,
+  sortMissions,
+} from './missions';
+import type {
+  CollectionEntry,
+  EvolutionEvent,
+  HistoryEntry,
+  Mission,
+  Purchase,
+  SpeciesIndexEntry,
+} from './models';
 import { SHOP_ITEMS } from './shop';
+import { getIndexEntry } from './speciesIndex';
 
 /**
  * Something in a backup that is well formed but doesn't add up, and how it was fixed.
@@ -41,7 +61,21 @@ export type BackupFix =
   /** An extra reveal without its day's Pokémon revealed on time, or itself not revealed. */
   | { kind: 'extraWithoutDay'; dateKey: string; pokemonId: number }
   /** An extra reveal the coins earned by then didn't pay for was removed. */
-  | { kind: 'extraNotAffordable'; dateKey: string; pokemonId: number; price: number };
+  | { kind: 'extraNotAffordable'; dateKey: string; pokemonId: number; price: number }
+  /** A mission sent or received after today was removed. */
+  | { kind: 'futureMission'; dateKey: string; pokemonId: number }
+  /** A mission to a place the app doesn't know was removed. */
+  | { kind: 'unknownMissionPlace'; dateKey: string; pokemonId: number }
+  /** More than two missions on one day: the later ones were removed. */
+  | { kind: 'tooManyMissions'; dateKey: string; count: number }
+  /** A mission still out that can't be (another after it, or its Pokémon not free). */
+  | { kind: 'openMissionDropped'; dateKey: string; pokemonId: number }
+  /** What a mission brought didn't follow the rules: it was adjusted. */
+  | { kind: 'missionRewardFixed'; dateKey: string; pokemonId: number }
+  /** A Pokémon a mission brought back was missing from the Pokédex: it is back. */
+  | { kind: 'missionFriendRestored'; pokemonId: number }
+  /** A Pokémon marked as met on a mission that isn't in the copy: the mark was removed. */
+  | { kind: 'orphanMetOnMission'; pokemonId: number };
 
 export interface BackupReview {
   data: UserData;
@@ -55,6 +89,8 @@ export interface ReviewRules {
   items: ReadonlySet<string>;
   /** Items the shop sells (all of them when absent). */
   shopItems?: ReadonlySet<string>;
+  /** Species data, to check who a mission brought back (not checked when absent). */
+  species?: (id: number) => Pick<SpeciesIndexEntry, 'types' | 'legendary' | 'mythical'> | undefined;
 }
 
 const pairKey = (from: number, to: number) => `${from}>${to}`;
@@ -63,22 +99,25 @@ export const DEFAULT_REVIEW_RULES: ReviewRules = {
   evolutionPairs: new Set(ALL_EVOLUTIONS.map((e) => pairKey(e.from, e.to))),
   items: new Set(Object.keys(evolutionItems)),
   shopItems: new Set(SHOP_ITEMS),
+  species: getIndexEntry,
 };
 
 /**
- * Evolutions whose item was really in the bag when they happened (from a capture or the
- * shop). Items gained on a day can be spent that same day; evolutions are taken in date order, keeping their order
+ * Evolutions whose item was really in the bag when they happened (from a capture, the
+ * shop or a mission). Items gained on a day can be spent that same day; evolutions are taken in date order, keeping their order
  * within a day. An evolution whose item wasn't there keeps happening, spending nothing.
  */
 function spendOnlyOwnedItems(
   history: readonly HistoryEntry[],
   evolutions: readonly EvolutionEvent[],
   purchases: readonly Purchase[],
+  missions: readonly Mission[],
   fixes: BackupFix[],
 ): EvolutionEvent[] {
   const gains = [
     ...history.filter((h): h is HistoryEntry & { item: string } => typeof h.item === 'string'),
     ...purchases,
+    ...missionItems(missions),
   ].sort((a, b) => a.dateKey.localeCompare(b.dateKey));
   const order = evolutions
     .map((event, index) => ({ event, index }))
@@ -124,13 +163,14 @@ type Spending =
 
 /**
  * Purchases and extra reveals that could happen: purchases not after today and of an
- * item on sale, and both paid by the coins earned up to that day (coins of a day can be
+ * item on sale, and both paid by the coins earned up to that day (days and missions) (coins of a day can be
  * spent that same day). Taken in the order they were made; one that the balance didn't
  * cover is dropped and the next ones are checked against what is left.
  */
 function reviewSpending(
   purchases: readonly Purchase[],
   history: readonly HistoryEntry[],
+  missions: readonly Mission[],
   todayKey: string,
   rules: ReviewRules,
   fixes: BackupFix[],
@@ -160,7 +200,10 @@ function reviewSpending(
       fixes.push({ kind: 'futurePurchase', dateKey: s.dateKey, item: s.purchase.item });
     } else if ('purchase' in s && rules.shopItems && !rules.shopItems.has(s.purchase.item)) {
       fixes.push({ kind: 'unknownPurchase', dateKey: s.dateKey, item: s.purchase.item });
-    } else if (coinsEarned(history, s.dateKey) - spent >= s.price) {
+    } else if (
+      coinsEarned(history, s.dateKey) + missionCoins(missions, s.dateKey) - spent >=
+      s.price
+    ) {
       spent += s.price;
       if ('purchase' in s) kept.push(s.purchase);
     } else if ('purchase' in s) {
@@ -184,6 +227,68 @@ function reviewSpending(
     purchases: sortPurchases(kept),
     history: history.filter((h) => !dropped.has(entryKey(h))),
   };
+}
+
+/**
+ * Missions that could happen: sent and received by today, to a known place, at most two
+ * a day, and only the last one still out. What they brought follows the rules: 1 to 3
+ * coins, an item of the place, a friend of the place that isn't legendary or mythical.
+ */
+function reviewMissions(
+  input: readonly Mission[],
+  todayKey: string,
+  rules: ReviewRules,
+  fixes: BackupFix[],
+): Mission[] {
+  const kept: Mission[] = [];
+  const perDay = new Map<string, number>();
+  const dropped = new Map<string, number>();
+  for (const m of sortMissions(input)) {
+    const place = missionPlace(m.place);
+    if (m.dateKey > todayKey || (m.reward && m.reward.dateKey > todayKey)) {
+      fixes.push({ kind: 'futureMission', dateKey: m.dateKey, pokemonId: m.pokemonId });
+      continue;
+    }
+    if (!place) {
+      fixes.push({ kind: 'unknownMissionPlace', dateKey: m.dateKey, pokemonId: m.pokemonId });
+      continue;
+    }
+    const count = (perDay.get(m.dateKey) ?? 0) + 1;
+    if (count > DAY_MISSIONS_PER_DAY) {
+      dropped.set(m.dateKey, (dropped.get(m.dateKey) ?? 0) + 1);
+      continue;
+    }
+    perDay.set(m.dateKey, count);
+
+    let mission = m;
+    if (m.reward) {
+      const r = m.reward;
+      const coins = Math.min(MISSION_COINS_MAX, Math.max(MISSION_COINS_MIN, r.coins));
+      const item =
+        r.item && rules.items.has(r.item) && itemPool(place.types).includes(r.item) ? r.item : null;
+      const species = r.friend && rules.species ? rules.species(r.friend) : undefined;
+      const friend =
+        r.friend &&
+        (!rules.species ||
+          (species && !species.legendary && !species.mythical && fitsPlace(place, species.types)))
+          ? r.friend
+          : null;
+      if (coins !== r.coins || item !== r.item || friend !== r.friend) {
+        fixes.push({ kind: 'missionRewardFixed', dateKey: m.dateKey, pokemonId: m.pokemonId });
+        mission = { ...m, reward: { ...r, coins, item, friend } };
+      }
+    }
+    kept.push(mission);
+  }
+  for (const [dateKey, count] of dropped) fixes.push({ kind: 'tooManyMissions', dateKey, count });
+
+  // Only the last mission can still be out.
+  const lastIndex = kept.length - 1;
+  return kept.filter((m, i) => {
+    if (m.claimedAt !== undefined || i === lastIndex) return true;
+    fixes.push({ kind: 'openMissionDropped', dateKey: m.dateKey, pokemonId: m.pokemonId });
+    return false;
+  });
 }
 
 /**
@@ -236,7 +341,8 @@ export function reviewBackup(
   // 3. Extra reveals made after their day's reveal; purchases of items on sale; both paid
   // by the coins earned up to their day.
   history = reviewExtras(history, fixes);
-  const spending = reviewSpending(input.purchases, history, todayKey, rules, fixes);
+  let missions = reviewMissions(input.missions, todayKey, rules, fixes);
+  const spending = reviewSpending(input.purchases, history, missions, todayKey, rules, fixes);
   history = spending.history;
   const purchases = spending.purchases;
 
@@ -246,7 +352,7 @@ export function reviewBackup(
     fixes.push({ kind: 'unknownEvolution', from: e.from, to: e.to });
     return false;
   });
-  evolutions = spendOnlyOwnedItems(history, evolutions, purchases, fixes);
+  evolutions = spendOnlyOwnedItems(history, evolutions, purchases, missions, fixes);
 
   // 5. The Pokédex agrees with the evolutions kept.
   const done = new Set(evolutions.map((e) => pairKey(e.from, e.to)));
@@ -262,6 +368,14 @@ export function reviewBackup(
       entry = { ...entry };
       delete entry.evolvedFrom;
     }
+    if (
+      entry.metOnMission &&
+      !missions.some((m) => missionKey(m) === missionKey(entry.metOnMission!))
+    ) {
+      fixes.push({ kind: 'orphanMetOnMission', pokemonId: entry.pokemonId });
+      entry = { ...entry };
+      delete entry.metOnMission;
+    }
     if (entry.captured && recaptureBlock(entry.pokemonId, history, evolutions)) {
       fixes.push({ kind: 'recaptureBlocked', pokemonId: entry.pokemonId });
       entry = { ...entry, captured: false };
@@ -269,14 +383,39 @@ export function reviewBackup(
     collection[entry.pokemonId] = entry;
   }
 
-  // 6. The companion is someone captured.
+  // 6. Pokémon brought back by missions are in the Pokédex.
+  for (const m of missions) {
+    const friend = m.reward?.friend;
+    if (!friend || collection[friend]) continue;
+    fixes.push({ kind: 'missionFriendRestored', pokemonId: friend });
+    collection[friend] = {
+      pokemonId: friend,
+      discoveredAt: m.claimedAt ?? m.endsAt,
+      captured: true,
+      favorite: false,
+      metOnMission: { dateKey: m.dateKey, slot: m.slot },
+    };
+  }
+
+  // 7. The companion is someone captured.
   if (companion.pokemonId !== null && !collection[companion.pokemonId]?.captured) {
     fixes.push({ kind: 'companionNotCaptured', pokemonId: companion.pokemonId });
     companion = { ...companion, pokemonId: null };
   }
 
+  // 8. A mission still out is of a captured Pokémon that isn't the companion.
+  missions = missions.filter((m) => {
+    if (
+      m.claimedAt !== undefined ||
+      (collection[m.pokemonId]?.captured && companion.pokemonId !== m.pokemonId)
+    )
+      return true;
+    fixes.push({ kind: 'openMissionDropped', dateKey: m.dateKey, pokemonId: m.pokemonId });
+    return false;
+  });
+
   return {
-    data: { userId: input.userId, history, collection, companion, evolutions, purchases },
+    data: { userId: input.userId, history, collection, companion, evolutions, purchases, missions },
     fixes,
   };
 }
@@ -319,6 +458,22 @@ export function describeFix(fix: BackupFix, names: FixNames): string {
       return `A compra de ${names.item(fix.item)} em ${shortDate(fix.dateKey)} custou mais moedas do que havia até aquele dia e foi removida.`;
     case 'extraWithoutDay':
       return `O encontro extra com ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} aconteceu sem o Pokémon do dia revelado e foi removido.`;
+    case 'futureMission':
+      return `A missão de ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} tem data depois de hoje e foi removida.`;
+    case 'unknownMissionPlace':
+      return `A missão de ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} foi para um lugar que o app não conhece e foi removida.`;
+    case 'tooManyMissions':
+      return fix.count === 1
+        ? `Em ${shortDate(fix.dateKey)} houve mais de duas missões: 1 foi removida.`
+        : `Em ${shortDate(fix.dateKey)} houve mais de duas missões: ${fix.count} foram removidas.`;
+    case 'openMissionDropped':
+      return `A missão de ${names.pokemon(fix.pokemonId)} que estava em andamento (${shortDate(fix.dateKey)}) não combina com o resto da cópia e foi cancelada.`;
+    case 'missionRewardFixed':
+      return `O que a missão de ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} trouxe estava fora das regras e foi ajustado.`;
+    case 'missionFriendRestored':
+      return `${names.pokemon(fix.pokemonId)}, que voltou junto de uma missão, não estava na Pokédex e foi incluído de novo.`;
+    case 'orphanMetOnMission':
+      return `${names.pokemon(fix.pokemonId)} continua na Pokédex, mas sem a marca da missão em que fez amizade, porque essa missão não está na cópia.`;
     case 'extraNotAffordable':
       return `O encontro extra com ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} custou mais moedas do que havia até aquele dia e foi removido.`;
   }

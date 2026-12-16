@@ -1,5 +1,6 @@
 import { evolutionContext } from '@/domain/companion';
 import { evolveOutcome, type EvolveOutcome } from '@/domain/evolve';
+import { awayIds } from '@/domain/missions';
 import { getIndexEntry } from '@/domain/speciesIndex';
 import type { AppStorage } from '@/services/storage/storage';
 
@@ -15,16 +16,21 @@ export async function evolvePokemon(
   dateKey: string,
   hour: number,
 ): Promise<EvolveOutcome> {
-  const [userId, history, collection, companion, evolutions, purchases] = await Promise.all([
-    storage.getUserId(),
-    storage.getHistory(),
-    storage.getCollection(),
-    storage.getCompanion(),
-    storage.getEvolutions(),
-    storage.getPurchases(),
-  ]);
+  const [userId, history, collection, companion, evolutions, purchases, missions] =
+    await Promise.all([
+      storage.getUserId(),
+      storage.getHistory(),
+      storage.getCollection(),
+      storage.getCompanion(),
+      storage.getEvolutions(),
+      storage.getPurchases(),
+      storage.getMissions(),
+    ]);
   const entry = collection[pokemonId];
   if (!entry) throw new Error(`evolvePokemon: ${pokemonId} is not in the Pokédex`);
+  if (awayIds(missions).has(pokemonId)) {
+    throw new Error(`evolvePokemon: ${pokemonId} is away on a mission`);
+  }
 
   const ctx = evolutionContext(
     entry,
@@ -34,6 +40,7 @@ export async function evolvePokemon(
     hour,
     evolutions,
     purchases,
+    missions,
   );
   const outcome = evolveOutcome({
     userId,

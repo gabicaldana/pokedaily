@@ -1,5 +1,6 @@
 import { bondDayFor, type BondDay } from '@/domain/companion';
 import { dayEntry } from '@/domain/extraDraws';
+import { awayIds } from '@/domain/missions';
 import type { AppStorage } from '@/services/storage/storage';
 
 /**
@@ -24,15 +25,23 @@ export async function creditBondDay(storage: AppStorage, dateKey: string): Promi
 /**
  * Makes a captured Pokémon the companion (null: no companion). If today's Pokémon was
  * already revealed and the day hasn't counted for anyone, it counts for the new one.
+ * A Pokémon away on a mission can't be chosen.
  */
 export async function chooseCompanion(
   storage: AppStorage,
   pokemonId: number | null,
   todayKey: string,
 ): Promise<void> {
-  const [state, collection] = await Promise.all([storage.getCompanion(), storage.getCollection()]);
+  const [state, collection, missions] = await Promise.all([
+    storage.getCompanion(),
+    storage.getCollection(),
+    storage.getMissions(),
+  ]);
   if (pokemonId !== null && !collection[pokemonId]?.captured) {
     throw new Error(`chooseCompanion: ${pokemonId} is not captured`);
+  }
+  if (pokemonId !== null && awayIds(missions).has(pokemonId)) {
+    throw new Error(`chooseCompanion: ${pokemonId} is away on a mission`);
   }
   await storage.saveCompanion({ ...state, pokemonId });
   if (pokemonId !== null) await creditBondDay(storage, todayKey);

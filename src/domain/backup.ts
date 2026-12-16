@@ -2,6 +2,7 @@ import { isDateKey } from '@/lib/date';
 import { sortPurchases } from './coins';
 import { NO_COMPANION } from './companion';
 import { entryKey } from './extraDraws';
+import { missionKey, sortMissions } from './missions';
 import { compareEntriesDesc } from './history';
 import type {
   CollectionEntry,
@@ -9,6 +10,9 @@ import type {
   EvolutionEvent,
   Gender,
   HistoryEntry,
+  Mission,
+  MissionKey,
+  MissionReward,
   Purchase,
 } from './models';
 
@@ -22,6 +26,8 @@ export interface UserData {
   evolutions: EvolutionEvent[];
   /** Shop purchases; the coin balance is computed from them and the history. */
   purchases: Purchase[];
+  /** Missions sent, oldest first (their rewards add coins and items). */
+  missions: Mission[];
 }
 
 /** File written by "Salvar cópia". */
@@ -37,10 +43,11 @@ export const BACKUP_FORMAT = 'pokedaily-backup';
  * 2: captures keep their gender and the item that came with them; the companion and its
  * bond days. 3: the evolutions done. 4: the shop purchases. 5: extra reveals (several
  * history entries on one day, told apart by `extra`) and the time of each evolution.
+ * 6: the missions and the Pokémon they brought back.
  * Older versions still load, with what they lack left empty (no companion in 1, no
- * evolutions before 3, no purchases before 4, no extras before 5).
+ * evolutions before 3, no purchases before 4, no extras before 5, no missions before 6).
  */
-export const BACKUP_VERSION = 5;
+export const BACKUP_VERSION = 6;
 
 /** Oldest first; within a day, the day's own draw and then its extras in order. */
 const oldestFirst = (a: HistoryEntry, b: HistoryEntry) => compareEntriesDesc(b, a);
@@ -61,6 +68,7 @@ export function createBackup(data: UserData, skin?: string, now = new Date()): B
     companion: data.companion,
     evolutions: data.evolutions,
     purchases: sortPurchases(data.purchases),
+    missions: sortMissions(data.missions),
     ...(skin ? { skin } : {}),
   };
 }
@@ -110,6 +118,15 @@ const isSlug = (v: unknown): v is string =>
 
 const isGender = (v: unknown): v is Gender => v === 'female' || v === 'male';
 
+const isMissionKey = (v: unknown): v is MissionKey & Record<string, unknown> =>
+  isObject(v) &&
+  typeof v.dateKey === 'string' &&
+  isDateKey(v.dateKey) &&
+  typeof v.slot === 'number' &&
+  Number.isInteger(v.slot) &&
+  v.slot > 0 &&
+  v.slot <= 100;
+
 const isEvolvedFrom = (v: unknown): v is CollectionEntry['evolvedFrom'] =>
   isObject(v) && isPokemonId(v.pokemonId) && typeof v.dateKey === 'string' && isDateKey(v.dateKey);
 
@@ -125,7 +142,8 @@ function parseCollectionEntry(v: unknown): CollectionEntry {
       v.bondDays === undefined ||
       (typeof v.bondDays === 'number' && Number.isInteger(v.bondDays) && v.bondDays >= 0)
     ) ||
-    !(v.evolvedFrom === undefined || isEvolvedFrom(v.evolvedFrom))
+    !(v.evolvedFrom === undefined || isEvolvedFrom(v.evolvedFrom)) ||
+    !(v.metOnMission === undefined || isMissionKey(v.metOnMission))
   ) {
     throw new BackupError('A Pokédex desta cópia está danificada.');
   }
@@ -138,6 +156,9 @@ function parseCollectionEntry(v: unknown): CollectionEntry {
     ...(v.bondDays !== undefined ? { bondDays: v.bondDays } : {}),
     ...(v.evolvedFrom !== undefined
       ? { evolvedFrom: { pokemonId: v.evolvedFrom.pokemonId, dateKey: v.evolvedFrom.dateKey } }
+      : {}),
+    ...(isMissionKey(v.metOnMission)
+      ? { metOnMission: { dateKey: v.metOnMission.dateKey, slot: v.metOnMission.slot } }
       : {}),
   };
 }
@@ -211,6 +232,66 @@ function parsePurchases(v: unknown): Purchase[] {
   return sortPurchases(v.map(parsePurchase));
 }
 
+const isMissionReward = (v: unknown): v is MissionReward =>
+  isObject(v) &&
+  typeof v.dateKey === 'string' &&
+  isDateKey(v.dateKey) &&
+  typeof v.coins === 'number' &&
+  Number.isInteger(v.coins) &&
+  v.coins >= 0 &&
+  v.coins <= 1000 &&
+  (v.item === null || isSlug(v.item)) &&
+  (v.friend === null || isPokemonId(v.friend));
+
+function parseMission(v: unknown): Mission {
+  if (
+    !isObject(v) ||
+    !isMissionKey(v) ||
+    !isSlug(v.place) ||
+    !isPokemonId(v.pokemonId) ||
+    !isTimestamp(v.startedAt) ||
+    !isTimestamp(v.endsAt) ||
+    // Received missions have both the time and what they brought; open ones have neither.
+    !(v.claimedAt === undefined
+      ? v.reward === undefined
+      : isTimestamp(v.claimedAt) && isMissionReward(v.reward))
+  ) {
+    throw new BackupError('As missões desta cópia estão danificadas.');
+  }
+  const { reward } = v;
+  return {
+    dateKey: v.dateKey,
+    slot: v.slot,
+    place: v.place,
+    pokemonId: v.pokemonId,
+    startedAt: v.startedAt,
+    endsAt: v.endsAt,
+    ...(isMissionReward(reward) && isTimestamp(v.claimedAt)
+      ? {
+          claimedAt: v.claimedAt,
+          reward: {
+            dateKey: reward.dateKey,
+            coins: reward.coins,
+            item: reward.item,
+            friend: reward.friend,
+          },
+        }
+      : {}),
+  };
+}
+
+/** Missions of a backup, oldest first; absent before version 6. One row per day and order. */
+function parseMissions(v: unknown): Mission[] {
+  if (v === undefined) return [];
+  if (!Array.isArray(v)) throw new BackupError('As missões desta cópia estão danificadas.');
+  const byKey = new Map<string, Mission>();
+  for (const item of v) {
+    const mission = parseMission(item);
+    byKey.set(missionKey(mission), mission);
+  }
+  return sortMissions([...byKey.values()]);
+}
+
 /**
  * Parses the text of a backup file, checking every field; throws BackupError. Whether the
  * parts agree with each other is checked afterwards by reviewBackup (domain/backupReview).
@@ -260,6 +341,7 @@ export function parseBackup(text: string): BackupFile {
     companion: parseCompanion(raw.companion),
     evolutions: parseEvolutions(raw.evolutions),
     purchases: parsePurchases(raw.purchases),
+    missions: parseMissions(raw.missions),
     ...(typeof raw.skin === 'string' ? { skin: raw.skin } : {}),
   };
 }

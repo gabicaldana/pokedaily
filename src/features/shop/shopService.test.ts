@@ -23,6 +23,7 @@ async function storageWith(days: number) {
     companion: NO_COMPANION,
     evolutions: [],
     purchases: [],
+    missions: [],
   });
   return storage;
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { discoveredEntries } from '@/domain/collection';
+import { awayIds } from '@/domain/missions';
 import type { CollectionEntry } from '@/domain/models';
 import { speciesIndex } from '@/domain/speciesIndex';
 import { fillMissedDays } from '@/features/daily/dailyService';
@@ -15,6 +16,7 @@ export const collectionKeys = {
   collection: ['collection'] as const,
   evolutions: ['evolutions'] as const,
   purchases: ['purchases'] as const,
+  missions: ['missions'] as const,
 };
 
 async function readHistory() {
@@ -83,6 +85,15 @@ export function usePurchases() {
   });
 }
 
+/** Missions sent, in the order they were sent (the coins and the bag depend on them). */
+export function useMissions() {
+  return useQuery({
+    queryKey: collectionKeys.missions,
+    queryFn: () => getStorage().getMissions(),
+    staleTime: Infinity,
+  });
+}
+
 /** Discovered Pokémon (revealed ones only), or undefined while loading. */
 export function useDiscovered() {
   const history = useHistory();
@@ -132,6 +143,12 @@ export function useUpdateCollectionEntry() {
   return useMutation({
     mutationFn: async ({ entry, flags }: { entry: CollectionEntry; flags: Flags }) => {
       const updated = { ...entry, ...flags };
+      if (
+        flags.captured === false &&
+        awayIds(await getStorage().getMissions()).has(entry.pokemonId)
+      ) {
+        throw new Error(`release: ${entry.pokemonId} is away on a mission`);
+      }
       await getStorage().saveCollectionEntry(updated);
       if (flags.captured === false) await releaseCompanion(getStorage(), entry.pokemonId);
       return updated;

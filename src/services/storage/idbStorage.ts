@@ -11,18 +11,22 @@ import {
 } from 'idb-keyval';
 import { NO_COMPANION } from '@/domain/companion';
 import { entryKey, sameEntry } from '@/domain/extraDraws';
+import { sameMission } from '@/domain/missions';
 import { compareEntriesDesc } from '@/domain/history';
 import type {
   CollectionEntry,
   CompanionState,
   EvolutionEvent,
   HistoryEntry,
+  Mission,
   Purchase,
 } from '@/domain/models';
 import { createMemoryStorage } from './memoryStorage';
 import {
   checkEvolution,
   checkExtraReveal,
+  checkMissionClaim,
+  checkMissionStart,
   checkPurchase,
   type AppStorage,
   type PushDevice,
@@ -35,6 +39,7 @@ const KEYS = {
   companion: 'companion',
   evolutions: 'evolutions',
   purchases: 'purchases',
+  missions: 'missions',
   push: 'push',
 } as const;
 
@@ -95,6 +100,7 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
       await store('readwrite', (kv) => {
         const historyReq = kv.get(KEYS.history) as IDBRequest<HistoryEntry[] | undefined>;
         const purchasesReq = kv.get(KEYS.purchases) as IDBRequest<Purchase[] | undefined>;
+        const missionsReq = kv.get(KEYS.missions) as IDBRequest<Mission[] | undefined>;
         const collectionReq = kv.get(KEYS.collection) as IDBRequest<
           Record<number, CollectionEntry> | undefined
         >;
@@ -102,7 +108,7 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
           collectionReq.onsuccess = () => {
             try {
               const history = historyReq.result ?? [];
-              checkExtraReveal(history, purchasesReq.result ?? [], entry);
+              checkExtraReveal(history, purchasesReq.result ?? [], entry, missionsReq.result ?? []);
               kv.put([...history, entry], KEYS.history);
               const collection = collectionReq.result ?? {};
               if (discovered && !collection[discovered.pokemonId]) {
@@ -181,12 +187,13 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
       // readwrite transaction, so two quick taps can't spend the same coins twice.
       await store('readwrite', (kv) => {
         const historyReq = kv.get(KEYS.history) as IDBRequest<HistoryEntry[] | undefined>;
+        const missionsReq = kv.get(KEYS.missions) as IDBRequest<Mission[] | undefined>;
         const purchasesReq = kv.get(KEYS.purchases) as IDBRequest<Purchase[] | undefined>;
         return new Promise<void>((resolve, reject) => {
           purchasesReq.onsuccess = () => {
             try {
               const purchases = purchasesReq.result ?? [];
-              checkPurchase(historyReq.result ?? [], purchases, purchase);
+              checkPurchase(historyReq.result ?? [], purchases, purchase, missionsReq.result ?? []);
               kv.put([...purchases, purchase], KEYS.purchases);
               resolve(promisifyRequest(kv.transaction));
             } catch (err) {
@@ -195,6 +202,70 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
             }
           };
           purchasesReq.onerror = () => reject(purchasesReq.error);
+        });
+      });
+    },
+
+    async getMissions() {
+      return (await get<Mission[]>(KEYS.missions, store)) ?? [];
+    },
+
+    async startMission(mission, typesOf) {
+      // Checked and written in one readwrite transaction, like a purchase: two quick taps
+      // (or two tabs) can't send two missions at once.
+      await store('readwrite', (kv) => {
+        const collectionReq = kv.get(KEYS.collection) as IDBRequest<
+          Record<number, CollectionEntry> | undefined
+        >;
+        const companionReq = kv.get(KEYS.companion) as IDBRequest<CompanionState | undefined>;
+        const missionsReq = kv.get(KEYS.missions) as IDBRequest<Mission[] | undefined>;
+        return new Promise<void>((resolve, reject) => {
+          missionsReq.onsuccess = () => {
+            try {
+              const missions = missionsReq.result ?? [];
+              checkMissionStart(
+                missions,
+                collectionReq.result ?? {},
+                companionReq.result ?? NO_COMPANION,
+                mission,
+                typesOf,
+              );
+              kv.put([...missions, mission], KEYS.missions);
+              resolve(promisifyRequest(kv.transaction));
+            } catch (err) {
+              kv.transaction.abort();
+              reject(err);
+            }
+          };
+          missionsReq.onerror = () => reject(missionsReq.error);
+        });
+      });
+    },
+
+    async claimMission(claimed, friend) {
+      await store('readwrite', (kv) => {
+        const collectionReq = kv.get(KEYS.collection) as IDBRequest<
+          Record<number, CollectionEntry> | undefined
+        >;
+        const missionsReq = kv.get(KEYS.missions) as IDBRequest<Mission[] | undefined>;
+        return new Promise<void>((resolve, reject) => {
+          missionsReq.onsuccess = () => {
+            try {
+              const missions = missionsReq.result ?? [];
+              const collection = collectionReq.result ?? {};
+              checkMissionClaim(missions, collection, claimed);
+              kv.put(
+                missions.map((m) => (sameMission(m, claimed) ? claimed : m)),
+                KEYS.missions,
+              );
+              if (friend) kv.put({ ...collection, [friend.pokemonId]: friend }, KEYS.collection);
+              resolve(promisifyRequest(kv.transaction));
+            } catch (err) {
+              kv.transaction.abort();
+              reject(err);
+            }
+          };
+          missionsReq.onerror = () => reject(missionsReq.error);
         });
       });
     },
@@ -218,6 +289,7 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
           [KEYS.companion, data.companion],
           [KEYS.evolutions, data.evolutions],
           [KEYS.purchases, data.purchases],
+          [KEYS.missions, data.missions],
         ],
         store,
       );

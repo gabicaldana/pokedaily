@@ -20,12 +20,16 @@ export async function ensureDailyEntry(
   const existing = dayEntry(history, dateKey);
   if (existing) return existing;
 
-  const [userId, evolutions] = await Promise.all([storage.getUserId(), storage.getEvolutions()]);
+  const [userId, evolutions, missions] = await Promise.all([
+    storage.getUserId(),
+    storage.getEvolutions(),
+    storage.getMissions(),
+  ]);
   // Exclude the Pokémon the user had before this day: met on earlier days, or obtained
   // by evolving (whose previous form goes back into the pool). Missed days (never
   // revealed, or only peeked at later) go back too. Only *earlier* days count, so the
   // result doesn't depend on future/dev-only entries.
-  const excludeIds = excludedFromDraw(history, evolutions, dateKey);
+  const excludeIds = excludedFromDraw(history, evolutions, dateKey, missions);
   const pokemonId = selectDailyPokemon({ userId, dateKey, index, excludeIds });
 
   const entry: HistoryEntry = { dateKey, pokemonId, revealedAt: null };
@@ -58,14 +62,18 @@ export async function fillMissedDays(
   const days = missingDays(history, todayKey);
   if (days.length === 0) return 0;
 
-  const [userId, evolutions] = await Promise.all([storage.getUserId(), storage.getEvolutions()]);
+  const [userId, evolutions, missions] = await Promise.all([
+    storage.getUserId(),
+    storage.getEvolutions(),
+    storage.getMissions(),
+  ]);
   const entries: HistoryEntry[] = days.map((dateKey) => ({
     dateKey,
     pokemonId: selectDailyPokemon({
       userId,
       dateKey,
       index,
-      excludeIds: excludedFromDraw(history, evolutions, dateKey),
+      excludeIds: excludedFromDraw(history, evolutions, dateKey, missions),
     }),
     revealedAt: null,
   }));
@@ -107,14 +115,15 @@ export async function buyExtraReveal(
   index: readonly SpeciesIndexEntry[],
   now: Date = new Date(),
 ): Promise<HistoryEntry> {
-  const [userId, history, evolutions, purchases, collection] = await Promise.all([
+  const [userId, history, evolutions, purchases, collection, missions] = await Promise.all([
     storage.getUserId(),
     storage.getHistory(),
     storage.getEvolutions(),
     storage.getPurchases(),
     storage.getCollection(),
+    storage.getMissions(),
   ]);
-  const block = extraBlock(history, dateKey, coinBalance(history, purchases));
+  const block = extraBlock(history, dateKey, coinBalance(history, purchases, missions));
   if (block === 'not-revealed') {
     throw new ExtraRevealError('Revele primeiro o Pokémon de hoje.');
   }
@@ -126,7 +135,7 @@ export async function buyExtraReveal(
     userId,
     dateKey,
     index,
-    excludeIds: excludedForExtra(history, evolutions, dateKey),
+    excludeIds: excludedForExtra(history, evolutions, dateKey, missions),
     seedKey: drawKey(draw),
   });
   const entry: HistoryEntry = {

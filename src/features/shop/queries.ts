@@ -12,21 +12,26 @@ import {
   useCollection,
   useEvolutions,
   useHistory,
+  useMissions,
   usePurchases,
 } from '@/features/collection/queries';
 import { useHour } from '@/features/evolution/queries';
 import { getStorage } from '@/services/storage/idbStorage';
 import { buyItem } from './shopService';
 
-/** Coins to spend: earned from the history minus purchases. Undefined while loading. */
+/** Coins to spend: earned from the history and missions minus what was spent. Undefined while loading. */
 export function useCoins(): { balance?: number; isError: boolean } {
   const history = useHistory();
   const purchases = usePurchases();
+  const missions = useMissions();
   const balance = useMemo(
-    () => (history.data && purchases.data ? coinBalance(history.data, purchases.data) : undefined),
-    [history.data, purchases.data],
+    () =>
+      history.data && purchases.data && missions.data
+        ? coinBalance(history.data, purchases.data, missions.data)
+        : undefined,
+    [history.data, purchases.data, missions.data],
   );
-  return { balance, isError: history.isError || purchases.isError };
+  return { balance, isError: history.isError || purchases.isError || missions.isError };
 }
 
 /** One item on the shop shelf. */
@@ -46,10 +51,12 @@ function useItemState() {
   const collection = useCollection();
   const evolutions = useEvolutions();
   const purchases = usePurchases();
+  const missions = useMissions();
   const hour = useHour();
 
   const state = useMemo(() => {
-    if (!history.data || !collection.data || !evolutions.data || !purchases.data) return undefined;
+    if (!history.data || !collection.data || !evolutions.data || !purchases.data || !missions.data)
+      return undefined;
     const nobody = { pokemonId: 0, discoveredAt: '', captured: false, favorite: false };
     const ctx = evolutionContext(
       nobody,
@@ -59,15 +66,21 @@ function useItemState() {
       hour,
       evolutions.data,
       purchases.data,
+      missions.data,
     );
     return {
       users: itemUsers(ctx, collection.data),
-      bag: bagFrom(history.data, evolutions.data, purchases.data),
+      bag: bagFrom(history.data, evolutions.data, purchases.data, missions.data),
       collection: collection.data,
     };
-  }, [history.data, collection.data, evolutions.data, purchases.data, hour]);
+  }, [history.data, collection.data, evolutions.data, purchases.data, missions.data, hour]);
 
-  const isError = history.isError || collection.isError || evolutions.isError || purchases.isError;
+  const isError =
+    history.isError ||
+    collection.isError ||
+    evolutions.isError ||
+    purchases.isError ||
+    missions.isError;
   return { state, isError };
 }
 

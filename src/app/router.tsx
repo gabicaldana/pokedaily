@@ -8,6 +8,7 @@ import { EvolvePage } from '@/pages/EvolvePage';
 import { BagPage } from '@/pages/BagPage';
 import { ShopPage } from '@/pages/ShopPage';
 import { ItemPage } from '@/pages/ItemPage';
+import { MissionsPage } from '@/pages/MissionsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { BrandLabPage } from '@/pages/BrandLabPage';
 import { SettingsPage } from '@/pages/SettingsPage';
@@ -19,6 +20,7 @@ export const router = createBrowserRouter(
       children: [
         { index: true, element: <TodayPage /> },
         { path: 'pokedex', element: <PokedexPage /> },
+        { path: 'missoes', element: <MissionsPage /> },
         { path: 'mochila', element: <BagPage /> },
         { path: 'mochila/loja', element: <ShopPage /> },
         { path: 'mochila/itens/:item', element: <ItemPage /> },

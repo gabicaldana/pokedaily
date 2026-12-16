@@ -39,6 +39,18 @@ const data: UserData = {
   purchases: [
     { dateKey: '2026-12-05', at: '2026-12-05T11:00:00.000Z', item: 'fire-stone', price: 10 },
   ],
+  missions: [
+    {
+      dateKey: '2026-12-04',
+      slot: 1,
+      place: 'sea',
+      pokemonId: 7,
+      startedAt: '2026-12-04T09:00:00.000Z',
+      endsAt: '2026-12-04T14:00:00.000Z',
+      claimedAt: '2026-12-04T15:00:00.000Z',
+      reward: { dateKey: '2026-12-04', coins: 2, item: 'water-stone', friend: null },
+    },
+  ],
 };
 
 describe('backup', () => {
@@ -64,6 +76,7 @@ describe('backup', () => {
         companion: NO_COMPANION,
         evolutions: [],
         purchases: [],
+        missions: [],
       }),
       version: 1,
     };
@@ -79,7 +92,7 @@ describe('backup', () => {
     const v2: Record<string, unknown> = { ...createBackup(data), version: 2 };
     delete v2.evolutions;
     const parsed = parseBackup(JSON.stringify(v2));
-    expect(parsed.version).toBe(5);
+    expect(parsed.version).toBe(6);
     expect(parsed.companion).toEqual(data.companion);
     expect(parsed.evolutions).toEqual([]);
   });
@@ -107,7 +120,7 @@ describe('backup', () => {
     const v3: Record<string, unknown> = { ...createBackup(data), version: 3 };
     delete v3.purchases;
     const parsed = parseBackup(JSON.stringify(v3));
-    expect(parsed.version).toBe(5);
+    expect(parsed.version).toBe(6);
     expect(parsed.purchases).toEqual([]);
   });
 

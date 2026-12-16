@@ -1,0 +1,504 @@
+/* Missions, Classic skin: rounded place cards over soft scenes and a storybook comic. */
+
+.page {
+  display: grid;
+  gap: 14px;
+}
+
+.action {
+  margin-top: 16px;
+}
+
+.counter {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 16px 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-100);
+  color: var(--primary-strong);
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger-ink);
+  font-weight: 700;
+}
+
+.section {
+  display: grid;
+  gap: 12px;
+}
+
+.section h2.sectionTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ---------- Places ---------- */
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--dur-med) var(--ease-bounce),
+    box-shadow var(--dur-med) var(--ease-out);
+}
+
+.place:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.place:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.place:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.place:disabled .placeScene {
+  filter: grayscale(0.7);
+}
+
+.placeScene {
+  position: relative;
+  display: block;
+  height: 84px;
+  overflow: hidden;
+}
+
+.placeInfo {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px 12px;
+}
+
+.placeName {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.placeTypes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.placeCount {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Who goes ---------- */
+
+.pickerHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.backButton {
+  gap: 6px;
+}
+
+.banner {
+  position: relative;
+  height: 96px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.members {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-med) var(--ease-out);
+}
+
+.member:hover:not(:disabled) {
+  background: var(--brand-50);
+}
+
+.member:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.member:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.memberThumb {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: var(--brand-50);
+}
+
+.memberInfo {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.memberName {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.memberNote {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ---------- The mission out ---------- */
+
+.mission {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.missionScene {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+}
+
+.missionThumb,
+.panelContent {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  filter: drop-shadow(0 6px 8px rgb(38 74 52 / 0.18));
+}
+
+.missionBody {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px 18px;
+}
+
+.mission h2.missionTitle {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.missionText {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.progress {
+  height: 12px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--brand-100);
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-300), var(--brand-500));
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+.openButton {
+  justify-self: start;
+  gap: 8px;
+}
+
+/* ---------- Send confirmation ---------- */
+
+.confirm {
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.confirm::backdrop,
+.story::backdrop {
+  background: rgb(34 54 42 / 0.4);
+}
+
+.confirmBody {
+  display: grid;
+  gap: 12px;
+  padding: 20px 18px;
+}
+
+.confirmBody h2.confirmTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.confirmText {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.confirmNote {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------- The story (storybook comic) ---------- */
+
+.story {
+  width: min(480px, calc(100vw - 16px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.storyBody {
+  display: grid;
+  gap: 14px;
+  padding: 20px 16px;
+}
+
+.storyBody h2.storyTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  animation: panelIn 420ms var(--ease-bounce) both;
+  animation-delay: calc(var(--i) * 650ms);
+}
+
+/* Leaving and the event side by side; coming back and the friend take a whole row. */
+.panel:nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.panelScene,
+.panelPlain {
+  position: relative;
+  height: 112px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.panelPlain {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, var(--highlight-100), var(--brand-50));
+}
+
+.panelPlain .panelContent {
+  position: static;
+  transform: none;
+  filter: none;
+}
+
+.panelFriend .panelScene {
+  height: 132px;
+}
+
+/* A speech bubble under its picture, its tail pointing up. */
+.caption {
+  position: relative;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--brand-50);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.caption::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 22px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.panelFriend .caption {
+  background: var(--highlight-100);
+  font-weight: 700;
+}
+
+.loot {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lootItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.lootSprite {
+  image-rendering: pixelated;
+}
+
+.duo {
+  position: relative;
+  display: flex;
+  gap: 18px;
+}
+
+.friendBurst {
+  position: absolute;
+  inset: 0;
+}
+
+.nameLink {
+  color: var(--primary-strong);
+  font-weight: 800;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+/* No underline at rest; it shows under the mouse or keyboard focus. */
+.nameLink:hover,
+.nameLink:focus-visible {
+  text-decoration: underline;
+}
+
+.storyClose {
+  justify-self: end;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@media (max-width: 359px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+
+  .place:hover:not(:disabled) {
+    transform: none;
+  }
+}

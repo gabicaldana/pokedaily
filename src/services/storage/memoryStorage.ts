@@ -1,16 +1,20 @@
 import { NO_COMPANION } from '@/domain/companion';
 import { entryKey, sameEntry } from '@/domain/extraDraws';
+import { sameMission } from '@/domain/missions';
 import { compareEntriesDesc } from '@/domain/history';
 import type {
   CollectionEntry,
   CompanionState,
   EvolutionEvent,
   HistoryEntry,
+  Mission,
   Purchase,
 } from '@/domain/models';
 import {
   checkEvolution,
   checkExtraReveal,
+  checkMissionClaim,
+  checkMissionStart,
   checkPurchase,
   type AppStorage,
   type PushDevice,
@@ -27,6 +31,7 @@ export function createMemoryStorage(
   let companion: CompanionState = NO_COMPANION;
   let evolutions: EvolutionEvent[] = [];
   let purchases: Purchase[] = [];
+  let missions: Mission[] = [];
   let push: PushDevice | null = null;
   const sortedHistory = () => [...history].sort(compareEntriesDesc);
   return {
@@ -40,7 +45,7 @@ export function createMemoryStorage(
       history = [...history, ...entries.filter((e) => !taken.has(entryKey(e)))];
     },
     saveExtraReveal: async (entry, discovered) => {
-      checkExtraReveal(history, purchases, entry);
+      checkExtraReveal(history, purchases, entry, missions);
       history = [...history, { ...entry }];
       if (discovered && !collection[discovered.pokemonId]) {
         collection = { ...collection, [discovered.pokemonId]: { ...discovered } };
@@ -64,8 +69,18 @@ export function createMemoryStorage(
     },
     getPurchases: async () => [...purchases],
     savePurchase: async (purchase) => {
-      checkPurchase(history, purchases, purchase);
+      checkPurchase(history, purchases, purchase, missions);
       purchases = [...purchases, { ...purchase }];
+    },
+    getMissions: async () => missions.map((m) => ({ ...m })),
+    startMission: async (mission, typesOf) => {
+      checkMissionStart(missions, collection, companion, mission, typesOf);
+      missions = [...missions, { ...mission }];
+    },
+    claimMission: async (claimed, friend) => {
+      checkMissionClaim(missions, collection, claimed);
+      missions = missions.map((m) => (sameMission(m, claimed) ? { ...claimed } : m));
+      if (friend) collection = { ...collection, [friend.pokemonId]: { ...friend } };
     },
     getPushDevice: async () => (push ? { ...push } : null),
     savePushDevice: async (device) => {
@@ -78,6 +93,7 @@ export function createMemoryStorage(
       companion = { ...data.companion };
       evolutions = [...data.evolutions];
       purchases = [...data.purchases];
+      missions = [...data.missions];
     },
     clearAll: async () => {
       id = null;
@@ -86,6 +102,7 @@ export function createMemoryStorage(
       companion = NO_COMPANION;
       evolutions = [];
       purchases = [];
+      missions = [];
       push = null;
     },
   };

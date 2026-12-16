@@ -1,18 +1,20 @@
 import { dayNumber, fromDayNumber, seenOnTime } from './history';
-import type { EvolutionEvent, HistoryEntry } from './models';
+import type { EvolutionEvent, HistoryEntry, Mission } from './models';
 
 /**
  * Species left out of the draw of `dateKey`: the ones the user had before that day.
  * Replays, in date order, every Pokémon met on its own day (it joins) and every
  * evolution (the new species joins, the previous one goes back into the draw, so the
  * user can meet another Eevee after evolving theirs). Only earlier days count, so a
- * past day's draw can always be reproduced (see fillMissedDays).
+ * past day's draw can always be reproduced (see fillMissedDays). A Pokémon that came back
+ * from a mission (domain/missions) joins on the day it was received.
  * An extra reveal of `dateKey` uses excludedForExtra instead.
  */
 export function excludedFromDraw(
   history: readonly HistoryEntry[],
   evolutions: readonly EvolutionEvent[],
   dateKey: string,
+  missions: readonly Mission[] = [],
 ): Set<number> {
   // Within a day, steps go by time: the day's own draw first (time ''), then extra
   // reveals and evolutions as they happened. Evolutions from before Stage 11.3 have no
@@ -40,6 +42,16 @@ export function excludedFromDraw(
         },
       });
   });
+  for (const m of missions) {
+    const friend = m.reward?.friend;
+    if (friend && m.reward!.dateKey < dateKey)
+      steps.push({
+        dateKey: m.reward!.dateKey,
+        time: m.claimedAt ?? '',
+        order: 0,
+        apply: (s) => s.add(friend),
+      });
+  }
   steps.sort(
     (a, b) =>
       a.dateKey.localeCompare(b.dateKey) || a.time.localeCompare(b.time) || a.order - b.order,
@@ -57,6 +69,7 @@ export function excludedForExtra(
   history: readonly HistoryEntry[],
   evolutions: readonly EvolutionEvent[],
   dateKey: string,
+  missions: readonly Mission[] = [],
 ): Set<number> {
-  return excludedFromDraw(history, evolutions, fromDayNumber(dayNumber(dateKey) + 1));
+  return excludedFromDraw(history, evolutions, fromDayNumber(dayNumber(dateKey) + 1), missions);
 }

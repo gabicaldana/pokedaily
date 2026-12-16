@@ -1,12 +1,14 @@
 import { extrasSpent } from './extraDraws';
 import { seenOnTime } from './history';
-import type { HistoryEntry, Purchase } from './models';
+import { missionCoins } from './missions';
+import type { HistoryEntry, Mission, Purchase } from './models';
 
 /**
  * Coins are never stored: like the bag, they are computed from what happened. Each day
  * whose Pokémon was revealed on its own day gives one coin (late reveals from the History
- * give nothing), and each purchase and extra reveal (domain/extraDraws) takes its price.
- * Extra reveals give no coin. Days revealed before coins existed count too.
+ * give nothing), missions bring 1 to 3 once received (domain/missions), and each purchase
+ * and extra reveal (domain/extraDraws) takes its price. Extra reveals give no coin. Days
+ * revealed before coins existed count too.
  */
 export const COINS_PER_DAY = 1;
 
@@ -27,8 +29,11 @@ export function coinsSpent(purchases: readonly Purchase[]): number {
 export function coinBalance(
   history: readonly HistoryEntry[],
   purchases: readonly Purchase[],
+  missions: readonly Mission[] = [],
 ): number {
-  return coinsEarned(history) - coinsSpent(purchases) - extrasSpent(history);
+  return (
+    coinsEarned(history) + missionCoins(missions) - coinsSpent(purchases) - extrasSpent(history)
+  );
 }
 
 /** Purchases in the order they were made: by day, then by time. */

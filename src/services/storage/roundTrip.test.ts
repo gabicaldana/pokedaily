@@ -22,7 +22,7 @@ const met = (dateKey: string, pokemonId: number, item?: string | null) => ({
   ...(item !== undefined ? { item } : {}),
 });
 
-/** A v4 user: items, a companion with bond days, an evolution and a late reveal. */
+/** A v5 user: items, a companion with bond days, an evolution and a late reveal. */
 const user: UserData = {
   userId: 'misty',
   history: [
@@ -109,7 +109,7 @@ const storages: [string, () => AppStorage][] = [
   ['IndexedDB', () => createIdbStorage(createStore(`pokedaily-test-${++stores}`, 'kv'))],
 ];
 
-describe.each(storages)('backup v4 round trip (%s)', (_name, create) => {
+describe.each(storages)('backup v5 round trip (%s)', (_name, create) => {
   it('saves, wipes and restores everything, and the screens show the same', async () => {
     const storage = create();
     await storage.replaceAll(user);
@@ -125,7 +125,7 @@ describe.each(storages)('backup v4 round trip (%s)', (_name, create) => {
     expect(wiped.userId).not.toBe('misty');
 
     const file = parseBackup(text);
-    expect(file.version).toBe(4);
+    expect(file.version).toBe(5);
     expect(file.skin).toBe('pastel');
     const { data, fixes } = reviewBackup(file, TODAY);
     expect(fixes).toEqual([]);

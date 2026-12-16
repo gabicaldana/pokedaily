@@ -1,6 +1,8 @@
 import { isDateKey } from '@/lib/date';
 import { sortPurchases } from './coins';
 import { NO_COMPANION } from './companion';
+import { entryKey } from './extraDraws';
+import { compareEntriesDesc } from './history';
 import type {
   CollectionEntry,
   CompanionState,
@@ -33,11 +35,15 @@ export interface BackupFile extends UserData {
 export const BACKUP_FORMAT = 'pokedaily-backup';
 /**
  * 2: captures keep their gender and the item that came with them; the companion and its
- * bond days. 3: the evolutions done. 4: the shop purchases. Older versions still load,
- * with what they lack left empty (no companion in 1, no evolutions before 3, no purchases
- * before 4).
+ * bond days. 3: the evolutions done. 4: the shop purchases. 5: extra reveals (several
+ * history entries on one day, told apart by `extra`) and the time of each evolution.
+ * Older versions still load, with what they lack left empty (no companion in 1, no
+ * evolutions before 3, no purchases before 4, no extras before 5).
  */
-export const BACKUP_VERSION = 4;
+export const BACKUP_VERSION = 5;
+
+/** Oldest first; within a day, the day's own draw and then its extras in order. */
+const oldestFirst = (a: HistoryEntry, b: HistoryEntry) => compareEntriesDesc(b, a);
 
 /** A file that can't be restored; `message` is shown to the user as is. */
 export class BackupError extends Error {
@@ -50,7 +56,7 @@ export function createBackup(data: UserData, skin?: string, now = new Date()): B
     version: BACKUP_VERSION,
     exportedAt: now.toISOString(),
     userId: data.userId,
-    history: [...data.history].sort((a, b) => a.dateKey.localeCompare(b.dateKey)),
+    history: [...data.history].sort(oldestFirst),
     collection: data.collection,
     companion: data.companion,
     evolutions: data.evolutions,
@@ -80,7 +86,9 @@ function parseHistoryEntry(v: unknown): HistoryEntry {
     !isPokemonId(v.pokemonId) ||
     !(v.revealedAt === null || isTimestamp(v.revealedAt)) ||
     !(v.late === undefined || typeof v.late === 'boolean') ||
-    !(v.item === undefined || v.item === null || isSlug(v.item))
+    !(v.item === undefined || v.item === null || isSlug(v.item)) ||
+    // An extra reveal has both its order and its price; the day's own draw has neither.
+    !(v.extra === undefined ? v.price === undefined : isExtraOrder(v.extra) && isPrice(v.price))
   ) {
     throw new BackupError('O histórico desta cópia está danificado.');
   }
@@ -90,8 +98,12 @@ function parseHistoryEntry(v: unknown): HistoryEntry {
     revealedAt: v.revealedAt,
     ...(v.late !== undefined ? { late: v.late } : {}),
     ...(v.item !== undefined ? { item: v.item } : {}),
+    ...(isExtraOrder(v.extra) ? { extra: v.extra, price: v.price as number } : {}),
   };
 }
+
+const isExtraOrder = (v: unknown): v is number =>
+  typeof v === 'number' && Number.isInteger(v) && v > 0 && v <= 1000;
 
 const isSlug = (v: unknown): v is string =>
   typeof v === 'string' && v.length <= 64 && /^[a-z0-9-]+$/.test(v);
@@ -154,7 +166,8 @@ function parseEvolution(v: unknown): EvolutionEvent {
     !isPokemonId(v.from) ||
     !isPokemonId(v.to) ||
     v.from === v.to ||
-    !(v.item === undefined || isSlug(v.item))
+    !(v.item === undefined || isSlug(v.item)) ||
+    !(v.at === undefined || isTimestamp(v.at))
   ) {
     throw new BackupError('As evoluções desta cópia estão danificadas.');
   }
@@ -163,6 +176,7 @@ function parseEvolution(v: unknown): EvolutionEvent {
     from: v.from,
     to: v.to,
     ...(v.item !== undefined ? { item: v.item } : {}),
+    ...(v.at !== undefined ? { at: v.at } : {}),
   };
 }
 
@@ -223,11 +237,11 @@ export function parseBackup(text: string): BackupFile {
     throw new BackupError('Esta cópia está danificada.');
   }
 
-  // One draw per day; if a day appears twice, the later row wins (as when saving).
-  const byDay = new Map<string, HistoryEntry>();
+  // One row per day and extra; if one appears twice, the later row wins (as when saving).
+  const byEntry = new Map<string, HistoryEntry>();
   for (const item of raw.history) {
     const entry = parseHistoryEntry(item);
-    byDay.set(entry.dateKey, entry);
+    byEntry.set(entryKey(entry), entry);
   }
 
   const collection: Record<number, CollectionEntry> = {};
@@ -241,7 +255,7 @@ export function parseBackup(text: string): BackupFile {
     version: BACKUP_VERSION,
     exportedAt: isTimestamp(raw.exportedAt) ? raw.exportedAt : new Date(0).toISOString(),
     userId: raw.userId,
-    history: [...byDay.values()].sort((a, b) => a.dateKey.localeCompare(b.dateKey)),
+    history: [...byEntry.values()].sort(oldestFirst),
     collection,
     companion: parseCompanion(raw.companion),
     evolutions: parseEvolutions(raw.evolutions),

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { sameEntry } from '@/domain/extraDraws';
 import type { HistoryEntry } from '@/domain/models';
 import { speciesIndex } from '@/domain/speciesIndex';
 import { getTodayKey } from '@/lib/date';
 import { pushSyncQueryKey } from '@/features/notifications/usePush';
 import { getStorage } from '@/services/storage/idbStorage';
-import { ensureDailyEntry, markRevealed } from './dailyService';
+import { buyExtraReveal, ensureDailyEntry, markRevealed } from './dailyService';
 
 export const dailyQueryKey = (dateKey: string) => ['daily', dateKey] as const;
 
@@ -58,7 +59,7 @@ function useReveal(late: boolean) {
       // Update the cached history right away, so screens derived from it (capture
       // button, Pokédex, History) switch without waiting for a refetch.
       queryClient.setQueryData<HistoryEntry[]>(['history'], (history) =>
-        history?.map((e) => (e.dateKey === updated.dateKey ? updated : e)),
+        history?.map((e) => (sameEntry(e, updated) ? updated : e)),
       );
       void queryClient.invalidateQueries({ queryKey: ['history'] });
       // Revealing on time may have given the companion its bond day.
@@ -72,3 +73,19 @@ function useReveal(late: boolean) {
 
 export const useRevealDaily = () => useReveal(false);
 export const useRevealMissedDay = () => useReveal(true);
+
+/**
+ * Buys an extra reveal for `dateKey` (today): the new Pokémon, the coins and the
+ * Pokédex all follow from the saved entry.
+ */
+export function useBuyExtraReveal() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (dateKey: string) => buyExtraReveal(getStorage(), dateKey, speciesIndex),
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['history'] }),
+        queryClient.invalidateQueries({ queryKey: ['collection'] }),
+      ]),
+  });
+}

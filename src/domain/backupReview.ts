@@ -3,6 +3,7 @@ import { formatDateKey } from '@/lib/date';
 import type { UserData } from './backup';
 import { coinsEarned, sortPurchases } from './coins';
 import { evolutions as ALL_EVOLUTIONS } from './evolutionRules';
+import { dayEntry, entryKey } from './extraDraws';
 import { recaptureBlock } from './evolve';
 import { seenOnTime } from './history';
 import type { CollectionEntry, EvolutionEvent, HistoryEntry, Purchase } from './models';
@@ -13,7 +14,7 @@ import { SHOP_ITEMS } from './shop';
  * Files that are damaged (wrong fields) are rejected earlier, by parseBackup.
  */
 export type BackupFix =
-  /** Draws dated after today were removed. */
+  /** Days dated after today were removed (with their extra reveals). */
   | { kind: 'futureDays'; count: number }
   /** An evolution dated after today was removed. */
   | { kind: 'futureEvolution'; from: number; to: number }
@@ -36,7 +37,11 @@ export type BackupFix =
   /** A purchase of something the shop doesn't sell was removed. */
   | { kind: 'unknownPurchase'; dateKey: string; item: string }
   /** A purchase the coins earned by then didn't pay for was removed. */
-  | { kind: 'purchaseNotAffordable'; dateKey: string; item: string; price: number };
+  | { kind: 'purchaseNotAffordable'; dateKey: string; item: string; price: number }
+  /** An extra reveal without its day's Pokémon revealed on time, or itself not revealed. */
+  | { kind: 'extraWithoutDay'; dateKey: string; pokemonId: number }
+  /** An extra reveal the coins earned by then didn't pay for was removed. */
+  | { kind: 'extraNotAffordable'; dateKey: string; pokemonId: number; price: number };
 
 export interface BackupReview {
   data: UserData;
@@ -100,38 +105,85 @@ function spendOnlyOwnedItems(
 }
 
 /**
- * Purchases that could happen: not after today, of an item on sale, and paid by the coins
- * earned up to that day (coins of a day can be spent that same day). Taken in the order
- * they were made; one that the balance didn't cover is dropped and the next ones are
- * checked against what is left.
+ * Extra reveals that could happen: revealed on their day, after that day's own Pokémon
+ * was revealed on time. The others are removed.
  */
-function reviewPurchases(
+function reviewExtras(history: readonly HistoryEntry[], fixes: BackupFix[]): HistoryEntry[] {
+  return history.filter((h) => {
+    if (h.extra === undefined) return true;
+    const day = dayEntry(history, h.dateKey);
+    if (day && seenOnTime(day) && seenOnTime(h)) return true;
+    fixes.push({ kind: 'extraWithoutDay', dateKey: h.dateKey, pokemonId: h.pokemonId });
+    return false;
+  });
+}
+
+type Spending =
+  | { at: string; dateKey: string; price: number; purchase: Purchase }
+  | { at: string; dateKey: string; price: number; extra: HistoryEntry };
+
+/**
+ * Purchases and extra reveals that could happen: purchases not after today and of an
+ * item on sale, and both paid by the coins earned up to that day (coins of a day can be
+ * spent that same day). Taken in the order they were made; one that the balance didn't
+ * cover is dropped and the next ones are checked against what is left.
+ */
+function reviewSpending(
   purchases: readonly Purchase[],
   history: readonly HistoryEntry[],
   todayKey: string,
   rules: ReviewRules,
   fixes: BackupFix[],
-): Purchase[] {
+): { purchases: Purchase[]; history: HistoryEntry[] } {
+  const spendings: Spending[] = purchases.map((p) => ({
+    at: p.at,
+    dateKey: p.dateKey,
+    price: p.price,
+    purchase: p,
+  }));
+  for (const h of history) {
+    if (h.extra === undefined) continue;
+    spendings.push({ at: h.revealedAt ?? '', dateKey: h.dateKey, price: h.price ?? 0, extra: h });
+  }
+  spendings.sort(
+    (a, b) =>
+      a.dateKey.localeCompare(b.dateKey) ||
+      a.at.localeCompare(b.at) ||
+      ('extra' in a ? (a.extra.extra ?? 0) : 0) - ('extra' in b ? (b.extra.extra ?? 0) : 0),
+  );
+
   const kept: Purchase[] = [];
+  const dropped = new Set<string>();
   let spent = 0;
-  for (const p of sortPurchases(purchases)) {
-    if (p.dateKey > todayKey) {
-      fixes.push({ kind: 'futurePurchase', dateKey: p.dateKey, item: p.item });
-    } else if (rules.shopItems && !rules.shopItems.has(p.item)) {
-      fixes.push({ kind: 'unknownPurchase', dateKey: p.dateKey, item: p.item });
-    } else if (coinsEarned(history, p.dateKey) - spent < p.price) {
+  for (const s of spendings) {
+    if ('purchase' in s && s.dateKey > todayKey) {
+      fixes.push({ kind: 'futurePurchase', dateKey: s.dateKey, item: s.purchase.item });
+    } else if ('purchase' in s && rules.shopItems && !rules.shopItems.has(s.purchase.item)) {
+      fixes.push({ kind: 'unknownPurchase', dateKey: s.dateKey, item: s.purchase.item });
+    } else if (coinsEarned(history, s.dateKey) - spent >= s.price) {
+      spent += s.price;
+      if ('purchase' in s) kept.push(s.purchase);
+    } else if ('purchase' in s) {
       fixes.push({
         kind: 'purchaseNotAffordable',
-        dateKey: p.dateKey,
-        item: p.item,
-        price: p.price,
+        dateKey: s.dateKey,
+        item: s.purchase.item,
+        price: s.price,
       });
     } else {
-      spent += p.price;
-      kept.push(p);
+      dropped.add(entryKey(s.extra));
+      fixes.push({
+        kind: 'extraNotAffordable',
+        dateKey: s.dateKey,
+        pokemonId: s.extra.pokemonId,
+        price: s.price,
+      });
     }
   }
-  return kept;
+  return {
+    purchases: sortPurchases(kept),
+    history: history.filter((h) => !dropped.has(entryKey(h))),
+  };
 }
 
 /**
@@ -151,7 +203,9 @@ export function reviewBackup(
 
   // 1. Nothing can have happened after today.
   let history = input.history.filter((h) => h.dateKey <= todayKey);
-  const futureDays = input.history.length - history.length;
+  const futureDays = new Set(
+    input.history.filter((h) => h.dateKey > todayKey).map((h) => h.dateKey),
+  ).size;
   if (futureDays > 0) fixes.push({ kind: 'futureDays', count: futureDays });
 
   let evolutions: EvolutionEvent[] = [];
@@ -179,8 +233,12 @@ export function reviewBackup(
     return { ...h, item: null };
   });
 
-  // 3. Purchases of items on sale, each paid by the coins earned up to its day.
-  const purchases = reviewPurchases(input.purchases, history, todayKey, rules, fixes);
+  // 3. Extra reveals made after their day's reveal; purchases of items on sale; both paid
+  // by the coins earned up to their day.
+  history = reviewExtras(history, fixes);
+  const spending = reviewSpending(input.purchases, history, todayKey, rules, fixes);
+  history = spending.history;
+  const purchases = spending.purchases;
 
   // 4. Evolutions that exist, spending only items that were in the bag.
   evolutions = evolutions.filter((e) => {
@@ -259,5 +317,9 @@ export function describeFix(fix: BackupFix, names: FixNames): string {
       return `A compra de um item que a loja não vende (${fix.item}) foi removida.`;
     case 'purchaseNotAffordable':
       return `A compra de ${names.item(fix.item)} em ${shortDate(fix.dateKey)} custou mais moedas do que havia até aquele dia e foi removida.`;
+    case 'extraWithoutDay':
+      return `O encontro extra com ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} aconteceu sem o Pokémon do dia revelado e foi removido.`;
+    case 'extraNotAffordable':
+      return `O encontro extra com ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} custou mais moedas do que havia até aquele dia e foi removido.`;
   }
 }

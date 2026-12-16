@@ -1,4 +1,5 @@
 import { bondDayFor, type BondDay } from '@/domain/companion';
+import { dayEntry } from '@/domain/extraDraws';
 import type { AppStorage } from '@/services/storage/storage';
 
 /**
@@ -12,12 +13,8 @@ export async function creditBondDay(storage: AppStorage, dateKey: string): Promi
     storage.getCollection(),
     storage.getHistory(),
   ]);
-  const bond = bondDayFor(
-    state,
-    collection,
-    history.find((h) => h.dateKey === dateKey),
-    dateKey,
-  );
+  // Only the day's own draw gives the bond day: extra reveals don't.
+  const bond = bondDayFor(state, collection, dayEntry(history, dateKey), dateKey);
   if (!bond) return null;
   await storage.saveCompanion(bond.state);
   await storage.saveCollectionEntry(bond.entry);

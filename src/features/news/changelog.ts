@@ -16,6 +16,16 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '0.13.0',
+    date: '2026-12-15',
+    items: [
+      'Novo: encontros extras! Depois de revelar o Pokémon do dia, use moedas para conhecer mais um Pokémon no mesmo dia, na tela Hoje.',
+      'O primeiro encontro extra do dia custa 10 moedas, e cada novo encontro no mesmo dia custa 10 a mais.',
+      'O Pokémon do encontro extra entra na Pokédex, pode ser capturado e também pode trazer um item de evolução.',
+      'No Histórico, os encontros extras aparecem logo abaixo do dia, com a etiqueta Extra.',
+    ],
+  },
+  {
     version: '0.12.0',
     date: '2026-12-15',
     items: [

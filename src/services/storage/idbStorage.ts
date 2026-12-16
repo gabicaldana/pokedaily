@@ -10,6 +10,8 @@ import {
   type UseStore,
 } from 'idb-keyval';
 import { NO_COMPANION } from '@/domain/companion';
+import { entryKey, sameEntry } from '@/domain/extraDraws';
+import { compareEntriesDesc } from '@/domain/history';
 import type {
   CollectionEntry,
   CompanionState,
@@ -18,7 +20,13 @@ import type {
   Purchase,
 } from '@/domain/models';
 import { createMemoryStorage } from './memoryStorage';
-import { checkEvolution, checkPurchase, type AppStorage, type PushDevice } from './storage';
+import {
+  checkEvolution,
+  checkExtraReveal,
+  checkPurchase,
+  type AppStorage,
+  type PushDevice,
+} from './storage';
 
 const KEYS = {
   userId: 'userId',
@@ -58,13 +66,13 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
 
     async getHistory() {
       const history = (await get<HistoryEntry[]>(KEYS.history, store)) ?? [];
-      return [...history].sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+      return [...history].sort(compareEntriesDesc);
     },
 
     async saveHistoryEntry(entry) {
       await update<HistoryEntry[]>(
         KEYS.history,
-        (current = []) => [...current.filter((e) => e.dateKey !== entry.dateKey), entry],
+        (current = []) => [...current.filter((e) => !sameEntry(e, entry)), entry],
         store,
       );
     },
@@ -74,11 +82,41 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
       await update<HistoryEntry[]>(
         KEYS.history,
         (current = []) => {
-          const taken = new Set(current.map((e) => e.dateKey));
-          return [...current, ...entries.filter((e) => !taken.has(e.dateKey))];
+          const taken = new Set(current.map(entryKey));
+          return [...current, ...entries.filter((e) => !taken.has(entryKey(e)))];
         },
         store,
       );
+    },
+
+    async saveExtraReveal(entry, discovered) {
+      // Like savePurchase: the order and the coins are checked and the entry written in
+      // one readwrite transaction, so two quick taps can't buy the same extra twice.
+      await store('readwrite', (kv) => {
+        const historyReq = kv.get(KEYS.history) as IDBRequest<HistoryEntry[] | undefined>;
+        const purchasesReq = kv.get(KEYS.purchases) as IDBRequest<Purchase[] | undefined>;
+        const collectionReq = kv.get(KEYS.collection) as IDBRequest<
+          Record<number, CollectionEntry> | undefined
+        >;
+        return new Promise<void>((resolve, reject) => {
+          collectionReq.onsuccess = () => {
+            try {
+              const history = historyReq.result ?? [];
+              checkExtraReveal(history, purchasesReq.result ?? [], entry);
+              kv.put([...history, entry], KEYS.history);
+              const collection = collectionReq.result ?? {};
+              if (discovered && !collection[discovered.pokemonId]) {
+                kv.put({ ...collection, [discovered.pokemonId]: discovered }, KEYS.collection);
+              }
+              resolve(promisifyRequest(kv.transaction));
+            } catch (err) {
+              kv.transaction.abort();
+              reject(err);
+            }
+          };
+          collectionReq.onerror = () => reject(collectionReq.error);
+        });
+      });
     },
 
     async getCollection() {

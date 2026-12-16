@@ -111,6 +111,14 @@ const ICONS = {
       <path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5" />
     </>
   ),
+  extra: (
+    <>
+      <circle cx="10" cy="14" r="7" fill={T} />
+      <path d="M3 14h4.8M12.2 14H17" />
+      <circle cx="10" cy="14" r="2.2" />
+      <path d="M19 2.5v6.5M15.75 5.75h6.5" />
+    </>
+  ),
   coin: (
     <g stroke="#b7791f">
       <circle cx="12" cy="12" r="8.5" fill="#ffd66b" />

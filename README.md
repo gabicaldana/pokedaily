@@ -33,8 +33,8 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 
 - **Notificações:** ativa os avisos neste aparelho, com um interruptor para cada aviso (meia-noite e 8h). Explica quando não dá: iPhone/iPad sem o app instalado na tela de início, permissão negada ou navegador sem suporte.
 - **Visual do app:** Pixel art (padrão) ou Clássico. Cada componente tem as duas versões (`X.pixel.module.css` e `X.pastel.module.css`).
-- **Seus dados:** salvar uma cópia (arquivo JSON com ID, histórico, Pokédex, companheiro, evoluções, compras da loja e visual; no celular abre o menu de compartilhar), restaurar uma cópia (substitui os dados do aparelho, com confirmação) e apagar tudo (gera um ID novo, então o sorteio recomeça, e desativa as notificações). A inscrição de notificações não entra na cópia, e restaurar uma cópia não a desfaz. Formato e validação em [`src/domain/backup.ts`](src/domain/backup.ts).
-  - Arquivo danificado é recusado. Uma cópia bem formada mas incoerente (data depois de hoje, item ou evolução que não existem, item gasto antes de chegar à mochila, compra de item que a loja não vende ou que custou mais moedas do que havia até aquele dia, forma anterior capturada sem ter reaparecido, companheiro não capturado) é corrigida, e a confirmação lista cada correção antes de restaurar ([`src/domain/backupReview.ts`](src/domain/backupReview.ts)). Pokémon evoluído que foi solto depois, ou forma anterior capturada de novo depois de reaparecer, não são incoerências.
+- **Seus dados:** salvar uma cópia (arquivo JSON com ID, histórico com os encontros extras, Pokédex, companheiro, evoluções, compras da loja e visual; no celular abre o menu de compartilhar), restaurar uma cópia (substitui os dados do aparelho, com confirmação) e apagar tudo (gera um ID novo, então o sorteio recomeça, e desativa as notificações). A inscrição de notificações não entra na cópia, e restaurar uma cópia não a desfaz. Formato e validação em [`src/domain/backup.ts`](src/domain/backup.ts).
+  - Arquivo danificado é recusado. Uma cópia bem formada mas incoerente (data depois de hoje, item ou evolução que não existem, item gasto antes de chegar à mochila, compra de item que a loja não vende ou que custou mais moedas do que havia até aquele dia, encontro extra sem o Pokémon do dia revelado ou pago com moedas que ainda não existiam (compras e encontros extras gastam do mesmo saldo, na ordem em que aconteceram), forma anterior capturada sem ter reaparecido, companheiro não capturado) é corrigida, e a confirmação lista cada correção antes de restaurar ([`src/domain/backupReview.ts`](src/domain/backupReview.ts)). Pokémon evoluído que foi solto depois, ou forma anterior capturada de novo depois de reaparecer, não são incoerências.
 - **Arquivos para usar sem internet:** mostra quantas imagens e respostas da PokéAPI estão no cache do service worker e permite liberar esse espaço (o app em si continua pré-carregado).
 
 ## Como funciona o Pokémon do dia
@@ -44,6 +44,7 @@ PWA mobile-first que apresenta um Pokémon novo por dia ("Seu Pokémon de hoje �
 3. O sorteio é ponderado pela `capture_rate` oficial (3–255); lendários e míticos têm peso ×0,25.
 4. Pokémon de dias anteriores são excluídos até a Pokédex inteira ser vista. Ao evoluir, a espécie nova também sai do sorteio e a forma anterior volta a ele ([`src/domain/drawPool.ts`](src/domain/drawPool.ts)).
 5. O resultado é salvo no histórico na primeira abertura, então não muda ao recarregar.
+6. Encontros extras comprados com moedas acrescentam outras entradas ao mesmo dia (veja [Encontros extras](#encontros-extras)).
 
 Código: [`src/features/daily/`](src/features/daily/).
 
@@ -57,12 +58,20 @@ Código: [`src/features/daily/`](src/features/daily/).
 
 ## Moedas e loja
 
-- Cada dia em que o Pokémon do dia é revelado no próprio dia vale 1 moeda; revelar depois, pelo Histórico, não vale. Os dias revelados antes da versão 0.11.0 também contam. Hoje mostra "+1 moeda" e o saldo depois da revelação.
-- O saldo não é gravado: são as moedas ganhas (tiradas do histórico) menos as compras ([`src/domain/coins.ts`](src/domain/coins.ts)).
+- Cada dia em que o Pokémon do dia é revelado no próprio dia vale 1 moeda; revelar depois, pelo Histórico, não vale, e encontros extras também não. Os dias revelados antes da versão 0.11.0 também contam. Hoje mostra "+1 moeda" e o saldo depois da revelação.
+- O saldo não é gravado: são as moedas ganhas (tiradas do histórico) menos as compras e os encontros extras ([`src/domain/coins.ts`](src/domain/coins.ts)).
 - **Loja** (`/mochila/loja`): os itens de evolução que podem cair nas capturas; pedras custam 10 moedas e os outros itens, 20 ([`src/domain/shop.ts`](src/domain/shop.ts)). Cada item mostra a linha "Útil para" quando algum Pokémon capturado pode usá-lo. Comprar pede confirmação.
 - Filtros da Loja: Todos (separado por categoria), Úteis para você, Pedras, Para segurar, Doces e maçãs e Relíquias. O filtro fica no endereço (`?filtro=`), então voltar de um item mantém a escolha. As categorias estão em [`src/domain/itemCatalog.ts`](src/domain/itemCatalog.ts).
 - **Ficha do item** (`/mochila/itens/:item`, aberta pela Loja, pela Mochila e pelas etiquetas da tela Evoluir): imagem, categoria, preço (ou "Não vendido na Loja"), quantos você tem, uma descrição de uso e a lista de evoluções com o item e as outras condições. Espécie ainda não descoberta aparece como "???". Quem você capturou e pode evoluir ganha o link para a tela Evoluir.
 - Cada compra é gravada (`Purchase`: dia, hora, item e o preço pago) numa transação que confere o saldo, então dois toques não compram duas vezes.
+
+## Encontros extras
+
+- Depois de revelar o Pokémon do dia, a tela Hoje oferece um **encontro extra**: mais um Pokémon no mesmo dia, comprado com moedas. O 1º encontro extra do dia custa 10 moedas, o 2º custa 20, o 3º custa 30 e assim por diante, sem limite ([`src/domain/extraDraws.ts`](src/domain/extraDraws.ts)). Comprar pede confirmação.
+- O Pokémon do encontro extra entra na Pokédex, pode ser capturado (e a captura pode trazer um item, com sorteio próprio) e sai do sorteio dos dias seguintes. Encontros extras não rendem moeda nem dia de convivência e não mudam a sequência: o Histórico e o resumo contam dias.
+- Cada encontro extra é uma entrada do histórico no mesmo dia, com `extra` (a ordem no dia: 1, 2...) e `price` (as moedas pagas). Uma entrada é identificada por dia + `extra`. O sorteio exclui tudo o que você já tem, inclusive o Pokémon do dia e as evoluções feitas hoje, e usa a semente `id:dia:extra:N`, então o Pokémon do dia e os itens dos dias antigos não mudam.
+- A compra é gravada numa transação que confere a ordem e o saldo, então dois toques não compram duas vezes. No Histórico, os encontros extras aparecem logo abaixo do dia, recuados, com a etiqueta "Extra".
+- As evoluções passaram a guardar a hora (`at`): um Pokémon que você evoluiu pode ser capturado de novo se aparecer num encontro extra depois da evolução, no mesmo dia.
 
 ## Notificações
 

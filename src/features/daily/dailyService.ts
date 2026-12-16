@@ -1,5 +1,7 @@
-import type { HistoryEntry, SpeciesIndexEntry } from '@/domain/models';
-import { excludedFromDraw } from '@/domain/drawPool';
+import type { CollectionEntry, HistoryEntry, SpeciesIndexEntry } from '@/domain/models';
+import { excludedForExtra, excludedFromDraw } from '@/domain/drawPool';
+import { dayEntry, drawKey, extraBlock, nextExtra } from '@/domain/extraDraws';
+import { coinBalance } from '@/domain/coins';
 import { missingDays } from '@/domain/history';
 import { creditBondDay } from '@/features/companion/companionService';
 import type { AppStorage } from '@/services/storage/storage';
@@ -15,7 +17,7 @@ export async function ensureDailyEntry(
   index: readonly SpeciesIndexEntry[],
 ): Promise<HistoryEntry> {
   const history = await storage.getHistory();
-  const existing = history.find((e) => e.dateKey === dateKey);
+  const existing = dayEntry(history, dateKey);
   if (existing) return existing;
 
   const [userId, evolutions] = await Promise.all([storage.getUserId(), storage.getEvolutions()]);
@@ -85,4 +87,64 @@ export async function markRevealed(
   await storage.saveHistoryEntry(updated);
   if (!late) await creditBondDay(storage, updated.dateKey);
   return updated;
+}
+
+/** An extra reveal can't be bought now (see domain/extraDraws extraBlock). */
+export class ExtraRevealError extends Error {
+  override name = 'ExtraRevealError';
+}
+
+/**
+ * Buys and reveals one extra Pokémon on `dateKey` (today), at the price of the next extra
+ * of the day. Its draw leaves out everything met so far, today included, and is seeded by
+ * the day and its order, so it can't repeat the day's own draw. The storage checks the
+ * order and the coins in the same transaction that saves it: a second tap throws
+ * ExtraRevealConflict instead of buying twice.
+ */
+export async function buyExtraReveal(
+  storage: AppStorage,
+  dateKey: string,
+  index: readonly SpeciesIndexEntry[],
+  now: Date = new Date(),
+): Promise<HistoryEntry> {
+  const [userId, history, evolutions, purchases, collection] = await Promise.all([
+    storage.getUserId(),
+    storage.getHistory(),
+    storage.getEvolutions(),
+    storage.getPurchases(),
+    storage.getCollection(),
+  ]);
+  const block = extraBlock(history, dateKey, coinBalance(history, purchases));
+  if (block === 'not-revealed') {
+    throw new ExtraRevealError('Revele primeiro o Pokémon de hoje.');
+  }
+  if (block === 'coins') throw new ExtraRevealError('Moedas insuficientes para este encontro.');
+
+  const { n, price } = nextExtra(history, dateKey);
+  const draw = { dateKey, extra: n };
+  const pokemonId = selectDailyPokemon({
+    userId,
+    dateKey,
+    index,
+    excludeIds: excludedForExtra(history, evolutions, dateKey),
+    seedKey: drawKey(draw),
+  });
+  const entry: HistoryEntry = {
+    dateKey,
+    pokemonId,
+    revealedAt: now.toISOString(),
+    late: false,
+    extra: n,
+    price,
+  };
+  const discovered: CollectionEntry | undefined = collection[pokemonId]
+    ? undefined
+    : {
+        pokemonId,
+        discoveredAt: now.toISOString(),
+        captured: false,
+        favorite: false,
+      };
+  await storage.saveExtraReveal(entry, discovered);
+  return entry;
 }

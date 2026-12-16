@@ -58,6 +58,13 @@ export interface HistoryEntry {
    * nothing new. The bag is derived from these (see domain/bag).
    */
   item?: string | null;
+  /**
+   * Extra reveal bought with coins on the same day (see domain/extraDraws): its order in
+   * the day, 1, 2... Absent on the day's own draw. An entry is (dateKey, extra).
+   */
+  extra?: number;
+  /** Coins paid for an extra reveal, frozen at purchase time. Only on extras. */
+  price?: number;
 }
 
 export interface CollectionEntry {
@@ -91,6 +98,11 @@ export interface EvolutionEvent {
   to: number;
   /** Item spent from the bag, if the evolution used one. */
   item?: string;
+  /**
+   * ISO timestamp; tells an evolution apart from an extra reveal of the same day (see
+   * domain/evolve recaptureBlock). Absent on evolutions made before Stage 11.3.
+   */
+  at?: string;
 }
 
 /**

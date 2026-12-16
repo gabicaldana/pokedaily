@@ -1,4 +1,6 @@
 import { NO_COMPANION } from '@/domain/companion';
+import { entryKey, sameEntry } from '@/domain/extraDraws';
+import { compareEntriesDesc } from '@/domain/history';
 import type {
   CollectionEntry,
   CompanionState,
@@ -6,7 +8,13 @@ import type {
   HistoryEntry,
   Purchase,
 } from '@/domain/models';
-import { checkEvolution, checkPurchase, type AppStorage, type PushDevice } from './storage';
+import {
+  checkEvolution,
+  checkExtraReveal,
+  checkPurchase,
+  type AppStorage,
+  type PushDevice,
+} from './storage';
 
 /** In-memory AppStorage — used in tests and as a fallback when IndexedDB is unavailable. */
 export function createMemoryStorage(
@@ -20,16 +28,23 @@ export function createMemoryStorage(
   let evolutions: EvolutionEvent[] = [];
   let purchases: Purchase[] = [];
   let push: PushDevice | null = null;
-  const sortedHistory = () => [...history].sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+  const sortedHistory = () => [...history].sort(compareEntriesDesc);
   return {
     getUserId: async () => (id ??= generateId()),
     getHistory: async () => sortedHistory(),
     saveHistoryEntry: async (entry) => {
-      history = [...history.filter((e) => e.dateKey !== entry.dateKey), entry];
+      history = [...history.filter((e) => !sameEntry(e, entry)), entry];
     },
     addHistoryEntries: async (entries) => {
-      const taken = new Set(history.map((e) => e.dateKey));
-      history = [...history, ...entries.filter((e) => !taken.has(e.dateKey))];
+      const taken = new Set(history.map(entryKey));
+      history = [...history, ...entries.filter((e) => !taken.has(entryKey(e)))];
+    },
+    saveExtraReveal: async (entry, discovered) => {
+      checkExtraReveal(history, purchases, entry);
+      history = [...history, { ...entry }];
+      if (discovered && !collection[discovered.pokemonId]) {
+        collection = { ...collection, [discovered.pokemonId]: { ...discovered } };
+      }
     },
     getCollection: async () => ({ ...collection }),
     saveCollectionEntry: async (entry) => {

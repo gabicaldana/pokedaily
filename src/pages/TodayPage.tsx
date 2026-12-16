@@ -8,6 +8,7 @@ import { Icon } from '@/components/ui/Icon';
 import { CollectionActions } from '@/features/collection/CollectionActions';
 import { CompanionCard } from '@/features/companion/CompanionCard';
 import { DailyHero } from '@/features/daily/DailyHero';
+import { ExtraReveals } from '@/features/daily/ExtraReveals';
 import { PushInvite } from '@/features/notifications/PushInvite';
 import { CoinGain } from '@/features/shop/CoinGain';
 import { useDailyEntry, useRevealDaily } from '@/features/daily/useDailyPokemon';
@@ -95,6 +96,8 @@ export function TodayPage() {
             </ButtonLink>
           </div>
         )}
+
+        {revealed && <ExtraReveals todayKey={daily.dateKey} />}
 
         {revealed && <PushInvite />}
 

@@ -1,5 +1,6 @@
 import type { UserData } from '@/domain/backup';
 import { coinBalance } from '@/domain/coins';
+import { extraBlock, nextExtra } from '@/domain/extraDraws';
 import type {
   CollectionEntry,
   CompanionState,
@@ -46,6 +47,30 @@ export function checkPurchase(
   }
 }
 
+/**
+ * The extra reveal no longer fits what is stored (a second tap, another tab, not enough
+ * coins): nothing was written.
+ */
+export class ExtraRevealConflict extends Error {
+  override name = 'ExtraRevealConflict';
+}
+
+/** Throws ExtraRevealConflict unless `entry` is the next extra of its day, and paid for. */
+export function checkExtraReveal(
+  history: readonly HistoryEntry[],
+  purchases: readonly Purchase[],
+  entry: HistoryEntry,
+): void {
+  const next = nextExtra(history, entry.dateKey);
+  const block = extraBlock(history, entry.dateKey, coinBalance(history, purchases));
+  if (block === 'coins') {
+    throw new ExtraRevealConflict('Moedas insuficientes para este encontro.');
+  }
+  if (block !== null || entry.extra !== next.n || entry.price !== next.price) {
+    throw new ExtraRevealConflict('Este encontro já não é possível. Abra a tela de novo.');
+  }
+}
+
 /** The data changed under an evolution (a second tap, another tab): nothing was written. */
 export class EvolutionConflict extends Error {
   override name = 'EvolutionConflict';
@@ -57,10 +82,18 @@ export class EvolutionConflict extends Error {
  */
 export interface AppStorage {
   getUserId(): Promise<string>;
+  /** Newest day first; within a day, the newest extra first and the day's own draw last. */
   getHistory(): Promise<HistoryEntry[]>;
+  /** Saves an entry, replacing the one with the same day and extra (domain/extraDraws). */
   saveHistoryEntry(entry: HistoryEntry): Promise<void>;
-  /** Adds draws in one write, skipping days that already have one (never overwrites). */
+  /** Adds draws in one write, skipping entries that already exist (never overwrites). */
   addHistoryEntries(entries: readonly HistoryEntry[]): Promise<void>;
+  /**
+   * Records an extra reveal (and its Pokédex row, when new), checking its order and the
+   * coins against what is stored in the same write. Throws ExtraRevealConflict, writing
+   * nothing, when it no longer fits.
+   */
+  saveExtraReveal(entry: HistoryEntry, discovered?: CollectionEntry): Promise<void>;
   getCollection(): Promise<Record<number, CollectionEntry>>;
   saveCollectionEntry(entry: CollectionEntry): Promise<void>;
   getCompanion(): Promise<CompanionState>;

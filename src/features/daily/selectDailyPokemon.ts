@@ -8,6 +8,8 @@ export interface DailySelectionInput {
   index: readonly SpeciesIndexEntry[];
   /** Pokémon already drawn on previous days; they are skipped until the whole dex has been seen. */
   excludeIds?: ReadonlySet<number>;
+  /** What seeds the pick, when not the day itself (an extra reveal: see domain/extraDraws). */
+  seedKey?: string;
 }
 
 /**
@@ -19,12 +21,13 @@ export function selectDailyPokemon({
   dateKey,
   index,
   excludeIds = new Set(),
+  seedKey = dateKey,
 }: DailySelectionInput): number {
   if (index.length === 0) throw new Error('selectDailyPokemon: empty species index');
 
   const remaining = index.filter((e) => !excludeIds.has(e.id) && selectionWeight(e) > 0);
   const candidates = remaining.length > 0 ? remaining : index; // Full dex seen → new cycle.
 
-  const rng = mulberry32(hashString(`${userId}:${dateKey}`));
+  const rng = mulberry32(hashString(`${userId}:${seedKey}`));
   return weightedPick(candidates, selectionWeight, rng).id;
 }

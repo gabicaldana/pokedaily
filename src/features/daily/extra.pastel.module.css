@@ -1,0 +1,156 @@
+/* Extra reveals on Today, Classic skin: a soft offer card and rounded encounter cards. */
+
+.offer {
+  display: grid;
+  gap: 12px;
+}
+
+.offer .title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.text,
+.hint {
+  margin: 0;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.balance {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 16px 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--highlight-100);
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.buy {
+  gap: 10px;
+  width: 100%;
+}
+
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.section {
+  display: grid;
+  gap: 10px;
+}
+
+.section .sectionTitle {
+  margin: 4px 2px 0;
+  font-size: 1.1rem;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+}
+
+.fresh {
+  animation: appear 500ms var(--ease-out) both;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: var(--radius-lg);
+  background: var(--brand-50);
+}
+
+.burst {
+  left: 50%;
+  top: 50%;
+}
+
+.who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tag {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 10px 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--highlight-100);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.card .name {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: break-word;
+}
+
+.name:focus {
+  outline: none;
+}
+
+.name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.name a:hover,
+.name a:focus-visible {
+  text-decoration: underline;
+}
+
+.meta {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh {
+    animation: none;
+  }
+}

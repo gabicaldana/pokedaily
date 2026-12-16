@@ -1,3 +1,4 @@
+import { drawKey } from './extraDraws';
 import { captureSeed, rollGender } from './gender';
 import { seenOnTime } from './history';
 import { rollItemDrop } from './items';
@@ -17,7 +18,7 @@ export interface CaptureOutcome {
 const lastMet = (pokemonId: number, history: readonly HistoryEntry[]) =>
   history
     .filter((h) => h.pokemonId === pokemonId && seenOnTime(h))
-    .sort((a, b) => b.dateKey.localeCompare(a.dateKey))[0];
+    .sort((a, b) => b.dateKey.localeCompare(a.dateKey) || (b.extra ?? 0) - (a.extra ?? 0))[0];
 
 /**
  * Gender of `entry`: the saved one or, if none yet, the roll for the last day it was met.
@@ -72,6 +73,6 @@ export function captureOutcome(
   if (gender) captured.gender = gender;
 
   if (!met || met.item !== undefined) return { entry: captured, item: null, gender };
-  const item = rollItemDrop(userId, met.dateKey, species.types);
+  const item = rollItemDrop(userId, drawKey(met), species.types);
   return { entry: captured, day: { ...met, item }, item, gender };
 }

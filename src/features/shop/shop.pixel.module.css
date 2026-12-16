@@ -225,6 +225,12 @@
   font-size: 1.05rem;
 }
 
+.confirmNote {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
 .error {
   margin: 0;
   color: var(--danger-ink);

@@ -41,16 +41,18 @@ export function itemPool(types: readonly string[]): string[] {
 }
 
 /**
- * The item (or none) that comes with capturing the Pokémon of `dateKey`. Deterministic
- * per user and day, so capturing again (or restoring a backup) never gives another one.
+ * The item (or none) that comes with capturing the Pokémon of one history entry, given by
+ * its draw key (the day, or the day and order of an extra reveal: domain/extraDraws).
+ * Deterministic per user and entry, so capturing again (or restoring a backup) never
+ * gives another one.
  */
 export function rollItemDrop(
   userId: string,
-  dateKey: string,
+  drawKey: string,
   types: readonly string[],
   chance = ITEM_DROP_CHANCE,
 ): string | null {
-  const rng = mulberry32(hashString(`${userId}:${dateKey}:item`));
+  const rng = mulberry32(hashString(`${userId}:${drawKey}:item`));
   if (rng() >= chance) return null;
   const pool = itemPool(types);
   if (pool.length === 0) return null;

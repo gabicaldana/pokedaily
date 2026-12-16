@@ -81,7 +81,13 @@ describe('evolveOutcome', () => {
     const eevee = caught(133, { gender: 'female', bondDays: 4, favorite: true });
     const history = [met('2026-12-01', 133, { item: 'water-stone' })];
     const out = evolve(eevee, 134, { 133: eevee }, history);
-    expect(out.event).toEqual({ dateKey: '2026-12-10', from: 133, to: 134, item: 'water-stone' });
+    expect(out.event).toEqual({
+      dateKey: '2026-12-10',
+      from: 133,
+      to: 134,
+      item: 'water-stone',
+      at: '2026-12-10T15:00:00.000Z',
+    });
     const [previous, evolved] = out.entries;
     expect(previous).toEqual({
       pokemonId: 133,
@@ -113,7 +119,12 @@ describe('evolveOutcome', () => {
   it('spends no item when days alone are enough', () => {
     const bulbasaur = caught(1, { gender: 'male', bondDays: 3 });
     const out = evolve(bulbasaur, 2, { 1: bulbasaur });
-    expect(out.event).toEqual({ dateKey: '2026-12-10', from: 1, to: 2 });
+    expect(out.event).toEqual({
+      dateKey: '2026-12-10',
+      from: 1,
+      to: 2,
+      at: '2026-12-10T15:00:00.000Z',
+    });
     expect(out.entries[1].bondDays).toBeUndefined();
   });
 

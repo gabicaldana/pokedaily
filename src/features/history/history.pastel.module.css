@@ -319,3 +319,21 @@ a.item:active {
     animation: none;
   }
 }
+
+/* Extra reveals sit under their day, indented, with the extra icon in the date column. */
+.extraRow {
+  margin-left: 24px;
+}
+
+.extraMark {
+  display: grid;
+  place-items: center;
+  color: var(--brand-700);
+}
+
+.extraTag {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--highlight-100);
+  color: var(--text);
+}

@@ -48,6 +48,8 @@ export function bondDayFor(
 ): BondDay | null {
   const companion = activeCompanion(state, collection);
   if (!companion || !day || day.dateKey !== dateKey || !seenOnTime(day)) return null;
+  // Extra reveals (domain/extraDraws) give no bond day.
+  if (day.extra !== undefined) return null;
   if (state.lastBondDay !== null && state.lastBondDay >= dateKey) return null;
   return {
     state: { ...state, lastBondDay: dateKey },

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { dayEntry } from '@/domain/extraDraws';
 import { historyByMonth, historyStreaks } from '@/domain/history';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Button, ButtonLink, Skeleton } from '@/components/ui/primitives';
@@ -20,7 +21,7 @@ export function HistoryPage() {
 
   const view = useMemo(() => {
     if (!history.data) return null;
-    const today = history.data.find((e) => e.dateKey === todayKey);
+    const today = dayEntry(history.data, todayKey);
     return {
       months: historyByMonth(history.data, todayKey),
       streaks: historyStreaks(history.data, todayKey),

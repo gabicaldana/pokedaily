@@ -136,7 +136,13 @@ export function evolveOutcome(input: EvolveInput): EvolveOutcome {
   };
 
   return {
-    event: { dateKey, from: entry.pokemonId, to, ...(item ? { item } : {}) },
+    event: {
+      dateKey,
+      from: entry.pokemonId,
+      to,
+      ...(item ? { item } : {}),
+      at: (input.now ?? new Date()).toISOString(),
+    },
     entries: [previous, evolved],
     ...(companion.pokemonId === entry.pokemonId
       ? { companion: { ...companion, pokemonId: to } }
@@ -146,7 +152,8 @@ export function evolveOutcome(input: EvolveInput): EvolveOutcome {
 
 /**
  * The evolution that keeps `pokemonId` from being captured again, if any: after evolving
- * it, a new one must first show up as the Pokémon of a later day and be revealed on time.
+ * it, a new one must first show up as the Pokémon of a later day and be revealed on time,
+ * or as an extra reveal (domain/extraDraws) made after the evolution, on the same day.
  */
 export function recaptureBlock(
   pokemonId: number,
@@ -158,8 +165,13 @@ export function recaptureBlock(
     if (e.from === pokemonId && (!last || e.dateKey >= last.dateKey)) last = e;
   }
   if (!last) return undefined;
-  const metAgain = history.some(
-    (h) => h.pokemonId === pokemonId && h.dateKey > last.dateKey && seenOnTime(h),
-  );
+  const after = (h: HistoryEntry) =>
+    h.dateKey > last.dateKey ||
+    (h.dateKey === last.dateKey &&
+      h.extra !== undefined &&
+      last.at !== undefined &&
+      h.revealedAt !== null &&
+      h.revealedAt > last.at);
+  const metAgain = history.some((h) => h.pokemonId === pokemonId && after(h) && seenOnTime(h));
   return metAgain ? undefined : last;
 }

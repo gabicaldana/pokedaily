@@ -47,7 +47,7 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
     return (
       <p className={styles.notDiscovered}>
         {name} ainda não está na sua Pokédex. Ele entra quando aparecer como seu Pokémon do dia e
-        você revelá-lo no mesmo dia.
+        você revelá-lo no mesmo dia, ou num encontro extra.
       </p>
     );
   }
@@ -108,7 +108,7 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
       {blocked && (
         <p className={styles.notDiscovered}>
           Você evoluiu seu {name}. Para capturar outro, ele precisa aparecer de novo como seu
-          Pokémon do dia.
+          Pokémon do dia ou num encontro extra.
         </p>
       )}
       {entry.evolvedFrom && (

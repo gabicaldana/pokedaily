@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { entryKey } from '@/domain/extraDraws';
 import type { HistoryMonth } from '@/domain/history';
 import { relativeDay, seenOnTime } from '@/domain/history';
 import type { CollectionEntry, HistoryEntry } from '@/domain/models';
@@ -97,9 +98,16 @@ function RevealedItem({
   const missed = !seenOnTime(entry);
   const noteId = useId();
 
+  const extra = entry.extra !== undefined;
   const content = (
     <>
-      <DateBlock dateKey={entry.dateKey} todayKey={todayKey} />
+      {extra ? (
+        <span className={styles.extraMark}>
+          <Icon name="extra" size={32} label={`Encontro extra ${entry.extra}`} />
+        </span>
+      ) : (
+        <DateBlock dateKey={entry.dateKey} todayKey={todayKey} />
+      )}
       <span className={styles.thumb}>
         <PokemonThumb id={entry.pokemonId} size={skin === 'pixel' ? 50 : 54} maxScale={2} />
       </span>
@@ -107,6 +115,7 @@ function RevealedItem({
         <span className={styles.name}>{name}</span>
         <span className={styles.meta}>
           {formatDexNumber(entry.pokemonId)}
+          {extra && <span className={styles.extraTag}>Extra</span>}
           {missed && !met && <span className={styles.escaped}>Escapou</span>}
           {tier && NOTABLE.has(tier) && (
             <span className={`${styles.rarity} ${styles[`rarity-${tier}`] ?? ''}`}>
@@ -125,7 +134,11 @@ function RevealedItem({
   );
 
   return (
-    <li className={fresh ? styles.fresh : undefined}>
+    <li
+      className={
+        [fresh && styles.fresh, extra && styles.extraRow].filter(Boolean).join(' ') || undefined
+      }
+    >
       {missed ? (
         // Missed days don't open the sheet straight away: the row shows/hides the note,
         // which explains the day and links to the sheet.
@@ -186,12 +199,12 @@ export function HistoryList({
   const styles = useHistoryStyles();
   // Days revealed from this screen get a small "pop" when they turn into a Pokémon.
   const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set());
-  // Missed days whose note is open. A day revealed here opens with its note showing.
+  // Missed days whose note is open (by entryKey). A day revealed here opens with its note.
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
-  const toggle = (dateKey: string) =>
+  const toggle = (key: string) =>
     setOpen((current) => {
       const next = new Set(current);
-      if (!next.delete(dateKey)) next.add(dateKey);
+      if (!next.delete(key)) next.add(key);
       return next;
     });
 
@@ -202,30 +215,30 @@ export function HistoryList({
           <h2 id={`mes-${month.key}`} className={styles.monthTitle}>
             {month.label}
             <span className={styles.monthCount}>
-              {month.entries.length === 1 ? '1 dia' : `${month.entries.length} dias`}
+              {month.days === 1 ? '1 dia' : `${month.days} dias`}
             </span>
           </h2>
           <ol className={styles.list}>
             {month.entries.map((entry) =>
               entry.revealedAt ? (
                 <RevealedItem
-                  key={entry.dateKey}
+                  key={entryKey(entry)}
                   entry={entry}
                   todayKey={todayKey}
                   collected={collection[entry.pokemonId]}
                   met={metIds.has(entry.pokemonId)}
-                  fresh={fresh.has(entry.dateKey)}
-                  open={open.has(entry.dateKey)}
-                  onToggle={() => toggle(entry.dateKey)}
+                  fresh={fresh.has(entryKey(entry))}
+                  open={open.has(entryKey(entry))}
+                  onToggle={() => toggle(entryKey(entry))}
                 />
               ) : (
                 <HiddenItem
-                  key={entry.dateKey}
+                  key={entryKey(entry)}
                   entry={entry}
                   todayKey={todayKey}
                   onReveal={() => {
-                    setFresh((s) => new Set(s).add(entry.dateKey));
-                    setOpen((s) => new Set(s).add(entry.dateKey));
+                    setFresh((s) => new Set(s).add(entryKey(entry)));
+                    setOpen((s) => new Set(s).add(entryKey(entry)));
                   }}
                 />
               ),

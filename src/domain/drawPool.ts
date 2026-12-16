@@ -1,4 +1,4 @@
-import { seenOnTime } from './history';
+import { dayNumber, fromDayNumber, seenOnTime } from './history';
 import type { EvolutionEvent, HistoryEntry } from './models';
 
 /**
@@ -7,23 +7,32 @@ import type { EvolutionEvent, HistoryEntry } from './models';
  * evolution (the new species joins, the previous one goes back into the draw, so the
  * user can meet another Eevee after evolving theirs). Only earlier days count, so a
  * past day's draw can always be reproduced (see fillMissedDays).
+ * An extra reveal of `dateKey` uses excludedForExtra instead.
  */
 export function excludedFromDraw(
   history: readonly HistoryEntry[],
   evolutions: readonly EvolutionEvent[],
   dateKey: string,
 ): Set<number> {
-  type Step = { dateKey: string; order: number; apply: (set: Set<number>) => void };
+  // Within a day, steps go by time: the day's own draw first (time ''), then extra
+  // reveals and evolutions as they happened. Evolutions from before Stage 11.3 have no
+  // time: they come right after the day's draw, in the order they were made.
+  type Step = { dateKey: string; time: string; order: number; apply: (set: Set<number>) => void };
   const steps: Step[] = [];
   for (const h of history) {
     if (h.dateKey < dateKey && seenOnTime(h))
-      steps.push({ dateKey: h.dateKey, order: 0, apply: (s) => s.add(h.pokemonId) });
+      steps.push({
+        dateKey: h.dateKey,
+        time: h.extra === undefined ? '' : (h.revealedAt ?? ''),
+        order: 0,
+        apply: (s) => s.add(h.pokemonId),
+      });
   }
   evolutions.forEach((e, i) => {
     if (e.dateKey < dateKey)
       steps.push({
         dateKey: e.dateKey,
-        // Same day: the draw comes first, then evolutions in the order they were made.
+        time: e.at ?? '',
         order: 1 + i,
         apply: (s) => {
           s.delete(e.from);
@@ -31,8 +40,23 @@ export function excludedFromDraw(
         },
       });
   });
-  steps.sort((a, b) => a.dateKey.localeCompare(b.dateKey) || a.order - b.order);
+  steps.sort(
+    (a, b) =>
+      a.dateKey.localeCompare(b.dateKey) || a.time.localeCompare(b.time) || a.order - b.order,
+  );
   const excluded = new Set<number>();
   for (const step of steps) step.apply(excluded);
   return excluded;
+}
+
+/**
+ * Species left out of an extra reveal on `dateKey`: everything up to now, that day
+ * included (its own draw, earlier extras and its evolutions so far).
+ */
+export function excludedForExtra(
+  history: readonly HistoryEntry[],
+  evolutions: readonly EvolutionEvent[],
+  dateKey: string,
+): Set<number> {
+  return excludedFromDraw(history, evolutions, fromDayNumber(dayNumber(dateKey) + 1));
 }

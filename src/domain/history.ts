@@ -41,12 +41,20 @@ export function seenOnTime(entry: HistoryEntry): boolean {
   return toDateKey(new Date(entry.revealedAt)) === entry.dateKey;
 }
 
+/** Newest day first; within a day, the newest extra first and the day's own draw last. */
+export function compareEntriesDesc(a: HistoryEntry, b: HistoryEntry): number {
+  return b.dateKey.localeCompare(a.dateKey) || (b.extra ?? 0) - (a.extra ?? 0);
+}
+
 export interface HistoryMonth {
   /** YYYY-MM */
   key: string;
   /** "Dezembro de 2026" */
   label: string;
+  /** Newest first; a day's extras come right after its own draw, in buying order. */
   entries: HistoryEntry[];
+  /** Days in the month (extra reveals don't add days). */
+  days: number;
 }
 
 /**
@@ -56,7 +64,12 @@ export interface HistoryMonth {
 export function historyByMonth(history: readonly HistoryEntry[], todayKey: string): HistoryMonth[] {
   const visible = history
     .filter((e) => e.dateKey <= todayKey && !(e.dateKey === todayKey && !e.revealedAt))
-    .sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+    .sort(
+      (a, b) =>
+        b.dateKey.localeCompare(a.dateKey) ||
+        // Within a day: its own draw, then the extras in the order they were bought.
+        (a.extra ?? 0) - (b.extra ?? 0),
+    );
 
   const months: HistoryMonth[] = [];
   for (const entry of visible) {
@@ -67,9 +80,11 @@ export function historyByMonth(history: readonly HistoryEntry[], todayKey: strin
         key,
         label: formatDateKey(`${key}-01`, { month: 'long', year: 'numeric' }),
         entries: [],
+        days: 0,
       };
       months.push(month);
     }
+    if (month.entries.at(-1)?.dateKey !== entry.dateKey) month.days++;
     month.entries.push(entry);
   }
   return months;
@@ -85,19 +100,18 @@ export interface Streaks {
   /** Consecutive days revealed up to today (or yesterday, if today is still hidden). */
   current: number;
   longest: number;
-  /** Days whose Pokémon was revealed on time (the ones that went into the Pokédex). */
+  /** Days whose Pokémon was revealed on time (extra reveals don't add days). */
   total: number;
 }
 
 /** Only on-time reveals count, so peeking at missed days later doesn't rebuild a streak. */
 export function historyStreaks(history: readonly HistoryEntry[], todayKey: string): Streaks {
   const onTime = new Set<number>();
-  let total = 0;
   for (const e of history) {
     if (e.dateKey > todayKey || !seenOnTime(e)) continue;
-    total++;
     onTime.add(dayNumber(e.dateKey));
   }
+  const total = onTime.size;
 
   const today = dayNumber(todayKey);
   let day = onTime.has(today) ? today : today - 1;

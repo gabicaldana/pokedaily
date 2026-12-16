@@ -228,6 +228,12 @@
   margin: 0;
 }
 
+.confirmNote {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
 .error {
   margin: 0;
   color: var(--danger-ink);

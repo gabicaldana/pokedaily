@@ -21,6 +21,18 @@
   white-space: nowrap;
 }
 
+/* At 320 px "Qui., 17 de dez." overflowed the page: tighter gaps and the font's native 8 px. */
+@media (max-width: 340px) {
+  .top {
+    gap: 8px;
+  }
+
+  .eyebrow {
+    padding-inline: 6px;
+    font-size: 0.5rem;
+  }
+}
+
 .title {
   font-size: clamp(1.7rem, 7.4vw, 2.1rem);
   color: var(--ink);

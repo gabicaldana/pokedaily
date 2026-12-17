@@ -14,8 +14,13 @@ export function compareVersions(a: string, b: string): number {
   return 0;
 }
 
+/** Releases with news to tell: a silent release (no items, layout fixes only) is left out. */
+export function announced(releases: readonly Release[]): Release[] {
+  return releases.filter((r) => r.items.length > 0);
+}
+
 /**
- * Releases to announce on opening the app, newest first.
+ * Releases to announce on opening the app, newest first, silent ones left out.
  * - `seen` null and no earlier data: a new install, nothing to announce (the caller marks
  *   the latest version as seen).
  * - `seen` null with earlier data: someone using the app before news existed, who never
@@ -27,8 +32,8 @@ export function unseenReleases(
   seen: string | null,
   usedBefore: boolean,
 ): Release[] {
-  if (seen === null) return usedBefore ? [...releases] : [];
-  return releases.filter((r) => compareVersions(r.version, seen) > 0);
+  if (seen === null) return usedBefore ? announced(releases) : [];
+  return announced(releases).filter((r) => compareVersions(r.version, seen) > 0);
 }
 
 export function readNewsSeen(): string | null {

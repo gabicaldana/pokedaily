@@ -1,6 +1,8 @@
 .stack,
 .loading {
   display: grid;
+  /* The column never grows past the screen: wide content (the move tabs) scrolls instead. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 

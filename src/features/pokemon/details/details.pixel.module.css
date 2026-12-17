@@ -201,6 +201,8 @@
 
 .gameField {
   display: grid;
+  /* Long game names are cut inside the select instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-bottom: 14px;
 }
@@ -260,6 +262,18 @@
 
 .tabCount {
   opacity: 0.8;
+}
+
+/* Three tabs only fit from 440 px: below it, a bit smaller and closer (at 320 px, the row scrolls). */
+@media (max-width: 439px) {
+  .tabs {
+    gap: 6px;
+  }
+
+  .tab {
+    padding-inline: 4px;
+    font-size: 0.875rem;
+  }
 }
 
 .moves {

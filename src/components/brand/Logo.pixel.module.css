@@ -32,6 +32,17 @@
   color: var(--brand-500);
 }
 
+/* At 320 px the header's date doesn't fit beside the logo: a smaller word (the ball stays). */
+@media (max-width: 340px) {
+  .art {
+    gap: 8px;
+  }
+
+  .word {
+    font-size: 1.25rem;
+  }
+}
+
 @keyframes wobble {
   0%,
   100% {

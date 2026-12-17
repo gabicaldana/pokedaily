@@ -74,8 +74,8 @@
   }
 }
 
-/* Six labels in the wide label font don't fit on small phones: use the body pixel font. */
-@media (max-width: 380px) {
+/* Six labels in the wide label font only fit from 430 px: below it, the body pixel font. */
+@media (max-width: 429px) {
   .nav {
     width: calc(100% - 20px);
     grid-template-columns: repeat(6, minmax(0, 1fr));

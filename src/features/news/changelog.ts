@@ -4,7 +4,8 @@
  *
  * Every published release adds an entry here and bumps package.json to the same
  * version (a test checks it). The lines are chosen by the project owner before each
- * release: PT-BR, no emojis, official names only.
+ * release: PT-BR, no emojis, official names only. A release with no lines is silent
+ * (layout fixes only): the window and Ajustes > Sobre leave it out.
  */
 export interface Release {
   /** Same as package.json "version". */
@@ -15,6 +16,11 @@ export interface Release {
 }
 
 export const RELEASES: readonly Release[] = [
+  {
+    version: '0.14.1',
+    date: '2026-12-17',
+    items: [],
+  },
   {
     version: '0.14.0',
     date: '2026-12-16',

@@ -317,6 +317,26 @@
   background: #f8d6dc;
 }
 
+/* The gender sits on the ball's corner, so "Capturado" and "Favoritar" fit side by side. */
+.ballMark {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.genderBadge {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+}
+
+/* Up to 350 px the two still don't fit: one under the other. */
+@media (max-width: 350px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 .actionCompanion {
   grid-column: 1 / -1;
 }

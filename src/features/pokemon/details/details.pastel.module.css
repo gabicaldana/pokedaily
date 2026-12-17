@@ -211,6 +211,8 @@
 
 .gameField {
   display: grid;
+  /* Long game names are cut inside the select instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   margin-bottom: 12px;
 }

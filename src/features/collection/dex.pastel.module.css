@@ -299,6 +299,15 @@
   transform: scale(0.97);
 }
 
+/* The ball and the gender stay apart here: the gender comes after "Capturado". */
+.ballMark {
+  display: contents;
+}
+
+.genderBadge {
+  order: 1;
+}
+
 .actionCapture[aria-pressed='true'] {
   background: var(--brand-500);
   border-color: var(--brand-500);

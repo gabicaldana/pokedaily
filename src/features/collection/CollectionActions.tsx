@@ -85,9 +85,20 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
             capture.mutate(entry, { onSuccess: setReward });
           }}
         >
-          <Icon name="ball" size={32} />
+          {/* Pixel: the gender is a badge on the ball's corner; Clássico: it follows the text. */}
+          <span className={styles.ballMark}>
+            <Icon name="ball" size={32} />
+            {gender && (
+              <Icon
+                name={gender}
+                size={16}
+                pastelSize={16}
+                label={GENDER_LABELS[gender]}
+                className={styles.genderBadge}
+              />
+            )}
+          </span>
           {entry.captured ? 'Capturado' : 'Capturar'}
-          {gender && <Icon name={gender} size={16} pastelSize={16} label={GENDER_LABELS[gender]} />}
         </button>
         <button
           type="button"

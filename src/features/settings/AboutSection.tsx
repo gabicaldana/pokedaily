@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button, Card } from '@/components/ui/primitives';
 import { RELEASES } from '@/features/news/changelog';
 import { NewsDialog } from '@/features/news/NewsDialog';
+import { announced } from '@/features/news/newsSeen';
 import { useSettingsStyles } from './useSettingsStyles';
 
 export function AboutSection() {
@@ -22,7 +23,11 @@ export function AboutSection() {
           </Button>
         </div>
         {news && (
-          <NewsDialog releases={RELEASES} celebrate={false} onClose={() => setNews(false)} />
+          <NewsDialog
+            releases={announced(RELEASES)}
+            celebrate={false}
+            onClose={() => setNews(false)}
+          />
         )}
         <p>
           Projeto de fã, sem fins comerciais. Dados da{' '}

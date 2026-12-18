@@ -32,7 +32,8 @@ export function discoveredEntries(
       met.has(c.pokemonId) ||
       !drawn.has(c.pokemonId) ||
       c.evolvedFrom !== undefined ||
-      c.metOnMission !== undefined,
+      c.metOnMission !== undefined ||
+      c.gift !== undefined,
   );
 }
 

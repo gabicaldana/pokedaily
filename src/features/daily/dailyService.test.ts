@@ -170,6 +170,32 @@ describe('buyExtraReveal', () => {
     await expect(buyExtraReveal(poor, '2026-12-20', speciesIndex)).rejects.toThrow('Moedas');
   });
 
+  it('pays an extra with a gift, oldest first, without coins', async () => {
+    const storage = await veteran(1);
+    const gift = (code: string, at: string) => ({
+      code,
+      dateKey: '2026-12-19',
+      at,
+      reward: { kind: 'extra' } as const,
+    });
+    await storage.saveGift(gift('PRES-BBBB-BBBB', '2026-12-19T12:00:00.000Z'));
+    await storage.saveGift(gift('PRES-AAAA-AAAA', '2026-12-19T10:00:00.000Z'));
+    await expect(buyExtraReveal(storage, '2026-12-20', speciesIndex)).rejects.toThrow('Moedas');
+
+    const first = await buyExtraReveal(storage, '2026-12-20', speciesIndex, undefined, {
+      gift: true,
+    });
+    expect(first).toMatchObject({ extra: 1, price: 0, gift: 'PRES-AAAA-AAAA' });
+    const second = await buyExtraReveal(storage, '2026-12-20', speciesIndex, undefined, {
+      gift: true,
+    });
+    expect(second).toMatchObject({ extra: 2, price: 0, gift: 'PRES-BBBB-BBBB' });
+    await expect(
+      buyExtraReveal(storage, '2026-12-20', speciesIndex, undefined, { gift: true }),
+    ).rejects.toThrow('já foi usada');
+    expect(coinBalance(await storage.getHistory(), [])).toBe(1);
+  });
+
   it('refuses a stale extra (a second tap) without writing', async () => {
     const storage = await veteran(15);
     const entry = await buyExtraReveal(storage, '2026-12-20', speciesIndex);

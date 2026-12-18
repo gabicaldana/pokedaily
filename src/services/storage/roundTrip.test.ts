@@ -23,16 +23,52 @@ const met = (dateKey: string, pokemonId: number, item?: string | null) => ({
 });
 
 /**
- * A v7 user: items, a companion with bond days, an evolution, a late reveal, a mission
- * that brought a friend back and one still out.
+ * A v8 user: items, a companion with bond days, an evolution, a late reveal, a mission
+ * that brought a friend back and one still out, and gifts of each kind (an extra reveal
+ * gift already used).
  */
 const user: UserData = {
   userId: 'misty',
+  gifts: [
+    {
+      code: 'PRES-AAAA-BBBB',
+      dateKey: '2026-12-03',
+      at: '2026-12-03T10:00:00.000Z',
+      reward: { kind: 'pokemon', pokemonId: 151 },
+    },
+    {
+      code: 'PRES-CCCC-DDDD',
+      dateKey: '2026-12-04',
+      at: '2026-12-04T09:00:00.000Z',
+      reward: { kind: 'coins', amount: 5 },
+    },
+    {
+      code: 'PRES-EEEE-FFFF',
+      dateKey: '2026-12-04',
+      at: '2026-12-04T09:30:00.000Z',
+      reward: { kind: 'item', item: 'moon-stone', amount: 2 },
+    },
+    {
+      code: 'PRES-GGGG-HHHH',
+      dateKey: '2026-12-04',
+      at: '2026-12-04T09:45:00.000Z',
+      reward: { kind: 'extra' },
+    },
+  ],
   history: [
     met('2026-12-01', 133, 'water-stone'),
     met('2026-12-02', 7, 'water-stone'),
     { dateKey: '2026-12-03', pokemonId: 25, revealedAt: '2026-12-05T08:00:00.000Z', late: true },
     met('2026-12-04', 4, null),
+    {
+      dateKey: '2026-12-04',
+      pokemonId: 39,
+      revealedAt: '2026-12-04T13:00:00.000Z',
+      late: false,
+      extra: 1,
+      price: 0,
+      gift: 'PRES-GGGG-HHHH',
+    },
   ],
   collection: {
     133: {
@@ -72,6 +108,19 @@ const user: UserData = {
       captured: true,
       favorite: false,
       gender: 'male',
+    },
+    39: {
+      pokemonId: 39,
+      discoveredAt: '2026-12-04T13:00:00.000Z',
+      captured: false,
+      favorite: false,
+    },
+    151: {
+      pokemonId: 151,
+      discoveredAt: '2026-12-03T10:00:00.000Z',
+      captured: true,
+      favorite: false,
+      gift: 'PRES-AAAA-BBBB',
     },
     120: {
       pokemonId: 120,
@@ -115,14 +164,17 @@ async function readAll(storage: AppStorage): Promise<UserData> {
     evolutions: await storage.getEvolutions(),
     purchases: await storage.getPurchases(),
     missions: await storage.getMissions(),
+    gifts: await storage.getGifts(),
   };
 }
 
 /** What the screens show, computed from the data: must not change across a round trip. */
 const derived = (d: UserData) => ({
-  bag: bagFrom(d.history, d.evolutions, d.purchases, d.missions),
-  coins: coinBalance(d.history, d.purchases, d.missions),
-  draw: [...excludedFromDraw(d.history, d.evolutions, TODAY, d.missions)].sort((a, b) => a - b),
+  bag: bagFrom(d.history, d.evolutions, d.purchases, d.missions, d.gifts),
+  coins: coinBalance(d.history, d.purchases, d.missions, d.gifts),
+  draw: [...excludedFromDraw(d.history, d.evolutions, TODAY, d.missions, d.gifts)].sort(
+    (a, b) => a - b,
+  ),
   discovered: discoveredEntries(d.history, d.collection, d.evolutions)
     .map((e) => e.pokemonId)
     .sort((a, b) => a - b),
@@ -131,7 +183,10 @@ const derived = (d: UserData) => ({
 
 const byDay = (d: UserData) => ({
   ...d,
-  history: [...d.history].sort((a, b) => a.dateKey.localeCompare(b.dateKey)),
+  history: [...d.history].sort(
+    (a, b) => a.dateKey.localeCompare(b.dateKey) || (a.extra ?? 0) - (b.extra ?? 0),
+  ),
+  gifts: [...d.gifts].sort((a, b) => a.code.localeCompare(b.code)),
 });
 
 let stores = 0;
@@ -140,7 +195,7 @@ const storages: [string, () => AppStorage][] = [
   ['IndexedDB', () => createIdbStorage(createStore(`pokedaily-test-${++stores}`, 'kv'))],
 ];
 
-describe.each(storages)('backup v7 round trip (%s)', (_name, create) => {
+describe.each(storages)('backup v8 round trip (%s)', (_name, create) => {
   it('saves, wipes and restores everything, and the screens show the same', async () => {
     const storage = create();
     await storage.replaceAll(user);
@@ -156,7 +211,7 @@ describe.each(storages)('backup v7 round trip (%s)', (_name, create) => {
     expect(wiped.userId).not.toBe('misty');
 
     const file = parseBackup(text);
-    expect(file.version).toBe(7);
+    expect(file.version).toBe(8);
     expect(file.skin).toBe('pastel');
     const { data, fixes } = reviewBackup(file, TODAY);
     expect(fixes).toEqual([]);
@@ -166,10 +221,10 @@ describe.each(storages)('backup v7 round trip (%s)', (_name, create) => {
     expect(byDay(after)).toEqual(byDay(user));
     expect(derived(after)).toEqual(derived(user));
     expect(derived(after)).toEqual({
-      bag: { 'water-stone': 2 },
-      coins: 6,
-      draw: [4, 7, 120, 134],
-      discovered: [4, 7, 120, 133, 134],
+      bag: { 'moon-stone': 2, 'water-stone': 2 },
+      coins: 11,
+      draw: [4, 7, 39, 120, 134, 151],
+      discovered: [4, 7, 39, 120, 133, 134, 151],
       companion: 7,
     });
   });
@@ -202,6 +257,7 @@ describe.each(storages)('purchases (%s)', (_name, create) => {
     companion: { pokemonId: null, lastBondDay: null },
     evolutions: [],
     missions: [],
+    gifts: [],
   };
   const stone = {
     dateKey: '2026-11-29',

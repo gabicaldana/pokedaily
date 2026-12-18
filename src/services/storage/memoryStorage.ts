@@ -6,6 +6,7 @@ import type {
   CollectionEntry,
   CompanionState,
   EvolutionEvent,
+  Gift,
   HistoryEntry,
   Mission,
   Purchase,
@@ -13,10 +14,12 @@ import type {
 import {
   checkEvolution,
   checkExtraReveal,
+  checkGift,
   checkMissionClaim,
   checkMissionStart,
   checkPurchase,
   type AppStorage,
+  type ModeratorKey,
   type PushDevice,
 } from './storage';
 
@@ -32,7 +35,9 @@ export function createMemoryStorage(
   let evolutions: EvolutionEvent[] = [];
   let purchases: Purchase[] = [];
   let missions: Mission[] = [];
+  let gifts: Gift[] = [];
   let push: PushDevice | null = null;
+  let moderator: ModeratorKey | null = null;
   const sortedHistory = () => [...history].sort(compareEntriesDesc);
   return {
     getUserId: async () => (id ??= generateId()),
@@ -45,7 +50,7 @@ export function createMemoryStorage(
       history = [...history, ...entries.filter((e) => !taken.has(entryKey(e)))];
     },
     saveExtraReveal: async (entry, discovered) => {
-      checkExtraReveal(history, purchases, entry, missions);
+      checkExtraReveal(history, purchases, entry, missions, gifts);
       history = [...history, { ...entry }];
       if (discovered && !collection[discovered.pokemonId]) {
         collection = { ...collection, [discovered.pokemonId]: { ...discovered } };
@@ -69,7 +74,7 @@ export function createMemoryStorage(
     },
     getPurchases: async () => [...purchases],
     savePurchase: async (purchase) => {
-      checkPurchase(history, purchases, purchase, missions);
+      checkPurchase(history, purchases, purchase, missions, gifts);
       purchases = [...purchases, { ...purchase }];
     },
     getMissions: async () => missions.map((m) => ({ ...m })),
@@ -81,6 +86,16 @@ export function createMemoryStorage(
       checkMissionClaim(missions, collection, claimed);
       missions = missions.map((m) => (sameMission(m, claimed) ? { ...claimed } : m));
       if (friend) collection = { ...collection, [friend.pokemonId]: { ...friend } };
+    },
+    getGifts: async () => gifts.map((g) => ({ ...g })),
+    saveGift: async (gift, pokemon) => {
+      checkGift(gifts, collection, gift);
+      gifts = [...gifts, { ...gift }];
+      if (pokemon) collection = { ...collection, [pokemon.pokemonId]: { ...pokemon } };
+    },
+    getModeratorKey: async () => (moderator ? { ...moderator } : null),
+    saveModeratorKey: async (key) => {
+      moderator = key ? { ...key } : null;
     },
     getPushDevice: async () => (push ? { ...push } : null),
     savePushDevice: async (device) => {
@@ -94,6 +109,7 @@ export function createMemoryStorage(
       evolutions = [...data.evolutions];
       purchases = [...data.purchases];
       missions = [...data.missions];
+      gifts = [...data.gifts];
     },
     clearAll: async () => {
       id = null;
@@ -103,7 +119,9 @@ export function createMemoryStorage(
       evolutions = [];
       purchases = [];
       missions = [];
+      gifts = [];
       push = null;
+      moderator = null;
     },
   };
 }

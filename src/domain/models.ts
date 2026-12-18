@@ -65,6 +65,11 @@ export interface HistoryEntry {
   extra?: number;
   /** Coins paid for an extra reveal, frozen at purchase time. Only on extras. */
   price?: number;
+  /**
+   * The gift code that paid for this extra reveal instead of coins (Stage 11.7): its
+   * price is then 0. Only on extras.
+   */
+  gift?: string;
 }
 
 export interface CollectionEntry {
@@ -83,6 +88,8 @@ export interface CollectionEntry {
   evolvedFrom?: { pokemonId: number; dateKey: string };
   /** Present when this Pokémon befriended one sent on a mission (see domain/missions). */
   metOnMission?: MissionKey;
+  /** The gift code this Pokémon came with (see domain/gifts). */
+  gift?: string;
 }
 
 /** Identity of a mission: the day it was sent and its order in that day (1, 2). */
@@ -115,6 +122,23 @@ export interface Mission extends MissionKey {
   /** Absent until the user opens what it brought. */
   claimedAt?: string;
   reward?: MissionReward;
+}
+
+/** What a gift code gives (see domain/gifts). */
+export type GiftReward =
+  | { kind: 'coins'; amount: number }
+  | { kind: 'item'; item: string; amount: number }
+  | { kind: 'pokemon'; pokemonId: number }
+  | { kind: 'extra' };
+
+/** A gift code received (Stage 11.7). Each code is received once. */
+export interface Gift {
+  code: string;
+  /** Local date it was received, YYYY-MM-DD (its coins and items count from then). */
+  dateKey: string;
+  /** ISO timestamp. */
+  at: string;
+  reward: GiftReward;
 }
 
 /** The chosen companion and the last day that gave a bond day (to any companion). */

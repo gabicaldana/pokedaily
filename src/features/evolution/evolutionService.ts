@@ -16,7 +16,7 @@ export async function evolvePokemon(
   dateKey: string,
   hour: number,
 ): Promise<EvolveOutcome> {
-  const [userId, history, collection, companion, evolutions, purchases, missions] =
+  const [userId, history, collection, companion, evolutions, purchases, missions, gifts] =
     await Promise.all([
       storage.getUserId(),
       storage.getHistory(),
@@ -25,6 +25,7 @@ export async function evolvePokemon(
       storage.getEvolutions(),
       storage.getPurchases(),
       storage.getMissions(),
+      storage.getGifts(),
     ]);
   const entry = collection[pokemonId];
   if (!entry) throw new Error(`evolvePokemon: ${pokemonId} is not in the Pokédex`);
@@ -41,6 +42,7 @@ export async function evolvePokemon(
     evolutions,
     purchases,
     missions,
+    gifts,
   );
   const outcome = evolveOutcome({
     userId,

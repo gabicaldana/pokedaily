@@ -15,6 +15,7 @@ import {
   useDiscovered,
   useEvolutions,
   useHistory,
+  useGifts,
   useMissions,
   usePurchases,
 } from '@/features/collection/queries';
@@ -59,6 +60,7 @@ export function DataSection() {
   const evolutions = useEvolutions();
   const purchases = usePurchases();
   const missions = useMissions();
+  const gifts = useGifts();
   const discovered = useDiscovered();
   const userId = useUserId();
   const terms = useTerms();
@@ -75,6 +77,7 @@ export function DataSection() {
     evolutions.data &&
     purchases.data &&
     missions.data &&
+    gifts.data &&
     userId.data;
   const days = history.data?.length ?? 0;
   const found = discovered.data?.length ?? 0;
@@ -89,6 +92,7 @@ export function DataSection() {
       !evolutions.data ||
       !purchases.data ||
       !missions.data ||
+      !gifts.data ||
       !userId.data
     )
       return;
@@ -101,6 +105,7 @@ export function DataSection() {
         evolutions: evolutions.data,
         purchases: purchases.data,
         missions: missions.data,
+        gifts: gifts.data,
       },
       skin,
     );

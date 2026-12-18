@@ -19,6 +19,7 @@ import {
   useCollection,
   useDiscovered,
   useEvolutions,
+  useGifts,
   useMissions,
   usePurchases,
   useHistory,
@@ -37,6 +38,7 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
   const history = useHistory().data;
   const evolutions = useEvolutions().data;
   const missions = useMissions().data;
+  const gifts = useGifts().data;
   const now = useNow();
   const update = useUpdateCollectionEntry();
   const capture = useCapture();
@@ -65,6 +67,7 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
   const away = missionAway(missions, pokemonId);
   const awayAt = away && missionPlace(away.place)?.at;
   const friendOf = entry.metOnMission && missions.find((m) => sameMission(m, entry.metOnMission!));
+  const giftOf = entry.gift && gifts?.find((g) => g.code === entry.gift);
 
   return (
     <>
@@ -148,6 +151,9 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
           {formatDateKey(friendOf.reward?.dateKey ?? friendOf.dateKey)}.
         </p>
       )}
+      {giftOf && (
+        <p className={styles.evolvedFrom}>Chegou de presente em {formatDateKey(giftOf.dateKey)}.</p>
+      )}
       {entry.evolvedFrom && (
         <p className={styles.evolvedFrom}>
           Evoluiu de{' '}
@@ -177,8 +183,9 @@ function EvolveAction({ entry }: { entry: CollectionEntry }) {
   const evolutions = useEvolutions().data;
   const purchases = usePurchases().data;
   const missions = useMissions().data;
+  const gifts = useGifts().data;
   const hour = useHour();
-  if (!history || !collection || !evolutions || !purchases || !missions) return null;
+  if (!history || !collection || !evolutions || !purchases || !missions || !gifts) return null;
 
   const ctx = evolutionContext(
     entry,
@@ -189,6 +196,7 @@ function EvolveAction({ entry }: { entry: CollectionEntry }) {
     evolutions,
     purchases,
     missions,
+    gifts,
   );
   const options = evolveOptions(entry.pokemonId, ctx, collection);
   if (options.length === 0) return null;

@@ -18,6 +18,7 @@ async function storageWith(days: number) {
   const storage = createMemoryStorage('misty', () => 'id');
   await storage.replaceAll({
     userId: 'misty',
+    gifts: [],
     history: onTime(days),
     collection: {},
     companion: NO_COMPANION,

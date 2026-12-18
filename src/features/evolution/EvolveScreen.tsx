@@ -13,6 +13,7 @@ import {
   useCollection,
   useDiscovered,
   useEvolutions,
+  useGifts,
   useMissions,
   usePurchases,
   useHistory,
@@ -40,6 +41,7 @@ export function EvolveScreen({ pokemonId }: { pokemonId: number }) {
   const evolutions = useEvolutions().data;
   const purchases = usePurchases().data;
   const missions = useMissions().data;
+  const gifts = useGifts().data;
   const companion = useCompanionState().data;
   const discovered = useDiscovered().data;
   const hour = useHour();
@@ -71,6 +73,7 @@ export function EvolveScreen({ pokemonId }: { pokemonId: number }) {
     !evolutions ||
     !purchases ||
     !missions ||
+    !gifts ||
     !companion ||
     !discovered
   ) {
@@ -105,6 +108,7 @@ export function EvolveScreen({ pokemonId }: { pokemonId: number }) {
     evolutions,
     purchases,
     missions,
+    gifts,
   );
   const options = evolveOptions(pokemonId, ctx, collection);
   const known = new Set(discovered.map((d) => d.pokemonId));

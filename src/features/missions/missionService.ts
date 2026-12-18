@@ -102,12 +102,13 @@ export async function claimMission(
   index: readonly SpeciesIndexEntry[],
   now: Date = new Date(),
 ): Promise<MissionClaim> {
-  const [userId, missions, collection, history, evolutions] = await Promise.all([
+  const [userId, missions, collection, history, evolutions, gifts] = await Promise.all([
     storage.getUserId(),
     storage.getMissions(),
     storage.getCollection(),
     storage.getHistory(),
     storage.getEvolutions(),
+    storage.getGifts(),
   ]);
   const mission = missions.find((m) => sameMission(m, key));
   if (!mission || mission.claimedAt !== undefined) {
@@ -116,7 +117,7 @@ export async function claimMission(
   if (!isBack(mission, now)) throw new MissionError('Essa missão ainda não voltou.');
   const place = missionPlace(mission.place);
   // Everyone met so far, today included, stays out (like an extra reveal).
-  const met = excludedForExtra(history, evolutions, dateKey, missions);
+  const met = excludedForExtra(history, evolutions, dateKey, missions, gifts);
   const candidates = place ? friendCandidates(place, index, collection, met) : [];
   const reward = rollMissionReward(userId, mission, dateKey, candidates);
 

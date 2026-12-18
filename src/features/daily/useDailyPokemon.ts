@@ -75,13 +75,14 @@ export const useRevealDaily = () => useReveal(false);
 export const useRevealMissedDay = () => useReveal(true);
 
 /**
- * Buys an extra reveal for `dateKey` (today): the new Pokémon, the coins and the
- * Pokédex all follow from the saved entry.
+ * Buys an extra reveal for `dateKey` (today), with coins or with a gift: the new
+ * Pokémon, the coins, the gifts left and the Pokédex all follow from the saved entry.
  */
 export function useBuyExtraReveal() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (dateKey: string) => buyExtraReveal(getStorage(), dateKey, speciesIndex),
+    mutationFn: ({ dateKey, gift = false }: { dateKey: string; gift?: boolean }) =>
+      buyExtraReveal(getStorage(), dateKey, speciesIndex, new Date(), { gift }),
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ['history'] }),

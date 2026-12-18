@@ -2,6 +2,7 @@ import { isDateKey } from '@/lib/date';
 import { sortPurchases } from './coins';
 import { NO_COMPANION } from './companion';
 import { entryKey } from './extraDraws';
+import { isGiftCode, parseGiftReward, sortGifts } from './gifts';
 import { missionKey, sortMissions } from './missions';
 import { compareEntriesDesc } from './history';
 import type {
@@ -9,6 +10,7 @@ import type {
   CompanionState,
   EvolutionEvent,
   Gender,
+  Gift,
   HistoryEntry,
   Mission,
   MissionKey,
@@ -28,6 +30,8 @@ export interface UserData {
   purchases: Purchase[];
   /** Missions sent, oldest first (their rewards add coins and items). */
   missions: Mission[];
+  /** Gift codes received, oldest first (coins, items, Pokémon and extra reveals). */
+  gifts: Gift[];
 }
 
 /** File written by "Salvar cópia". */
@@ -45,10 +49,12 @@ export const BACKUP_FORMAT = 'pokedaily-backup';
  * history entries on one day, told apart by `extra`) and the time of each evolution.
  * 6: the missions and the Pokémon they brought back. 7: night missions (order 0, to the
  * night walk) and no more than one day mission per Pokémon a day, with no cap on the day.
+ * 8: gift codes received, extra reveals paid with a gift and Pokémon that came as gifts.
  * Older versions still load, with what they lack left empty (no companion in 1, no
- * evolutions before 3, no purchases before 4, no extras before 5, no missions before 6).
+ * evolutions before 3, no purchases before 4, no extras before 5, no missions before 6,
+ * no gifts before 8).
  */
-export const BACKUP_VERSION = 7;
+export const BACKUP_VERSION = 8;
 
 /** Oldest first; within a day, the day's own draw and then its extras in order. */
 const oldestFirst = (a: HistoryEntry, b: HistoryEntry) => compareEntriesDesc(b, a);
@@ -70,6 +76,7 @@ export function createBackup(data: UserData, skin?: string, now = new Date()): B
     evolutions: data.evolutions,
     purchases: sortPurchases(data.purchases),
     missions: sortMissions(data.missions),
+    gifts: sortGifts(data.gifts),
     ...(skin ? { skin } : {}),
   };
 }
@@ -96,8 +103,12 @@ function parseHistoryEntry(v: unknown): HistoryEntry {
     !(v.revealedAt === null || isTimestamp(v.revealedAt)) ||
     !(v.late === undefined || typeof v.late === 'boolean') ||
     !(v.item === undefined || v.item === null || isSlug(v.item)) ||
-    // An extra reveal has both its order and its price; the day's own draw has neither.
-    !(v.extra === undefined ? v.price === undefined : isExtraOrder(v.extra) && isPrice(v.price))
+    // An extra reveal has both its order and its price (0 when a gift paid for it); the
+    // day's own draw has neither.
+    !(v.extra === undefined
+      ? v.price === undefined && v.gift === undefined
+      : isExtraOrder(v.extra) &&
+        (v.gift === undefined ? isPrice(v.price) : isGiftCode(v.gift) && v.price === 0))
   ) {
     throw new BackupError('O histórico desta cópia está danificado.');
   }
@@ -108,6 +119,7 @@ function parseHistoryEntry(v: unknown): HistoryEntry {
     ...(v.late !== undefined ? { late: v.late } : {}),
     ...(v.item !== undefined ? { item: v.item } : {}),
     ...(isExtraOrder(v.extra) ? { extra: v.extra, price: v.price as number } : {}),
+    ...(isGiftCode(v.gift) ? { gift: v.gift } : {}),
   };
 }
 
@@ -144,7 +156,8 @@ function parseCollectionEntry(v: unknown): CollectionEntry {
       (typeof v.bondDays === 'number' && Number.isInteger(v.bondDays) && v.bondDays >= 0)
     ) ||
     !(v.evolvedFrom === undefined || isEvolvedFrom(v.evolvedFrom)) ||
-    !(v.metOnMission === undefined || isMissionKey(v.metOnMission))
+    !(v.metOnMission === undefined || isMissionKey(v.metOnMission)) ||
+    !(v.gift === undefined || isGiftCode(v.gift))
   ) {
     throw new BackupError('A Pokédex desta cópia está danificada.');
   }
@@ -161,6 +174,7 @@ function parseCollectionEntry(v: unknown): CollectionEntry {
     ...(isMissionKey(v.metOnMission)
       ? { metOnMission: { dateKey: v.metOnMission.dateKey, slot: v.metOnMission.slot } }
       : {}),
+    ...(isGiftCode(v.gift) ? { gift: v.gift } : {}),
   };
 }
 
@@ -293,6 +307,33 @@ function parseMissions(v: unknown): Mission[] {
   return sortMissions([...byKey.values()]);
 }
 
+function parseGift(v: unknown): Gift {
+  const reward = isObject(v) ? parseGiftReward(v.reward) : null;
+  if (
+    !isObject(v) ||
+    !isGiftCode(v.code) ||
+    typeof v.dateKey !== 'string' ||
+    !isDateKey(v.dateKey) ||
+    !isTimestamp(v.at) ||
+    !reward
+  ) {
+    throw new BackupError('Os presentes desta cópia estão danificados.');
+  }
+  return { code: v.code, dateKey: v.dateKey, at: v.at, reward };
+}
+
+/** Gifts of a backup, oldest first; absent before version 8. One row per code. */
+function parseGifts(v: unknown): Gift[] {
+  if (v === undefined) return [];
+  if (!Array.isArray(v)) throw new BackupError('Os presentes desta cópia estão danificados.');
+  const byCode = new Map<string, Gift>();
+  for (const item of v) {
+    const gift = parseGift(item);
+    if (!byCode.has(gift.code)) byCode.set(gift.code, gift);
+  }
+  return sortGifts([...byCode.values()]);
+}
+
 /**
  * Parses the text of a backup file, checking every field; throws BackupError. Whether the
  * parts agree with each other is checked afterwards by reviewBackup (domain/backupReview).
@@ -343,6 +384,7 @@ export function parseBackup(text: string): BackupFile {
     evolutions: parseEvolutions(raw.evolutions),
     purchases: parsePurchases(raw.purchases),
     missions: parseMissions(raw.missions),
+    gifts: parseGifts(raw.gifts),
     ...(typeof raw.skin === 'string' ? { skin: raw.skin } : {}),
   };
 }

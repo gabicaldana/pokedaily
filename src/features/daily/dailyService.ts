@@ -2,6 +2,7 @@ import type { CollectionEntry, HistoryEntry, SpeciesIndexEntry } from '@/domain/
 import { excludedForExtra, excludedFromDraw } from '@/domain/drawPool';
 import { dayEntry, drawKey, extraBlock, nextExtra } from '@/domain/extraDraws';
 import { coinBalance } from '@/domain/coins';
+import { unusedExtraGifts } from '@/domain/gifts';
 import { missingDays } from '@/domain/history';
 import { creditBondDay } from '@/features/companion/companionService';
 import type { AppStorage } from '@/services/storage/storage';
@@ -20,16 +21,17 @@ export async function ensureDailyEntry(
   const existing = dayEntry(history, dateKey);
   if (existing) return existing;
 
-  const [userId, evolutions, missions] = await Promise.all([
+  const [userId, evolutions, missions, gifts] = await Promise.all([
     storage.getUserId(),
     storage.getEvolutions(),
     storage.getMissions(),
+    storage.getGifts(),
   ]);
   // Exclude the Pokémon the user had before this day: met on earlier days, or obtained
   // by evolving (whose previous form goes back into the pool). Missed days (never
   // revealed, or only peeked at later) go back too. Only *earlier* days count, so the
   // result doesn't depend on future/dev-only entries.
-  const excludeIds = excludedFromDraw(history, evolutions, dateKey, missions);
+  const excludeIds = excludedFromDraw(history, evolutions, dateKey, missions, gifts);
   const pokemonId = selectDailyPokemon({ userId, dateKey, index, excludeIds });
 
   const entry: HistoryEntry = { dateKey, pokemonId, revealedAt: null };
@@ -62,10 +64,11 @@ export async function fillMissedDays(
   const days = missingDays(history, todayKey);
   if (days.length === 0) return 0;
 
-  const [userId, evolutions, missions] = await Promise.all([
+  const [userId, evolutions, missions, gifts] = await Promise.all([
     storage.getUserId(),
     storage.getEvolutions(),
     storage.getMissions(),
+    storage.getGifts(),
   ]);
   const entries: HistoryEntry[] = days.map((dateKey) => ({
     dateKey,
@@ -73,7 +76,7 @@ export async function fillMissedDays(
       userId,
       dateKey,
       index,
-      excludeIds: excludedFromDraw(history, evolutions, dateKey, missions),
+      excludeIds: excludedFromDraw(history, evolutions, dateKey, missions, gifts),
     }),
     revealedAt: null,
   }));
@@ -114,28 +117,35 @@ export async function buyExtraReveal(
   dateKey: string,
   index: readonly SpeciesIndexEntry[],
   now: Date = new Date(),
+  { gift = false }: { gift?: boolean } = {},
 ): Promise<HistoryEntry> {
-  const [userId, history, evolutions, purchases, collection, missions] = await Promise.all([
+  const [userId, history, evolutions, purchases, collection, missions, gifts] = await Promise.all([
     storage.getUserId(),
     storage.getHistory(),
     storage.getEvolutions(),
     storage.getPurchases(),
     storage.getCollection(),
     storage.getMissions(),
+    storage.getGifts(),
   ]);
-  const block = extraBlock(history, dateKey, coinBalance(history, purchases, missions));
+  // A gift-paid extra (Stage 11.7) costs no coins: only the day's reveal is needed.
+  const balance = gift ? Infinity : coinBalance(history, purchases, missions, gifts);
+  const block = extraBlock(history, dateKey, balance);
   if (block === 'not-revealed') {
     throw new ExtraRevealError('Revele primeiro o Pokémon de hoje.');
   }
   if (block === 'coins') throw new ExtraRevealError('Moedas insuficientes para este encontro.');
+  const giftCode = gift ? unusedExtraGifts(gifts, history)[0]?.code : undefined;
+  if (gift && !giftCode) throw new ExtraRevealError('Esta revelação de presente já foi usada.');
 
-  const { n, price } = nextExtra(history, dateKey);
+  const { n, price: coins } = nextExtra(history, dateKey);
+  const price = giftCode ? 0 : coins;
   const draw = { dateKey, extra: n };
   const pokemonId = selectDailyPokemon({
     userId,
     dateKey,
     index,
-    excludeIds: excludedForExtra(history, evolutions, dateKey, missions),
+    excludeIds: excludedForExtra(history, evolutions, dateKey, missions, gifts),
     seedKey: drawKey(draw),
   });
   const entry: HistoryEntry = {
@@ -145,6 +155,7 @@ export async function buyExtraReveal(
     late: false,
     extra: n,
     price,
+    ...(giftCode ? { gift: giftCode } : {}),
   };
   const discovered: CollectionEntry | undefined = collection[pokemonId]
     ? undefined

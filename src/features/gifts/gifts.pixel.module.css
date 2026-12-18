@@ -1,0 +1,142 @@
+/* Gift codes (Stage 11.7), pixel skin: the code field, the offer box and the moderator panel. */
+
+.form {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 12px;
+  align-items: center;
+  padding-bottom: calc(var(--px) * 2); /* room for the button lip */
+}
+
+.input,
+.select,
+.textarea {
+  composes: outline from '../../styles/pixel.module.css';
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.input {
+  flex: 1 1 12em;
+  min-width: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.input:focus-visible,
+.select:focus-visible {
+  outline: var(--px) solid var(--highlight-200);
+  outline-offset: calc(var(--px) * 2);
+}
+
+.select {
+  padding-right: 34px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h15v3H12v3H9v3H6V6H3V3H0z' fill='%231d2b22'/%3E%3C/svg%3E")
+      right 10px center no-repeat,
+    var(--surface);
+  appearance: none;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9em, 1fr));
+  gap: 14px 12px;
+}
+
+/* the offer: an RPG dialogue box with the reward */
+.offer {
+  composes: dialog from '../../styles/pixel.module.css';
+  display: grid;
+  gap: 10px;
+  padding: 16px 16px 14px;
+}
+
+.offerTitle {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  line-height: 1.6;
+}
+
+.reward {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.hint {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.code {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  composes: outline from '../../styles/pixel.module.css';
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--surface);
+}
+
+.itemHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.state {
+  font-family: var(--font-label);
+  font-size: 0.5rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.open {
+  color: var(--brand-700);
+}
+
+.page {
+  display: grid;
+  gap: 18px;
+}

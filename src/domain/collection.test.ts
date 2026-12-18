@@ -53,6 +53,12 @@ describe('discoveredEntries', () => {
     expect(discoveredEntries(history, collection).map((e) => e.pokemonId)).toEqual([25, 122]);
   });
 
+  it('shows a Pokémon received as a gift, even when its own day went unseen', () => {
+    const history: HistoryEntry[] = [{ dateKey: '2026-12-01', pokemonId: 1, revealedAt: null }];
+    const gifted = { ...collection, 1: entry(1, { captured: true, gift: 'PRES-AAAA-BBBB' }) };
+    expect(discoveredEntries(history, gifted).map((e) => e.pokemonId)).toContain(1);
+  });
+
   it('keeps both species of an evolution, even if the new one was only drawn', () => {
     const history: HistoryEntry[] = [
       { dateKey: '2026-12-01', pokemonId: 1, revealedAt: '2026-12-01T09:00:00Z' },

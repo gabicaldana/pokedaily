@@ -7,6 +7,8 @@ import { useInstallState } from '@/features/pwa/usePwa';
 import type { Skin } from '@/theme/skins';
 import { AboutSection } from '@/features/settings/AboutSection';
 import { DataSection } from '@/features/settings/DataSection';
+import { GiftCodeSection } from '@/features/gifts/GiftCodeSection';
+import { ModerationSection } from '@/features/gifts/ModerationSection';
 import { NotificationsSection } from '@/features/notifications/NotificationsSection';
 import { OfflineFilesSection } from '@/features/settings/OfflineFilesSection';
 import { useSettingsStyles } from '@/features/settings/useSettingsStyles';
@@ -64,6 +66,8 @@ export function SettingsPage() {
       </Card>
 
       <NotificationsSection />
+      <GiftCodeSection />
+      <ModerationSection />
       <DataSection />
 
       <Card className={styles.group}>

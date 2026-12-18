@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { entryKey, extraBlock, extrasOn, nextExtra } from '@/domain/extraDraws';
+import { unusedExtraGifts } from '@/domain/gifts';
 import type { HistoryEntry } from '@/domain/models';
 import { getIndexEntry } from '@/domain/speciesIndex';
 import { formatDexNumber, formatPokemonName } from '@/lib/format';
@@ -8,7 +9,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Button, Card, Skeleton } from '@/components/ui/primitives';
 import { SparkleBurst, type SparklePoints } from '@/components/ui/SparkleBurst';
 import { CollectionActions } from '@/features/collection/CollectionActions';
-import { useHistory } from '@/features/collection/queries';
+import { useGifts, useHistory } from '@/features/collection/queries';
 import { usePokemon } from '@/features/pokemon/queries';
 import { PokemonThumb } from '@/features/pokemon/PokemonThumb';
 import { coinsLabel } from '@/features/shop/coinsLabel';
@@ -44,20 +45,23 @@ const errorMessage = (error: unknown) =>
 export function ExtraReveals({ todayKey }: { todayKey: string }) {
   const styles = useExtraStyles();
   const history = useHistory().data;
+  const gifts = useGifts().data;
   const { balance } = useCoins();
   const buy = useBuyExtraReveal();
-  const [confirming, setConfirming] = useState(false);
+  // 'coins' or 'gift': how the extra being confirmed is paid.
+  const [confirming, setConfirming] = useState<'coins' | 'gift' | null>(null);
   // The extra bought from this screen: it sparkles and takes the focus.
   const [fresh, setFresh] = useState<string | null>(null);
   const titleId = useId();
   const listTitleId = useId();
 
-  if (!history || balance === undefined) return null;
+  if (!history || !gifts || balance === undefined) return null;
   const block = extraBlock(history, todayKey, balance);
   if (block === 'not-revealed') return null;
 
   const extras = extrasOn(history, todayKey).reverse();
   const { price } = nextExtra(history, todayKey);
+  const giftExtras = unusedExtraGifts(gifts, history).length;
 
   return (
     <>
@@ -81,7 +85,7 @@ export function ExtraReveals({ todayKey }: { todayKey: string }) {
           disabled={block === 'coins' || buy.isPending}
           onClick={() => {
             buy.reset();
-            setConfirming(true);
+            setConfirming('coins');
           }}
         >
           <span aria-hidden="true">Revelar mais um</span>
@@ -95,6 +99,20 @@ export function ExtraReveals({ todayKey }: { todayKey: string }) {
           <p className={styles.hint}>
             Faltam {coinsLabel(price - balance)}. Cada dia revelado no prazo rende 1 moeda.
           </p>
+        )}
+        {giftExtras > 0 && (
+          <Button
+            variant="soft"
+            className={styles.buy}
+            disabled={buy.isPending}
+            onClick={() => {
+              buy.reset();
+              setConfirming('gift');
+            }}
+          >
+            <Icon name="sparkles" size={16} pastelSize={18} />
+            Usar revelação de presente ({giftExtras})
+          </Button>
         )}
       </Card>
 
@@ -115,16 +133,20 @@ export function ExtraReveals({ todayKey }: { todayKey: string }) {
         <ExtraConfirm
           price={price}
           balance={balance}
+          giftsLeft={confirming === 'gift' ? giftExtras : undefined}
           busy={buy.isPending}
           error={buy.error ? errorMessage(buy.error) : null}
-          onCancel={() => setConfirming(false)}
+          onCancel={() => setConfirming(null)}
           onConfirm={() =>
-            buy.mutate(todayKey, {
-              onSuccess: (entry) => {
-                setConfirming(false);
-                setFresh(entryKey(entry));
+            buy.mutate(
+              { dateKey: todayKey, gift: confirming === 'gift' },
+              {
+                onSuccess: (entry) => {
+                  setConfirming(null);
+                  setFresh(entryKey(entry));
+                },
               },
-            })
+            )
           }
         />
       )}

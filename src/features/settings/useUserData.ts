@@ -28,6 +28,7 @@ function resetUserQueries(queryClient: QueryClient) {
   void queryClient.invalidateQueries({ queryKey: ['evolutions'] });
   void queryClient.invalidateQueries({ queryKey: ['purchases'] });
   void queryClient.invalidateQueries({ queryKey: ['missions'] });
+  void queryClient.invalidateQueries({ queryKey: ['gifts'] });
   void queryClient.invalidateQueries({ queryKey: pushDeviceQueryKey });
 }
 
@@ -44,6 +45,7 @@ export function useRestoreBackup() {
         evolutions: backup.evolutions,
         purchases: backup.purchases,
         missions: backup.missions,
+        gifts: backup.gifts,
       }),
     onSuccess: (_result, backup) => {
       if (isSkin(backup.skin)) setSkin(backup.skin);

@@ -34,6 +34,7 @@ const storages: [string, () => AppStorage][] = [
 async function setup(storage: AppStorage) {
   await storage.replaceAll({
     userId: 'misty',
+    gifts: [],
     history: [
       met('2026-12-01', 7),
       met('2026-12-02', 4),
@@ -211,5 +212,6 @@ async function readUser(storage: AppStorage) {
     evolutions: await storage.getEvolutions(),
     purchases: await storage.getPurchases(),
     missions: await storage.getMissions(),
+    gifts: await storage.getGifts(),
   };
 }

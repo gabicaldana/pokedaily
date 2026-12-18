@@ -5,6 +5,7 @@ import { BackupError, backupFileName, createBackup, parseBackup, type UserData }
 
 const data: UserData = {
   userId: 'misty',
+  gifts: [],
   history: [
     {
       dateKey: '2026-12-02',
@@ -71,6 +72,7 @@ describe('backup', () => {
     const v1: Record<string, unknown> = {
       ...createBackup({
         userId: 'misty',
+        gifts: [],
         history: [{ dateKey: '2026-12-01', pokemonId: 7, revealedAt: null }],
         collection: {},
         companion: NO_COMPANION,
@@ -92,7 +94,7 @@ describe('backup', () => {
     const v2: Record<string, unknown> = { ...createBackup(data), version: 2 };
     delete v2.evolutions;
     const parsed = parseBackup(JSON.stringify(v2));
-    expect(parsed.version).toBe(7);
+    expect(parsed.version).toBe(8);
     expect(parsed.companion).toEqual(data.companion);
     expect(parsed.evolutions).toEqual([]);
   });
@@ -120,7 +122,7 @@ describe('backup', () => {
     const v3: Record<string, unknown> = { ...createBackup(data), version: 3 };
     delete v3.purchases;
     const parsed = parseBackup(JSON.stringify(v3));
-    expect(parsed.version).toBe(7);
+    expect(parsed.version).toBe(8);
     expect(parsed.purchases).toEqual([]);
   });
 

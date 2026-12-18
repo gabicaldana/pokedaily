@@ -12,6 +12,7 @@ import { MissionsPage } from '@/pages/MissionsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { BrandLabPage } from '@/pages/BrandLabPage';
 import { SettingsPage } from '@/pages/SettingsPage';
+import { GiftPage } from '@/pages/GiftPage';
 
 export const router = createBrowserRouter(
   [
@@ -28,6 +29,7 @@ export const router = createBrowserRouter(
         { path: 'pokemon/:id', element: <PokemonDetailPage /> },
         { path: 'pokemon/:id/evoluir', element: <EvolvePage /> },
         { path: 'ajustes', element: <SettingsPage /> },
+        { path: 'presente/:code', element: <GiftPage /> },
         ...(import.meta.env.DEV ? [{ path: 'marca', element: <BrandLabPage /> }] : []),
         { path: '*', element: <NotFoundPage /> },
       ],

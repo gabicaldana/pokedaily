@@ -1,6 +1,7 @@
 import type { UserData } from '@/domain/backup';
 import { coinBalance } from '@/domain/coins';
 import { extraBlock, nextExtra } from '@/domain/extraDraws';
+import { unusedExtraGifts } from '@/domain/gifts';
 import {
   NIGHT_SLOT,
   isBack,
@@ -17,6 +18,7 @@ import type {
   CollectionEntry,
   CompanionState,
   EvolutionEvent,
+  Gift,
   HistoryEntry,
   Mission,
   Purchase,
@@ -46,6 +48,17 @@ export interface PushDevice {
   notifyMission?: boolean;
 }
 
+/**
+ * This device's moderator key (Stage 11.7): it can create and cancel gift codes. Like the
+ * push registration, kept apart from the user's data and not in the backup.
+ */
+export interface ModeratorKey {
+  /** Row id on the server (UUID). */
+  id: string;
+  /** Random secret that proves this device is the moderator; the server keeps its hash. */
+  secret: string;
+}
+
 /** Not enough coins for this purchase (a second tap, another tab): nothing was written. */
 export class PurchaseConflict extends Error {
   override name = 'PurchaseConflict';
@@ -57,8 +70,9 @@ export function checkPurchase(
   purchases: readonly Purchase[],
   purchase: Purchase,
   missions: readonly Mission[] = [],
+  gifts: readonly Gift[] = [],
 ): void {
-  if (coinBalance(history, purchases, missions) < purchase.price) {
+  if (coinBalance(history, purchases, missions, gifts) < purchase.price) {
     throw new PurchaseConflict('Moedas insuficientes para esta compra.');
   }
 }
@@ -71,15 +85,33 @@ export class ExtraRevealConflict extends Error {
   override name = 'ExtraRevealConflict';
 }
 
-/** Throws ExtraRevealConflict unless `entry` is the next extra of its day, and paid for. */
+/**
+ * Throws ExtraRevealConflict unless `entry` is the next extra of its day, and paid for:
+ * with coins, or with the oldest extra reveal gift not used yet (price 0).
+ */
 export function checkExtraReveal(
   history: readonly HistoryEntry[],
   purchases: readonly Purchase[],
   entry: HistoryEntry,
   missions: readonly Mission[] = [],
+  gifts: readonly Gift[] = [],
 ): void {
   const next = nextExtra(history, entry.dateKey);
-  const block = extraBlock(history, entry.dateKey, coinBalance(history, purchases, missions));
+  if (entry.gift !== undefined) {
+    const block = extraBlock(history, entry.dateKey, Infinity);
+    if (block !== null || entry.extra !== next.n || entry.price !== 0) {
+      throw new ExtraRevealConflict('Este encontro já não é possível. Abra a tela de novo.');
+    }
+    if (unusedExtraGifts(gifts, history)[0]?.code !== entry.gift) {
+      throw new ExtraRevealConflict('Esta revelação de presente já foi usada.');
+    }
+    return;
+  }
+  const block = extraBlock(
+    history,
+    entry.dateKey,
+    coinBalance(history, purchases, missions, gifts),
+  );
   if (block === 'coins') {
     throw new ExtraRevealConflict('Moedas insuficientes para este encontro.');
   }
@@ -153,6 +185,25 @@ export function checkMissionClaim(
   }
 }
 
+/** The gift was already received here, or its Pokémon is already captured: nothing was written. */
+export class GiftConflict extends Error {
+  override name = 'GiftConflict';
+}
+
+/** Throws GiftConflict unless `gift` can still be received. */
+export function checkGift(
+  gifts: readonly Gift[],
+  collection: Readonly<Record<number, CollectionEntry>>,
+  gift: Gift,
+): void {
+  if (gifts.some((g) => g.code === gift.code)) {
+    throw new GiftConflict('Este presente já foi recebido.');
+  }
+  if (gift.reward.kind === 'pokemon' && collection[gift.reward.pokemonId]?.captured) {
+    throw new GiftConflict('Você já capturou este Pokémon.');
+  }
+}
+
 /** The data changed under an evolution (a second tap, another tab): nothing was written. */
 export class EvolutionConflict extends Error {
   override name = 'EvolutionConflict';
@@ -209,6 +260,17 @@ export interface AppStorage {
    * writing nothing, if it was already opened.
    */
   claimMission(claimed: Mission, friend?: CollectionEntry): Promise<void>;
+  /** Gift codes received, in the order they were received. */
+  getGifts(): Promise<Gift[]>;
+  /**
+   * Records a gift received and, for a Pokémon, its Pokédex row, in one write. Throws
+   * GiftConflict, writing nothing, if the code was already received or the Pokémon is
+   * already captured.
+   */
+  saveGift(gift: Gift, pokemon?: CollectionEntry): Promise<void>;
+  getModeratorKey(): Promise<ModeratorKey | null>;
+  /** Saves this device's moderator key, or deletes it with null. */
+  saveModeratorKey(key: ModeratorKey | null): Promise<void>;
   getPushDevice(): Promise<PushDevice | null>;
   /** Saves the push registration, or deletes it with null. */
   savePushDevice(device: PushDevice | null): Promise<void>;

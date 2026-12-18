@@ -17,6 +17,7 @@ export const collectionKeys = {
   evolutions: ['evolutions'] as const,
   purchases: ['purchases'] as const,
   missions: ['missions'] as const,
+  gifts: ['gifts'] as const,
 };
 
 async function readHistory() {
@@ -90,6 +91,15 @@ export function useMissions() {
   return useQuery({
     queryKey: collectionKeys.missions,
     queryFn: () => getStorage().getMissions(),
+    staleTime: Infinity,
+  });
+}
+
+/** Gift codes received, in the order they were received (coins, bag and draw use them). */
+export function useGifts() {
+  return useQuery({
+    queryKey: collectionKeys.gifts,
+    queryFn: () => getStorage().getGifts(),
     staleTime: Infinity,
   });
 }

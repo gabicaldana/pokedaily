@@ -17,6 +17,7 @@ import type {
   CollectionEntry,
   CompanionState,
   EvolutionEvent,
+  Gift,
   HistoryEntry,
   Mission,
   Purchase,
@@ -25,10 +26,12 @@ import { createMemoryStorage } from './memoryStorage';
 import {
   checkEvolution,
   checkExtraReveal,
+  checkGift,
   checkMissionClaim,
   checkMissionStart,
   checkPurchase,
   type AppStorage,
+  type ModeratorKey,
   type PushDevice,
 } from './storage';
 
@@ -40,7 +43,9 @@ const KEYS = {
   evolutions: 'evolutions',
   purchases: 'purchases',
   missions: 'missions',
+  gifts: 'gifts',
   push: 'push',
+  moderator: 'moderator',
 } as const;
 
 function generateId(): string {
@@ -101,6 +106,7 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
         const historyReq = kv.get(KEYS.history) as IDBRequest<HistoryEntry[] | undefined>;
         const purchasesReq = kv.get(KEYS.purchases) as IDBRequest<Purchase[] | undefined>;
         const missionsReq = kv.get(KEYS.missions) as IDBRequest<Mission[] | undefined>;
+        const giftsReq = kv.get(KEYS.gifts) as IDBRequest<Gift[] | undefined>;
         const collectionReq = kv.get(KEYS.collection) as IDBRequest<
           Record<number, CollectionEntry> | undefined
         >;
@@ -108,7 +114,13 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
           collectionReq.onsuccess = () => {
             try {
               const history = historyReq.result ?? [];
-              checkExtraReveal(history, purchasesReq.result ?? [], entry, missionsReq.result ?? []);
+              checkExtraReveal(
+                history,
+                purchasesReq.result ?? [],
+                entry,
+                missionsReq.result ?? [],
+                giftsReq.result ?? [],
+              );
               kv.put([...history, entry], KEYS.history);
               const collection = collectionReq.result ?? {};
               if (discovered && !collection[discovered.pokemonId]) {
@@ -188,12 +200,19 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
       await store('readwrite', (kv) => {
         const historyReq = kv.get(KEYS.history) as IDBRequest<HistoryEntry[] | undefined>;
         const missionsReq = kv.get(KEYS.missions) as IDBRequest<Mission[] | undefined>;
+        const giftsReq = kv.get(KEYS.gifts) as IDBRequest<Gift[] | undefined>;
         const purchasesReq = kv.get(KEYS.purchases) as IDBRequest<Purchase[] | undefined>;
         return new Promise<void>((resolve, reject) => {
           purchasesReq.onsuccess = () => {
             try {
               const purchases = purchasesReq.result ?? [];
-              checkPurchase(historyReq.result ?? [], purchases, purchase, missionsReq.result ?? []);
+              checkPurchase(
+                historyReq.result ?? [],
+                purchases,
+                purchase,
+                missionsReq.result ?? [],
+                giftsReq.result ?? [],
+              );
               kv.put([...purchases, purchase], KEYS.purchases);
               resolve(promisifyRequest(kv.transaction));
             } catch (err) {
@@ -270,6 +289,46 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
       });
     },
 
+    async getGifts() {
+      return (await get<Gift[]>(KEYS.gifts, store)) ?? [];
+    },
+
+    async saveGift(gift, pokemon) {
+      // Checked and written in one readwrite transaction: two quick taps (or two tabs)
+      // can't receive the same code twice.
+      await store('readwrite', (kv) => {
+        const collectionReq = kv.get(KEYS.collection) as IDBRequest<
+          Record<number, CollectionEntry> | undefined
+        >;
+        const giftsReq = kv.get(KEYS.gifts) as IDBRequest<Gift[] | undefined>;
+        return new Promise<void>((resolve, reject) => {
+          giftsReq.onsuccess = () => {
+            try {
+              const gifts = giftsReq.result ?? [];
+              const collection = collectionReq.result ?? {};
+              checkGift(gifts, collection, gift);
+              kv.put([...gifts, gift], KEYS.gifts);
+              if (pokemon) kv.put({ ...collection, [pokemon.pokemonId]: pokemon }, KEYS.collection);
+              resolve(promisifyRequest(kv.transaction));
+            } catch (err) {
+              kv.transaction.abort();
+              reject(err);
+            }
+          };
+          giftsReq.onerror = () => reject(giftsReq.error);
+        });
+      });
+    },
+
+    async getModeratorKey() {
+      return (await get<ModeratorKey>(KEYS.moderator, store)) ?? null;
+    },
+
+    async saveModeratorKey(key) {
+      if (key) await set(KEYS.moderator, key, store);
+      else await del(KEYS.moderator, store);
+    },
+
     async getPushDevice() {
       return (await get<PushDevice>(KEYS.push, store)) ?? null;
     },
@@ -290,6 +349,7 @@ export function createIdbStorage(store: UseStore = createStore('pokedaily', 'kv'
           [KEYS.evolutions, data.evolutions],
           [KEYS.purchases, data.purchases],
           [KEYS.missions, data.missions],
+          [KEYS.gifts, data.gifts],
         ],
         store,
       );

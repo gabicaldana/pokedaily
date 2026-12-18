@@ -12,6 +12,7 @@ import {
   useCollection,
   useDiscovered,
   useEvolutions,
+  useGifts,
   useMissions,
   usePurchases,
   useHistory,
@@ -128,9 +129,11 @@ function EvolutionProgress({ entry, name }: { entry: CollectionEntry; name: stri
   const evolutions = useEvolutions().data;
   const purchases = usePurchases().data;
   const missions = useMissions().data;
+  const gifts = useGifts().data;
   const discovered = useDiscovered().data;
   const hour = useHour();
-  if (!history || !collection || !evolutions || !purchases || !missions || !discovered) return null;
+  if (!history || !collection || !evolutions || !purchases || !missions || !gifts || !discovered)
+    return null;
 
   const ctx = evolutionContext(
     entry,
@@ -141,6 +144,7 @@ function EvolutionProgress({ entry, name }: { entry: CollectionEntry; name: stri
     evolutions,
     purchases,
     missions,
+    gifts,
   );
   const options = evolveOptions(entry.pokemonId, ctx, collection);
   const known = new Set(discovered.map((d) => d.pokemonId));

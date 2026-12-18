@@ -16,6 +16,7 @@ const met = (dateKey: string, pokemonId: number, item?: string | null) => ({
 /** Eevee came with a Water Stone and became Vaporeon; Squirtle is the companion. */
 const coherent: UserData = {
   userId: 'misty',
+  gifts: [],
   history: [
     met('2026-12-01', 133, 'water-stone'),
     met('2026-12-02', 7, null),

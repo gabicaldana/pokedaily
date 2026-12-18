@@ -127,6 +127,7 @@ describe('extra reveals', () => {
 describe('extra reveals in backups', () => {
   const data: UserData = {
     userId: 'misty',
+    gifts: [],
     history: history.slice(0, 26),
     collection: {},
     companion: { pokemonId: null, lastBondDay: null },

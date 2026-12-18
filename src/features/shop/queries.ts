@@ -11,6 +11,7 @@ import {
   collectionKeys,
   useCollection,
   useEvolutions,
+  useGifts,
   useHistory,
   useMissions,
   usePurchases,
@@ -24,14 +25,18 @@ export function useCoins(): { balance?: number; isError: boolean } {
   const history = useHistory();
   const purchases = usePurchases();
   const missions = useMissions();
+  const gifts = useGifts();
   const balance = useMemo(
     () =>
-      history.data && purchases.data && missions.data
-        ? coinBalance(history.data, purchases.data, missions.data)
+      history.data && purchases.data && missions.data && gifts.data
+        ? coinBalance(history.data, purchases.data, missions.data, gifts.data)
         : undefined,
-    [history.data, purchases.data, missions.data],
+    [history.data, purchases.data, missions.data, gifts.data],
   );
-  return { balance, isError: history.isError || purchases.isError || missions.isError };
+  return {
+    balance,
+    isError: history.isError || purchases.isError || missions.isError || gifts.isError,
+  };
 }
 
 /** One item on the shop shelf. */
@@ -52,10 +57,18 @@ function useItemState() {
   const evolutions = useEvolutions();
   const purchases = usePurchases();
   const missions = useMissions();
+  const gifts = useGifts();
   const hour = useHour();
 
   const state = useMemo(() => {
-    if (!history.data || !collection.data || !evolutions.data || !purchases.data || !missions.data)
+    if (
+      !history.data ||
+      !collection.data ||
+      !evolutions.data ||
+      !purchases.data ||
+      !missions.data ||
+      !gifts.data
+    )
       return undefined;
     const nobody = { pokemonId: 0, discoveredAt: '', captured: false, favorite: false };
     const ctx = evolutionContext(
@@ -67,20 +80,30 @@ function useItemState() {
       evolutions.data,
       purchases.data,
       missions.data,
+      gifts.data,
     );
     return {
       users: itemUsers(ctx, collection.data),
-      bag: bagFrom(history.data, evolutions.data, purchases.data, missions.data),
+      bag: bagFrom(history.data, evolutions.data, purchases.data, missions.data, gifts.data),
       collection: collection.data,
     };
-  }, [history.data, collection.data, evolutions.data, purchases.data, missions.data, hour]);
+  }, [
+    history.data,
+    collection.data,
+    evolutions.data,
+    purchases.data,
+    missions.data,
+    gifts.data,
+    hour,
+  ]);
 
   const isError =
     history.isError ||
     collection.isError ||
     evolutions.isError ||
     purchases.isError ||
-    missions.isError;
+    missions.isError ||
+    gifts.isError;
   return { state, isError };
 }
 

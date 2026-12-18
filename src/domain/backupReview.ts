@@ -5,6 +5,7 @@ import { coinsEarned, sortPurchases } from './coins';
 import { evolutions as ALL_EVOLUTIONS } from './evolutionRules';
 import { dayEntry, entryKey } from './extraDraws';
 import { recaptureBlock } from './evolve';
+import { giftCoins, giftItems, sortGifts } from './gifts';
 import { seenOnTime } from './history';
 import {
   MISSION_COINS_MAX,
@@ -23,6 +24,7 @@ import {
 import type {
   CollectionEntry,
   EvolutionEvent,
+  Gift,
   HistoryEntry,
   Mission,
   Purchase,
@@ -79,7 +81,17 @@ export type BackupFix =
   /** A Pokémon a mission brought back was missing from the Pokédex: it is back. */
   | { kind: 'missionFriendRestored'; pokemonId: number }
   /** A Pokémon marked as met on a mission that isn't in the copy: the mark was removed. */
-  | { kind: 'orphanMetOnMission'; pokemonId: number };
+  | { kind: 'orphanMetOnMission'; pokemonId: number }
+  /** A gift received after today was removed. */
+  | { kind: 'futureGift'; code: string }
+  /** A gift of an item or a Pokémon the app doesn't know was removed. */
+  | { kind: 'unknownGift'; code: string }
+  /** An extra reveal paid with a gift that isn't in the copy, or was already used. */
+  | { kind: 'extraGiftInvalid'; dateKey: string; pokemonId: number }
+  /** A Pokémon marked as a gift that isn't in the copy: the mark was removed. */
+  | { kind: 'orphanGift'; pokemonId: number }
+  /** A Pokémon received as a gift was missing from the Pokédex: it is back. */
+  | { kind: 'giftPokemonRestored'; pokemonId: number };
 
 export interface BackupReview {
   data: UserData;
@@ -108,7 +120,7 @@ export const DEFAULT_REVIEW_RULES: ReviewRules = {
 
 /**
  * Evolutions whose item was really in the bag when they happened (from a capture, the
- * shop or a mission). Items gained on a day can be spent that same day; evolutions are taken in date order, keeping their order
+ * shop, a mission or a gift). Items gained on a day can be spent that same day; evolutions are taken in date order, keeping their order
  * within a day. An evolution whose item wasn't there keeps happening, spending nothing.
  */
 function spendOnlyOwnedItems(
@@ -116,12 +128,14 @@ function spendOnlyOwnedItems(
   evolutions: readonly EvolutionEvent[],
   purchases: readonly Purchase[],
   missions: readonly Mission[],
+  gifts: readonly Gift[],
   fixes: BackupFix[],
 ): EvolutionEvent[] {
   const gains = [
     ...history.filter((h): h is HistoryEntry & { item: string } => typeof h.item === 'string'),
     ...purchases,
     ...missionItems(missions),
+    ...giftItems(gifts),
   ].sort((a, b) => a.dateKey.localeCompare(b.dateKey));
   const order = evolutions
     .map((event, index) => ({ event, index }))
@@ -167,14 +181,17 @@ type Spending =
 
 /**
  * Purchases and extra reveals that could happen: purchases not after today and of an
- * item on sale, and both paid by the coins earned up to that day (days and missions) (coins of a day can be
- * spent that same day). Taken in the order they were made; one that the balance didn't
- * cover is dropped and the next ones are checked against what is left.
+ * item on sale, and both paid by the coins earned up to that day (days, missions and gifts;
+ * coins of a day can be spent that same day). Taken in the order they were made; one that
+ * the balance didn't cover is dropped and the next ones are checked against what is left.
+ * An extra reveal paid with a gift needs an extra reveal gift received by then and not
+ * used before.
  */
 function reviewSpending(
   purchases: readonly Purchase[],
   history: readonly HistoryEntry[],
   missions: readonly Mission[],
+  gifts: readonly Gift[],
   todayKey: string,
   rules: ReviewRules,
   fixes: BackupFix[],
@@ -198,14 +215,38 @@ function reviewSpending(
 
   const kept: Purchase[] = [];
   const dropped = new Set<string>();
+  const usedGifts = new Set<string>();
   let spent = 0;
   for (const s of spendings) {
+    const paidWith = 'extra' in s ? s.extra.gift : undefined;
+    if (paidWith !== undefined) {
+      const gift = gifts.find((g) => g.code === paidWith);
+      if (
+        gift?.reward.kind === 'extra' &&
+        gift.dateKey <= s.dateKey &&
+        !usedGifts.has(paidWith) &&
+        s.price === 0
+      ) {
+        usedGifts.add(paidWith);
+      } else {
+        dropped.add(entryKey((s as { extra: HistoryEntry }).extra));
+        fixes.push({
+          kind: 'extraGiftInvalid',
+          dateKey: s.dateKey,
+          pokemonId: (s as { extra: HistoryEntry }).extra.pokemonId,
+        });
+      }
+      continue;
+    }
     if ('purchase' in s && s.dateKey > todayKey) {
       fixes.push({ kind: 'futurePurchase', dateKey: s.dateKey, item: s.purchase.item });
     } else if ('purchase' in s && rules.shopItems && !rules.shopItems.has(s.purchase.item)) {
       fixes.push({ kind: 'unknownPurchase', dateKey: s.dateKey, item: s.purchase.item });
     } else if (
-      coinsEarned(history, s.dateKey) + missionCoins(missions, s.dateKey) - spent >=
+      coinsEarned(history, s.dateKey) +
+        missionCoins(missions, s.dateKey) +
+        giftCoins(gifts, s.dateKey) -
+        spent >=
       s.price
     ) {
       spent += s.price;
@@ -314,6 +355,30 @@ function reviewMissions(
   });
 }
 
+/** Gifts that could happen: received by today, of an item or a Pokémon the app knows. */
+function reviewGifts(
+  input: readonly Gift[],
+  todayKey: string,
+  rules: ReviewRules,
+  fixes: BackupFix[],
+): Gift[] {
+  return sortGifts(input).filter((g) => {
+    if (g.dateKey > todayKey) {
+      fixes.push({ kind: 'futureGift', code: g.code });
+      return false;
+    }
+    const r = g.reward;
+    if (
+      (r.kind === 'item' && !rules.items.has(r.item)) ||
+      (r.kind === 'pokemon' && rules.species && !rules.species(r.pokemonId))
+    ) {
+      fixes.push({ kind: 'unknownGift', code: g.code });
+      return false;
+    }
+    return true;
+  });
+}
+
 /**
  * Checks that the parts of a backup agree with each other and fixes what doesn't, so the
  * bag never goes below zero and the evolution rules (domain/evolve) hold after restoring.
@@ -365,7 +430,16 @@ export function reviewBackup(
   // by the coins earned up to their day.
   history = reviewExtras(history, fixes);
   let missions = reviewMissions(input.missions, todayKey, rules, fixes);
-  const spending = reviewSpending(input.purchases, history, missions, todayKey, rules, fixes);
+  const gifts = reviewGifts(input.gifts, todayKey, rules, fixes);
+  const spending = reviewSpending(
+    input.purchases,
+    history,
+    missions,
+    gifts,
+    todayKey,
+    rules,
+    fixes,
+  );
   history = spending.history;
   const purchases = spending.purchases;
 
@@ -375,7 +449,7 @@ export function reviewBackup(
     fixes.push({ kind: 'unknownEvolution', from: e.from, to: e.to });
     return false;
   });
-  evolutions = spendOnlyOwnedItems(history, evolutions, purchases, missions, fixes);
+  evolutions = spendOnlyOwnedItems(history, evolutions, purchases, missions, gifts, fixes);
 
   // 5. The Pokédex agrees with the evolutions kept.
   const done = new Set(evolutions.map((e) => pairKey(e.from, e.to)));
@@ -399,7 +473,18 @@ export function reviewBackup(
       entry = { ...entry };
       delete entry.metOnMission;
     }
-    if (entry.captured && recaptureBlock(entry.pokemonId, history, evolutions)) {
+    const giftOf = (e: CollectionEntry) =>
+      gifts.find(
+        (g) =>
+          g.code === e.gift && g.reward.kind === 'pokemon' && g.reward.pokemonId === e.pokemonId,
+      );
+    if (entry.gift && !giftOf(entry)) {
+      fixes.push({ kind: 'orphanGift', pokemonId: entry.pokemonId });
+      entry = { ...entry };
+      delete entry.gift;
+    }
+    // A Pokémon that came as a gift was given, not drawn: the recapture rule doesn't apply.
+    if (entry.captured && !entry.gift && recaptureBlock(entry.pokemonId, history, evolutions)) {
       fixes.push({ kind: 'recaptureBlocked', pokemonId: entry.pokemonId });
       entry = { ...entry, captured: false };
     }
@@ -417,6 +502,19 @@ export function reviewBackup(
       captured: true,
       favorite: false,
       metOnMission: { dateKey: m.dateKey, slot: m.slot },
+    };
+  }
+
+  // 6b. Pokémon received as gifts are in the Pokédex.
+  for (const g of gifts) {
+    if (g.reward.kind !== 'pokemon' || collection[g.reward.pokemonId]) continue;
+    fixes.push({ kind: 'giftPokemonRestored', pokemonId: g.reward.pokemonId });
+    collection[g.reward.pokemonId] = {
+      pokemonId: g.reward.pokemonId,
+      discoveredAt: g.at,
+      captured: true,
+      favorite: false,
+      gift: g.code,
     };
   }
 
@@ -438,7 +536,16 @@ export function reviewBackup(
   });
 
   return {
-    data: { userId: input.userId, history, collection, companion, evolutions, purchases, missions },
+    data: {
+      userId: input.userId,
+      history,
+      collection,
+      companion,
+      evolutions,
+      purchases,
+      missions,
+      gifts,
+    },
     fixes,
   };
 }
@@ -497,6 +604,16 @@ export function describeFix(fix: BackupFix, names: FixNames): string {
       return `${names.pokemon(fix.pokemonId)}, que voltou junto de uma missão, não estava na Pokédex e foi incluído de novo.`;
     case 'orphanMetOnMission':
       return `${names.pokemon(fix.pokemonId)} continua na Pokédex, mas sem a marca da missão em que fez amizade, porque essa missão não está na cópia.`;
+    case 'futureGift':
+      return `O presente ${fix.code} tem data depois de hoje e foi removido.`;
+    case 'unknownGift':
+      return `O presente ${fix.code} traz algo que esta versão do app não conhece e foi removido.`;
+    case 'extraGiftInvalid':
+      return `O encontro extra com ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} foi pago com um presente que não está na cópia, ou que já tinha sido usado, e foi removido.`;
+    case 'orphanGift':
+      return `${names.pokemon(fix.pokemonId)} continua na Pokédex, mas sem a marca de presente, porque esse presente não está na cópia.`;
+    case 'giftPokemonRestored':
+      return `${names.pokemon(fix.pokemonId)}, que veio de presente, não estava na Pokédex e foi incluído de novo.`;
     case 'extraNotAffordable':
       return `O encontro extra com ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} custou mais moedas do que havia até aquele dia e foi removido.`;
   }

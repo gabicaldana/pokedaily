@@ -6,6 +6,7 @@ import {
   useCollection,
   useEvolutions,
   useHistory,
+  useGifts,
   useMissions,
   usePurchases,
 } from '@/features/collection/queries';
@@ -24,10 +25,18 @@ export function useBag(): { entries?: BagEntry[]; isError: boolean } {
   const evolutions = useEvolutions();
   const purchases = usePurchases();
   const missions = useMissions();
+  const gifts = useGifts();
   const hour = useHour();
 
   const entries = useMemo(() => {
-    if (!history.data || !collection.data || !evolutions.data || !purchases.data || !missions.data)
+    if (
+      !history.data ||
+      !collection.data ||
+      !evolutions.data ||
+      !purchases.data ||
+      !missions.data ||
+      !gifts.data
+    )
       return undefined;
     const ctx = evolutionContext(
       NOBODY,
@@ -38,9 +47,18 @@ export function useBag(): { entries?: BagEntry[]; isError: boolean } {
       evolutions.data,
       purchases.data,
       missions.data,
+      gifts.data,
     );
     return bagEntries(ctx, collection.data);
-  }, [history.data, collection.data, evolutions.data, purchases.data, missions.data, hour]);
+  }, [
+    history.data,
+    collection.data,
+    evolutions.data,
+    purchases.data,
+    missions.data,
+    gifts.data,
+    hour,
+  ]);
 
   return {
     entries,
@@ -49,6 +67,7 @@ export function useBag(): { entries?: BagEntry[]; isError: boolean } {
       collection.isError ||
       evolutions.isError ||
       purchases.isError ||
-      missions.isError,
+      missions.isError ||
+      gifts.isError,
   };
 }

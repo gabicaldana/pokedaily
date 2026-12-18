@@ -299,6 +299,7 @@ describe('missions in the rest of the app', () => {
 describe('missions in backups', () => {
   const data: UserData = {
     userId: 'misty',
+    gifts: [],
     history: [met('2026-12-09', 7), met('2026-12-10', 4)],
     collection: {
       7: captured(7),

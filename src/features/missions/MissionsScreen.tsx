@@ -1,19 +1,25 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Button, Card, Skeleton } from '@/components/ui/primitives';
 import { EmptyState } from '@/components/ui/states';
 import { Icon } from '@/components/ui/Icon';
 import {
-  DAY_MISSION_HOURS,
-  DAY_MISSIONS_PER_DAY,
   MISSION_PLACES,
+  NIGHT_MISSION_HOURS,
+  NIGHT_PLACE,
   fitsPlace,
   isBack,
-  missionBlock,
+  isNightPlace,
+  missionAway,
   missionPlace,
   missionsOn,
+  nightBlock,
+  nightKeyAt,
   openMission,
+  openNightMission,
+  sameMission,
   type MissionPlace,
+  type NightBlock,
 } from '@/domain/missions';
 import type { CollectionEntry, Mission, PokemonType } from '@/domain/models';
 import { getIndexEntry, speciesName } from '@/domain/speciesIndex';
@@ -37,8 +43,10 @@ const errorMessage = (error: unknown, fallback: string) =>
   error instanceof MissionError || error instanceof MissionConflict ? error.message : fallback;
 
 /**
- * Day missions (Stage 11.4): the mission out (or back), or else the places, then who can
- * go to the chosen one (kept in the address, ?lugar=, so "back" returns to the places).
+ * Missions (Stages 11.4 and 11.5): the night mission card (on top from 20h to 4h, or while
+ * one is out), then the day mission out (or back), or else the places. Choosing a place
+ * (the night walk too) lists who can go there, kept in the address (?lugar=), so "back"
+ * returns here.
  */
 export function MissionsScreen() {
   const styles = useMissionStyles();
@@ -50,7 +58,7 @@ export function MissionsScreen() {
   const send = useSendMission();
   const claim = useClaimMission();
   const [params, setParams] = useSearchParams();
-  const place = missionPlace(params.get('lugar') ?? '');
+  const asked = missionPlace(params.get('lugar') ?? '');
   const [chosen, setChosen] = useState<number | null>(null);
   const [story, setStory] = useState<MissionClaim | null>(null);
 
@@ -83,53 +91,63 @@ export function MissionsScreen() {
     );
   }
 
-  const open = openMission(missions.data);
-  const sentToday = missionsOn(missions.data, todayKey).length;
-  const block = missionBlock(missions.data, todayKey);
+  const list = missions.data;
+  const open = openMission(list);
+  const openNight = openNightMission(list);
+  const nightKey = nightKeyAt(now);
+  const night = nightBlock(list, nightKey);
   const companionId = companion.data.pokemonId;
   const choosePlace = (id: string | null) => {
     setParams(id ? { lugar: id } : {}, { replace: !id });
   };
+  // A place can be chosen only while a mission can go there.
+  const place =
+    asked && (isNightPlace(asked) ? night === null : !open && captured.length > 0)
+      ? asked
+      : undefined;
+  const placeKey = place && isNightPlace(place) ? (nightKey ?? todayKey) : todayKey;
+  const tired =
+    chosen !== null &&
+    !!place &&
+    !isNightPlace(place) &&
+    missionsOn(list, todayKey).some((m) => m.pokemonId === chosen);
+
+  const claimError = (mission: Mission) =>
+    claim.error && claim.variables && sameMission(claim.variables, mission)
+      ? errorMessage(claim.error, 'Não deu para abrir. Tente de novo.')
+      : null;
+  const missionCard = (mission: Mission) => (
+    <MissionCard
+      mission={mission}
+      now={now}
+      busy={claim.isPending}
+      error={claimError(mission)}
+      onOpen={() => claim.mutate(mission, { onSuccess: (result) => setStory(result) })}
+    />
+  );
+
+  const nightCard = openNight ? (
+    missionCard(openNight)
+  ) : (
+    <NightCard
+      block={night}
+      members={awayFree(NIGHT_PLACE, captured, companionId, list).length}
+      onChoose={() => choosePlace(NIGHT_PLACE.id)}
+    />
+  );
+  const nightFirst = nightKey !== null || !!openNight;
 
   return (
     <div className={styles.page}>
-      <p className={styles.counter}>
-        <Icon name="flag" size={32} />
-        <span>
-          Hoje: {sentToday} de {DAY_MISSIONS_PER_DAY} missões
-        </span>
-      </p>
-
       {story && <MissionStory claim={story} onClose={() => setStory(null)} />}
 
-      {open ? (
-        <>
-          <MissionCard
-            mission={open}
-            now={now}
-            busy={claim.isPending}
-            error={
-              claim.error ? errorMessage(claim.error, 'Não deu para abrir. Tente de novo.') : null
-            }
-            onOpen={() =>
-              claim.mutate(open, {
-                onSuccess: (result) => setStory(result),
-              })
-            }
-          />
-          {!isBack(open, now) && (
-            <p className={styles.hint}>Quando a missão acabar, você pode mandar outra.</p>
-          )}
-        </>
-      ) : captured.length === 0 ? (
-        <EmptyState icon="ball" title="Ninguém para mandar ainda">
-          <p>Só Pokémon capturados vão em missão. Capture o Pokémon do dia para começar.</p>
-        </EmptyState>
-      ) : place ? (
+      {place ? (
         <MemberPicker
           place={place}
           captured={captured}
           companionId={companionId}
+          missions={list}
+          dateKey={placeKey}
           onBack={() => choosePlace(null)}
           onChoose={(id) => {
             send.reset();
@@ -137,15 +155,42 @@ export function MissionsScreen() {
           }}
         />
       ) : (
-        <PlaceGrid captured={captured} companionId={companionId} onChoose={choosePlace} />
+        <>
+          {nightFirst && nightCard}
+          <section className={styles.section} aria-labelledby="day-missions">
+            <h2 id="day-missions" className={styles.sectionTitle}>
+              Missões do dia
+            </h2>
+            {open ? (
+              <>
+                {missionCard(open)}
+                {!isBack(open, now) && (
+                  <p className={styles.hint}>Quando a missão acabar, você pode mandar outra.</p>
+                )}
+              </>
+            ) : captured.length === 0 ? (
+              <EmptyState icon="ball" title="Ninguém para mandar ainda">
+                <p>Só Pokémon capturados vão em missão. Capture o Pokémon do dia para começar.</p>
+              </EmptyState>
+            ) : (
+              <PlaceGrid
+                captured={captured}
+                companionId={companionId}
+                missions={list}
+                onChoose={choosePlace}
+              />
+            )}
+          </section>
+          {!nightFirst && nightCard}
+        </>
       )}
 
       {chosen !== null && place && (
         <SendConfirm
           name={speciesName(chosen)}
           place={place}
-          tired={block === 'tired'}
-          returnsAt={clockLabel(new Date(Date.now() + DAY_MISSION_HOURS * 3_600_000).toISOString())}
+          tired={tired}
+          returnsAt={clockLabel(new Date(Date.now() + place.hours * 3_600_000).toISOString())}
           busy={send.isPending}
           error={
             send.error ? errorMessage(send.error, 'Não deu para enviar. Tente de novo.') : null
@@ -168,17 +213,77 @@ export function MissionsScreen() {
   );
 }
 
-/** Who can go to `place`: captured, of one of its types, and not the companion. */
+/** Who suits `place` among the captured: one of its types, or a species it lists. */
 const membersOf = (place: MissionPlace, captured: readonly CollectionEntry[]) =>
-  captured.filter((c) => fitsPlace(place, typesOf(c.pokemonId)));
+  captured.filter((c) => fitsPlace(place, typesOf(c.pokemonId), c.pokemonId));
+
+/** Those who suit `place` and can leave now: not the companion, not away on a mission. */
+const awayFree = (
+  place: MissionPlace,
+  captured: readonly CollectionEntry[],
+  companionId: number | null,
+  missions: readonly Mission[],
+) =>
+  membersOf(place, captured).filter(
+    (c) => c.pokemonId !== companionId && !missionAway(missions, c.pokemonId),
+  );
+
+const NIGHT_TEXT: Record<NightBlock, string> = {
+  closed: `Das 20h às 4h, um Pokémon Fantasma, Sombrio ou que gosta da noite pode sair num passeio noturno de ${NIGHT_MISSION_HOURS} horas.`,
+  busy: 'Já tem um Pokémon no passeio noturno.',
+  done: 'Esta noite já teve uma missão. Amanhã à noite tem mais.',
+};
+
+/** The night mission when none is out: closed, already done tonight, or ready to send. */
+function NightCard({
+  block,
+  members,
+  onChoose,
+}: {
+  block: NightBlock | null;
+  members: number;
+  onChoose: () => void;
+}) {
+  const styles = useMissionStyles();
+  const titleId = useId();
+  const text =
+    block !== null
+      ? NIGHT_TEXT[block]
+      : members === 0
+        ? 'Nenhum dos seus Pokémon pode ir hoje: vão os Fantasma, os Sombrio e alguns que gostam da noite, como Hoothoot e Zubat.'
+        : `Volta em ${NIGHT_MISSION_HOURS} horas. ${
+            members === 1 ? '1 dos seus Pokémon pode ir.' : `${members} dos seus Pokémon podem ir.`
+          }`;
+  return (
+    <Card className={styles.mission} aria-labelledby={titleId}>
+      <div className={styles.missionScene}>
+        <HabitatScene biome={NIGHT_PLACE.id} />
+      </div>
+      <div className={styles.missionBody}>
+        <h2 id={titleId} className={styles.missionTitle}>
+          Missão da noite
+        </h2>
+        <p className={styles.missionText}>{text}</p>
+        {block === null && (
+          <Button className={styles.openButton} disabled={members === 0} onClick={onChoose}>
+            <Icon name="flag" size={16} pastelSize={18} />
+            Escolher quem vai
+          </Button>
+        )}
+      </div>
+    </Card>
+  );
+}
 
 function PlaceGrid({
   captured,
   companionId,
+  missions,
   onChoose,
 }: {
   captured: readonly CollectionEntry[];
   companionId: number | null;
+  missions: readonly Mission[];
   onChoose: (id: string) => void;
 }) {
   const styles = useMissionStyles();
@@ -189,7 +294,7 @@ function PlaceGrid({
       </h2>
       <ul className={styles.places}>
         {MISSION_PLACES.map((place) => {
-          const members = membersOf(place, captured).filter((c) => c.pokemonId !== companionId);
+          const members = awayFree(place, captured, companionId, missions);
           const none = members.length === 0;
           return (
             <li key={place.id}>
@@ -230,24 +335,32 @@ function MemberPicker({
   place,
   captured,
   companionId,
+  missions,
+  dateKey,
   onBack,
   onChoose,
 }: {
   place: MissionPlace;
   captured: readonly CollectionEntry[];
   companionId: number | null;
+  missions: readonly Mission[];
+  /** Today, or the night now for the night walk. */
+  dateKey: string;
   onBack: () => void;
   onChoose: (id: number) => void;
 }) {
   const styles = useMissionStyles();
   const { skin } = useSkin();
   const members = membersOf(place, captured);
+  const night = isNightPlace(place);
+  // Day missions: who already went today can still be tapped, to hear it needs to rest.
+  const wentToday = new Set(night ? [] : missionsOn(missions, dateKey).map((m) => m.pokemonId));
   return (
     <section className={styles.section} aria-labelledby="mission-members">
       <div className={styles.pickerHead}>
         <Button variant="soft" className={styles.backButton} onClick={onBack}>
           <Icon name="arrow-left" size={16} pastelSize={18} />
-          Lugares
+          {night ? 'Missões' : 'Lugares'}
         </Button>
         <h2 id="mission-members" className={styles.sectionTitle}>
           Quem vai {place.to}?
@@ -257,18 +370,24 @@ function MemberPicker({
         <HabitatScene biome={place.id} />
       </div>
       {members.length === 0 ? (
-        <p className={styles.hint}>Nenhum dos seus Pokémon combina com este lugar.</p>
+        <p className={styles.hint}>
+          {night
+            ? 'Nenhum dos seus Pokémon gosta da noite ainda.'
+            : 'Nenhum dos seus Pokémon combina com este lugar.'}
+        </p>
       ) : (
         <ul className={styles.members}>
           {members.map((c) => {
             const isCompanion = c.pokemonId === companionId;
+            const away = !!missionAway(missions, c.pokemonId);
+            const rested = !wentToday.has(c.pokemonId);
             const name = speciesName(c.pokemonId);
             return (
               <li key={c.pokemonId}>
                 <button
                   type="button"
                   className={styles.member}
-                  disabled={isCompanion}
+                  disabled={isCompanion || away}
                   onClick={() => onChoose(c.pokemonId)}
                 >
                   <span className={styles.memberThumb}>
@@ -281,7 +400,13 @@ function MemberPicker({
                         <TypeBadge key={t} type={t} size="sm" />
                       ))}
                     </span>
-                    {isCompanion && <span className={styles.memberNote}>Fica com você.</span>}
+                    {isCompanion ? (
+                      <span className={styles.memberNote}>Fica com você.</span>
+                    ) : away ? (
+                      <span className={styles.memberNote}>Está em missão.</span>
+                    ) : (
+                      !rested && <span className={styles.memberNote}>Já foi em missão hoje.</span>
+                    )}
                   </span>
                 </button>
               </li>
@@ -316,9 +441,10 @@ function MissionCard({
   const progress = back
     ? 100
     : Math.max(0, Math.min(100, Math.round(((now.getTime() - start) / total) * 100)));
+  const titleId = useId();
 
   return (
-    <Card className={styles.mission} aria-labelledby="mission-out">
+    <Card className={styles.mission} aria-labelledby={titleId}>
       <div className={styles.missionScene}>
         {place && <HabitatScene biome={place.id} />}
         <span className={styles.missionThumb}>
@@ -326,7 +452,7 @@ function MissionCard({
         </span>
       </div>
       <div className={styles.missionBody}>
-        <h2 id="mission-out" className={styles.missionTitle}>
+        <h2 id={titleId} className={styles.missionTitle}>
           {back ? `${name} voltou!` : `${name} está ${place?.at ?? 'em missão'}`}
         </h2>
         {back ? (

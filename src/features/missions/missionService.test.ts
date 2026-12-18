@@ -27,13 +27,21 @@ const storages: [string, () => AppStorage][] = [
   ['IndexedDB', () => createIdbStorage(createStore(`pokedaily-missions-${++stores}`, 'kv'))],
 ];
 
-/** Squirtle (water), Charmander (fire) and Eevee captured; Eevee is the companion. */
+/**
+ * Squirtle (water), Charmander (fire), Eevee and Gastly (ghost) captured; Eevee is the
+ * companion.
+ */
 async function setup(storage: AppStorage) {
   await storage.replaceAll({
     userId: 'misty',
-    history: [met('2026-12-01', 7), met('2026-12-02', 4), met('2026-12-03', 133)],
+    history: [
+      met('2026-12-01', 7),
+      met('2026-12-02', 4),
+      met('2026-12-03', 133),
+      met('2026-12-04', 92),
+    ],
     collection: Object.fromEntries(
-      [7, 4, 133].map((id) => [
+      [7, 4, 133, 92].map((id) => [
         id,
         {
           pokemonId: id,
@@ -108,18 +116,55 @@ describe.each(storages)('missions (%s)', (_name, create) => {
     await expect(storage.claimMission(mission)).rejects.toThrow(MissionConflict);
   });
 
-  it('two a day, then the third waits for tomorrow', async () => {
+  it('no cap on the day, but each Pokémon goes once a day', async () => {
     const storage = await setup(create());
     const first = await sendMission(storage, DAY, 'sea', 7, speciesIndex, AT(1));
     await claimMission(storage, first, DAY, speciesIndex, AT(6));
     const second = await sendMission(storage, DAY, 'volcano', 4, speciesIndex, AT(6));
     expect(second.slot).toBe(2);
     await claimMission(storage, second, DAY, speciesIndex, AT(11));
-    await expect(sendMission(storage, DAY, 'sea', 7, speciesIndex, AT(12))).rejects.toThrow(
-      'duas missões',
+    const third = await sendMission(storage, DAY, 'cave', 92, speciesIndex, AT(11));
+    expect(third.slot).toBe(3);
+    await claimMission(storage, third, DAY, speciesIndex, AT(16));
+    await expect(sendMission(storage, DAY, 'sea', 7, speciesIndex, AT(16))).rejects.toThrow(
+      'Squirtle precisa descansar',
     );
+    // The storage refuses it too, if the screen was old.
+    await expect(
+      storage.startMission(
+        { ...first, slot: 4, startedAt: AT(16).toISOString(), endsAt: AT(21).toISOString() },
+        () => ['water'],
+      ),
+    ).rejects.toThrow(MissionConflict);
     const tomorrow = await sendMission(storage, '2026-12-11', 'sea', 7, speciesIndex, AT(23));
     expect(tomorrow.slot).toBe(1);
+  });
+
+  it('one night mission a night, from 20h to 4h, beside a day mission', async () => {
+    const storage = await setup(create());
+    const local = (day: number, hour: number) => new Date(2026, 11, day, hour);
+    await expect(
+      sendMission(storage, DAY, 'night', 92, speciesIndex, local(10, 12)),
+    ).rejects.toThrow('das 20h às 4h');
+    await expect(
+      sendMission(storage, DAY, 'night', 7, speciesIndex, local(10, 21)),
+    ).rejects.toThrow('não pode ir');
+    const day = await sendMission(storage, DAY, 'sea', 7, speciesIndex, local(10, 19));
+    // After midnight it is still the night of the 10th.
+    const night = await sendMission(storage, '2026-12-11', 'night', 92, speciesIndex, local(11, 1));
+    expect(night).toMatchObject({ dateKey: DAY, slot: 0, place: 'night', pokemonId: 92 });
+    expect(Date.parse(night.endsAt) - Date.parse(night.startedAt)).toBe(8 * 3_600_000);
+    // Gastly is away: no day mission for it now.
+    await expect(
+      sendMission(storage, '2026-12-11', 'cave', 92, speciesIndex, local(11, 2)),
+    ).rejects.toThrow();
+    await claimMission(storage, day, '2026-12-11', speciesIndex, local(11, 2));
+    await claimMission(storage, night, '2026-12-11', speciesIndex, local(11, 9));
+    await expect(
+      sendMission(storage, '2026-12-11', 'night', 92, speciesIndex, local(11, 3)),
+    ).rejects.toThrow('Esta noite já teve');
+    const next = await sendMission(storage, '2026-12-11', 'night', 92, speciesIndex, local(11, 20));
+    expect(next.dateKey).toBe('2026-12-11');
   });
 
   it('while away, it can be neither the companion nor evolve', async () => {

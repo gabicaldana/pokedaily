@@ -6,16 +6,18 @@ import { evolutions as ALL_EVOLUTIONS } from './evolutionRules';
 import { dayEntry, entryKey } from './extraDraws';
 import { recaptureBlock } from './evolve';
 import { seenOnTime } from './history';
-import { itemPool } from './items';
 import {
-  DAY_MISSIONS_PER_DAY,
   MISSION_COINS_MAX,
   MISSION_COINS_MIN,
+  NIGHT_SLOT,
   fitsPlace,
+  isNightPlace,
   missionCoins,
   missionItems,
   missionKey,
   missionPlace,
+  nightKeyAt,
+  placeItems,
   sortMissions,
 } from './missions';
 import type {
@@ -66,8 +68,10 @@ export type BackupFix =
   | { kind: 'futureMission'; dateKey: string; pokemonId: number }
   /** A mission to a place the app doesn't know was removed. */
   | { kind: 'unknownMissionPlace'; dateKey: string; pokemonId: number }
-  /** More than two missions on one day: the later ones were removed. */
-  | { kind: 'tooManyMissions'; dateKey: string; count: number }
+  /** A Pokémon sent on a second day mission the same day: the later one was removed. */
+  | { kind: 'repeatedMission'; dateKey: string; pokemonId: number }
+  /** A night mission out of the night's hours, or with a day mission's order: removed. */
+  | { kind: 'invalidMission'; dateKey: string; pokemonId: number }
   /** A mission still out that can't be (another after it, or its Pokémon not free). */
   | { kind: 'openMissionDropped'; dateKey: string; pokemonId: number }
   /** What a mission brought didn't follow the rules: it was adjusted. */
@@ -230,9 +234,11 @@ function reviewSpending(
 }
 
 /**
- * Missions that could happen: sent and received by today, to a known place, at most two
- * a day, and only the last one still out. What they brought follows the rules: 1 to 3
- * coins, an item of the place, a friend of the place that isn't legendary or mythical.
+ * Missions that could happen: sent and received by today, to a known place, each Pokémon
+ * on one day mission a day, night missions sent at night, and only the last day mission
+ * and the last night mission still out (never the same Pokémon in both). What they brought
+ * follows the rules: 1 to 3 coins, an item of the place, a friend of the place that isn't
+ * legendary or mythical.
  */
 function reviewMissions(
   input: readonly Mission[],
@@ -241,8 +247,7 @@ function reviewMissions(
   fixes: BackupFix[],
 ): Mission[] {
   const kept: Mission[] = [];
-  const perDay = new Map<string, number>();
-  const dropped = new Map<string, number>();
+  const sent = new Set<string>();
   for (const m of sortMissions(input)) {
     const place = missionPlace(m.place);
     if (m.dateKey > todayKey || (m.reward && m.reward.dateKey > todayKey)) {
@@ -253,24 +258,37 @@ function reviewMissions(
       fixes.push({ kind: 'unknownMissionPlace', dateKey: m.dateKey, pokemonId: m.pokemonId });
       continue;
     }
-    const count = (perDay.get(m.dateKey) ?? 0) + 1;
-    if (count > DAY_MISSIONS_PER_DAY) {
-      dropped.set(m.dateKey, (dropped.get(m.dateKey) ?? 0) + 1);
+    const night = isNightPlace(place);
+    if (
+      night !== (m.slot === NIGHT_SLOT) ||
+      (night && nightKeyAt(new Date(m.startedAt)) !== m.dateKey)
+    ) {
+      fixes.push({ kind: 'invalidMission', dateKey: m.dateKey, pokemonId: m.pokemonId });
       continue;
     }
-    perDay.set(m.dateKey, count);
+    if (!night) {
+      const pokemonDay = `${m.dateKey}:${m.pokemonId}`;
+      if (sent.has(pokemonDay)) {
+        fixes.push({ kind: 'repeatedMission', dateKey: m.dateKey, pokemonId: m.pokemonId });
+        continue;
+      }
+      sent.add(pokemonDay);
+    }
 
     let mission = m;
     if (m.reward) {
       const r = m.reward;
       const coins = Math.min(MISSION_COINS_MAX, Math.max(MISSION_COINS_MIN, r.coins));
       const item =
-        r.item && rules.items.has(r.item) && itemPool(place.types).includes(r.item) ? r.item : null;
+        r.item && rules.items.has(r.item) && placeItems(place).includes(r.item) ? r.item : null;
       const species = r.friend && rules.species ? rules.species(r.friend) : undefined;
       const friend =
         r.friend &&
         (!rules.species ||
-          (species && !species.legendary && !species.mythical && fitsPlace(place, species.types)))
+          (species &&
+            !species.legendary &&
+            !species.mythical &&
+            fitsPlace(place, species.types, r.friend)))
           ? r.friend
           : null;
       if (coins !== r.coins || item !== r.item || friend !== r.friend) {
@@ -280,12 +298,17 @@ function reviewMissions(
     }
     kept.push(mission);
   }
-  for (const [dateKey, count] of dropped) fixes.push({ kind: 'tooManyMissions', dateKey, count });
 
-  // Only the last mission can still be out.
-  const lastIndex = kept.length - 1;
-  return kept.filter((m, i) => {
-    if (m.claimedAt !== undefined || i === lastIndex) return true;
+  // Only the last day mission and the last night mission can still be out.
+  const lastDay = kept.filter((k) => k.slot !== NIGHT_SLOT).at(-1);
+  const lastNight = kept.filter((k) => k.slot === NIGHT_SLOT).at(-1);
+  const isLast = (m: Mission) => m === lastDay || m === lastNight;
+  const open = kept.filter((m) => m.claimedAt === undefined && isLast(m));
+  const [first, second] = [...open].sort((a, b) => a.startedAt.localeCompare(b.startedAt));
+  // The same Pokémon can't be out on both: the one sent later is cancelled.
+  const twice = second && first && second.pokemonId === first.pokemonId ? second : undefined;
+  return kept.filter((m) => {
+    if (m.claimedAt !== undefined || (isLast(m) && m !== twice)) return true;
     fixes.push({ kind: 'openMissionDropped', dateKey: m.dateKey, pokemonId: m.pokemonId });
     return false;
   });
@@ -462,10 +485,10 @@ export function describeFix(fix: BackupFix, names: FixNames): string {
       return `A missão de ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} tem data depois de hoje e foi removida.`;
     case 'unknownMissionPlace':
       return `A missão de ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} foi para um lugar que o app não conhece e foi removida.`;
-    case 'tooManyMissions':
-      return fix.count === 1
-        ? `Em ${shortDate(fix.dateKey)} houve mais de duas missões: 1 foi removida.`
-        : `Em ${shortDate(fix.dateKey)} houve mais de duas missões: ${fix.count} foram removidas.`;
+    case 'repeatedMission':
+      return `${names.pokemon(fix.pokemonId)} foi em mais de uma missão do dia em ${shortDate(fix.dateKey)}: as que vieram depois da primeira foram removidas.`;
+    case 'invalidMission':
+      return `A missão de ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} não seguia o horário das missões noturnas e foi removida.`;
     case 'openMissionDropped':
       return `A missão de ${names.pokemon(fix.pokemonId)} que estava em andamento (${shortDate(fix.dateKey)}) não combina com o resto da cópia e foi cancelada.`;
     case 'missionRewardFixed':

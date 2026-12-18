@@ -9,6 +9,10 @@ import { itemPool } from './items';
 import {
   DAY_MISSION_HOURS,
   MISSION_PLACES,
+  NIGHT_MISSION_HOURS,
+  NIGHT_PLACE,
+  NIGHT_SLOT,
+  NOCTURNAL_SPECIES,
   awayIds,
   fitsPlace,
   friendCandidates,
@@ -18,10 +22,12 @@ import {
   missionEvent,
   missionPlace,
   newMission,
+  nightBlock,
+  nightKeyAt,
   rollMissionReward,
 } from './missions';
 import { POKEMON_TYPES, type CollectionEntry, type HistoryEntry, type Mission } from './models';
-import { speciesIndex } from './speciesIndex';
+import { getIndexEntry, speciesIndex } from './speciesIndex';
 
 const sea = missionPlace('sea')!;
 
@@ -71,8 +77,15 @@ describe('mission places', () => {
 
   it('take a Pokémon with one of their types', () => {
     expect(fitsPlace(sea, ['water'])).toBe(true);
-    expect(fitsPlace(sea, ['fire', 'ice'])).toBe(true);
+    expect(fitsPlace(sea, ['fire', 'water'])).toBe(true);
     expect(fitsPlace(sea, ['fire'])).toBe(false);
+  });
+
+  it('keep the snow for Ice and the sea for Water', () => {
+    const snow = missionPlace('snow')!;
+    expect(fitsPlace(snow, ['water'])).toBe(false);
+    expect(fitsPlace(snow, ['water', 'ice'])).toBe(true);
+    expect(fitsPlace(sea, ['ice'])).toBe(false);
   });
 
   it('tell what happened there, always the same way', () => {
@@ -84,21 +97,35 @@ describe('mission places', () => {
 });
 
 describe('sending missions', () => {
-  it('one at a time, two a day', () => {
-    expect(missionBlock([], '2026-12-10')).toBeNull();
-    expect(missionBlock([mission()], '2026-12-10')).toBe('busy');
-    expect(missionBlock([received()], '2026-12-10')).toBeNull();
-    expect(missionBlock([received(), received({ slot: 2 })], '2026-12-10')).toBe('tired');
-    // A new day, two more.
-    expect(missionBlock([received(), received({ slot: 2 })], '2026-12-11')).toBeNull();
+  it('one day mission at a time, with no cap on the day', () => {
+    expect(missionBlock([])).toBeNull();
+    expect(missionBlock([mission()])).toBe('busy');
+    expect(missionBlock([received()])).toBeNull();
+    const many = [1, 2, 3, 4].map((slot) => received({ slot, pokemonId: slot }));
+    expect(missionBlock(many)).toBeNull();
+    // A night mission out doesn't hold the day ones.
+    expect(missionBlock([mission({ place: 'night', slot: NIGHT_SLOT })])).toBeNull();
   });
 
-  it('only captured Pokémon of the place, never the companion', () => {
+  it('only captured Pokémon of the place, never the companion nor one away', () => {
     const collection = { 7: captured(7), 4: captured(4) };
-    expect(memberBlock(sea, 7, ['water'], collection, null)).toBeNull();
-    expect(memberBlock(sea, 7, ['water'], collection, 7)).toBe('companion');
-    expect(memberBlock(sea, 4, ['fire'], collection, null)).toBe('type');
-    expect(memberBlock(sea, 9, ['water'], collection, null)).toBe('not-captured');
+    const day = '2026-12-10';
+    expect(memberBlock(sea, 7, ['water'], collection, null, [], day)).toBeNull();
+    expect(memberBlock(sea, 7, ['water'], collection, 7, [], day)).toBe('companion');
+    expect(memberBlock(sea, 4, ['fire'], collection, null, [], day)).toBe('type');
+    expect(memberBlock(sea, 9, ['water'], collection, null, [], day)).toBe('not-captured');
+    const night = mission({ place: 'night', slot: NIGHT_SLOT });
+    expect(memberBlock(sea, 7, ['water'], collection, null, [night], day)).toBe('away');
+  });
+
+  it('each Pokémon goes on one day mission a day', () => {
+    const collection = { 7: captured(7) };
+    const went = [received()];
+    expect(memberBlock(sea, 7, ['water'], collection, null, went, '2026-12-10')).toBe('tired');
+    expect(memberBlock(sea, 7, ['water'], collection, null, went, '2026-12-11')).toBeNull();
+    // A night mission doesn't tire it for the day.
+    const night = [received({ place: 'night', slot: NIGHT_SLOT })];
+    expect(memberBlock(sea, 7, ['water'], collection, null, night, '2026-12-10')).toBeNull();
   });
 
   it('take the next order of the day and come back five hours later', () => {
@@ -112,6 +139,81 @@ describe('sending missions', () => {
   it('keep the Pokémon away until what it brought is opened', () => {
     expect(awayIds([mission()])).toEqual(new Set([7]));
     expect(awayIds([received()])).toEqual(new Set());
+  });
+});
+
+describe('night missions', () => {
+  const at = (day: number, hour: number, minute = 0) => new Date(2026, 11, day, hour, minute);
+
+  it('belong to the night that began at 20h, sent until 4h', () => {
+    expect(nightKeyAt(at(10, 19, 59))).toBeNull();
+    expect(nightKeyAt(at(10, 20))).toBe('2026-12-10');
+    expect(nightKeyAt(at(10, 23, 59))).toBe('2026-12-10');
+    expect(nightKeyAt(at(11, 0))).toBe('2026-12-10');
+    expect(nightKeyAt(at(11, 3, 59))).toBe('2026-12-10');
+    expect(nightKeyAt(at(11, 4))).toBeNull();
+    expect(nightKeyAt(new Date(2027, 0, 1, 1))).toBe('2026-12-31');
+  });
+
+  it('one a night, outside the day missions', () => {
+    const night = mission({ place: 'night', slot: NIGHT_SLOT });
+    expect(nightBlock([], null)).toBe('closed');
+    expect(nightBlock([], '2026-12-10')).toBeNull();
+    expect(nightBlock([mission()], '2026-12-10')).toBeNull();
+    expect(nightBlock([night], '2026-12-10')).toBe('busy');
+    const back = received({ place: 'night', slot: NIGHT_SLOT });
+    expect(nightBlock([back], '2026-12-10')).toBe('done');
+    expect(nightBlock([back], '2026-12-11')).toBeNull();
+  });
+
+  it('take Ghost, Dark and the night list, and come back eight hours later', () => {
+    const collection = { 94: captured(94), 163: captured(163), 25: captured(25) };
+    const block = (id: number) =>
+      memberBlock(NIGHT_PLACE, id, getIndexEntry(id)!.types, collection, null, [], '2026-12-10');
+    expect(block(94)).toBeNull();
+    expect(block(163)).toBeNull();
+    expect(block(25)).toBe('type');
+    const now = at(10, 21);
+    const sent = newMission([received()], '2026-12-10', 'night', 94, now);
+    expect(sent.slot).toBe(NIGHT_SLOT);
+    expect(Date.parse(sent.endsAt) - now.getTime()).toBe(NIGHT_MISSION_HOURS * 3_600_000);
+  });
+
+  it('list whole lines of real species, none legendary', () => {
+    const names = [...NOCTURNAL_SPECIES].map((id) => getIndexEntry(id)?.name);
+    for (const name of ['hoothoot', 'noctowl', 'zubat', 'crobat', 'clefairy', 'musharna']) {
+      expect(names).toContain(name);
+    }
+    for (const name of ['meowth', 'oddish', 'lombre', 'finneon', 'lumineon', 'wobbuffet']) {
+      expect(names).toContain(name);
+    }
+    expect(NOCTURNAL_SPECIES.size).toBe(53);
+    for (const id of NOCTURNAL_SPECIES) {
+      const s = getIndexEntry(id);
+      expect(s, String(id)).toBeDefined();
+      expect(s!.legendary || s!.mythical).toBe(false);
+    }
+  });
+
+  it('bring a night item 40% of the time and a friend of the night', () => {
+    const candidates = friendCandidates(NIGHT_PLACE, speciesIndex, {}, new Set());
+    const ids = new Set(candidates.map((s) => s.id));
+    expect(ids.has(163)).toBe(true);
+    expect(ids.has(94)).toBe(true);
+    expect(ids.has(25)).toBe(false);
+    const night = mission({ place: 'night', slot: NIGHT_SLOT });
+    let items = 0;
+    const runs = 4000;
+    for (let i = 0; i < runs; i++) {
+      const r = rollMissionReward(`user-${i}`, night, '2026-12-11', candidates);
+      if (r.item) {
+        items++;
+        expect(NIGHT_PLACE.items).toContain(r.item);
+      }
+      if (r.friend) expect(ids.has(r.friend)).toBe(true);
+    }
+    expect(items / runs).toBeGreaterThan(0.36);
+    expect(items / runs).toBeLessThan(0.44);
   });
 });
 
@@ -248,7 +350,7 @@ describe('missions in backups', () => {
             { dateKey: '2026-12-09', claimedAt: '2026-12-09T18:00:00.000Z' },
             { dateKey: '2026-12-09', coins: 50, item: 'fire-stone', friend: 120 },
           ),
-          received({ dateKey: '2026-12-09', slot: 2 }),
+          received({ dateKey: '2026-12-09', slot: 2, pokemonId: 4 }),
           received({ dateKey: '2026-12-09', slot: 3 }),
           mission({ dateKey: '2026-12-10', slot: 1 }),
           mission({ dateKey: '2026-12-10', slot: 2, place: 'volcano', pokemonId: 4 }),
@@ -260,8 +362,8 @@ describe('missions in backups', () => {
     expect(fixes.map((f) => f.kind)).toEqual([
       'unknownMissionPlace',
       'missionRewardFixed',
+      'repeatedMission',
       'futureMission',
-      'tooManyMissions',
       'openMissionDropped',
       'orphanMetOnMission',
       'missionFriendRestored',
@@ -275,6 +377,52 @@ describe('missions in backups', () => {
     expect(fixed.collection[120]).toMatchObject({ captured: true, metOnMission: { slot: 1 } });
     expect(fixed.collection[25]?.metOnMission).toBeUndefined();
     expect(reviewBackup(fixed, '2026-12-10').fixes).toEqual([]);
+  });
+
+  it('keep a night mission and a day mission out together, never the same Pokémon', () => {
+    const evening = new Date(2026, 11, 9, 22).toISOString();
+    const night = mission({
+      dateKey: '2026-12-09',
+      slot: NIGHT_SLOT,
+      place: 'night',
+      pokemonId: 4,
+      startedAt: evening,
+      endsAt: evening,
+    });
+    const day = mission({ dateKey: '2026-12-10', slot: 1, pokemonId: 7 });
+    const both = {
+      ...data,
+      collection: { 7: captured(7), 4: captured(4) },
+      missions: [night, day],
+    };
+    expect(reviewBackup(both, '2026-12-10').fixes).toEqual([]);
+    const same = { ...both, missions: [night, { ...day, pokemonId: 4 }] };
+    const { data: fixed, fixes } = reviewBackup(same, '2026-12-10');
+    expect(fixes.map((f) => f.kind)).toEqual(['openMissionDropped']);
+    expect(fixed.missions).toEqual([night]);
+  });
+
+  it('remove night missions sent by day or with a day order', () => {
+    const noon = new Date(2026, 11, 9, 12).toISOString();
+    const evening = new Date(2026, 11, 9, 22).toISOString();
+    const { data: fixed, fixes } = reviewBackup(
+      {
+        ...data,
+        missions: [
+          received({ dateKey: '2026-12-08', slot: NIGHT_SLOT, place: 'night', startedAt: noon }),
+          received({ dateKey: '2026-12-09', slot: 1, place: 'night', startedAt: evening }),
+          received({ dateKey: '2026-12-09', slot: NIGHT_SLOT, place: 'sea' }),
+        ],
+      },
+      '2026-12-10',
+    );
+    expect(fixes.map((f) => f.kind)).toEqual([
+      'invalidMission',
+      'invalidMission',
+      'invalidMission',
+      'orphanMetOnMission',
+    ]);
+    expect(fixed.missions).toEqual([]);
   });
 
   it('a mission still out of the companion is cancelled', () => {

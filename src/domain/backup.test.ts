@@ -92,7 +92,7 @@ describe('backup', () => {
     const v2: Record<string, unknown> = { ...createBackup(data), version: 2 };
     delete v2.evolutions;
     const parsed = parseBackup(JSON.stringify(v2));
-    expect(parsed.version).toBe(6);
+    expect(parsed.version).toBe(7);
     expect(parsed.companion).toEqual(data.companion);
     expect(parsed.evolutions).toEqual([]);
   });
@@ -120,7 +120,7 @@ describe('backup', () => {
     const v3: Record<string, unknown> = { ...createBackup(data), version: 3 };
     delete v3.purchases;
     const parsed = parseBackup(JSON.stringify(v3));
-    expect(parsed.version).toBe(6);
+    expect(parsed.version).toBe(7);
     expect(parsed.purchases).toEqual([]);
   });
 

@@ -17,6 +17,16 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '0.15.0',
+    date: '2026-12-18',
+    items: [
+      'Novo: missão da noite! Das 20h às 4h, envie um Pokémon Fantasma, Sombrio ou que gosta da noite, como Hoothoot e Zubat, para um passeio noturno de 8 horas.',
+      'A missão da noite é uma por noite e pode acontecer junto com uma missão do dia. De lá podem vir itens da noite e, às vezes, um novo amigo noturno.',
+      'Missões do dia sem limite: continua uma por vez, mas cada Pokémon vai em uma missão por dia e depois precisa descansar.',
+      'A Neve agora recebe só Pokémon de Gelo, e o Mar só os de Água.',
+    ],
+  },
+  {
     version: '0.14.1',
     date: '2026-12-17',
     items: [],

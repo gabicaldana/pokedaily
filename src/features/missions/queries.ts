@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { isBack, openMission, type MissionPlaceId } from '@/domain/missions';
+import { isBack, type MissionPlaceId } from '@/domain/missions';
 import type { MissionKey } from '@/domain/models';
 import { speciesIndex } from '@/domain/speciesIndex';
 import { collectionKeys, useMissions } from '@/features/collection/queries';
@@ -18,12 +18,11 @@ export function useNow(everyMs = 30_000): Date {
   return now;
 }
 
-/** True when a mission is back and what it brought hasn't been opened (the tab's dot). */
+/** True when a mission (day or night) is back and what it brought hasn't been opened. */
 export function useMissionBack(): boolean {
   const missions = useMissions().data;
   const now = useNow();
-  const open = missions && openMission(missions);
-  return !!open && isBack(open, now);
+  return !!missions?.some((m) => m.claimedAt === undefined && isBack(m, now));
 }
 
 export function useSendMission() {

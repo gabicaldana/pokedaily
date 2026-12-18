@@ -3,15 +3,19 @@ import { rollGender } from '@/domain/gender';
 import {
   friendCandidates,
   isBack,
+  isNightPlace,
   memberBlock,
   missionBlock,
   missionPlace,
   missionSeed,
   newMission,
+  nightBlock,
+  nightKeyAt,
   rollMissionReward,
   sameMission,
   type MissionPlaceId,
 } from '@/domain/missions';
+import { speciesName } from '@/domain/speciesIndex';
 import type { CollectionEntry, Mission, MissionKey, SpeciesIndexEntry } from '@/domain/models';
 import type { AppStorage } from '@/services/storage/storage';
 
@@ -26,8 +30,9 @@ const typesFrom =
     index.find((s) => s.id === pokemonId)?.types ?? [];
 
 /**
- * Sends a captured Pokémon on a day mission to `place`, on `dateKey` (today). The storage
- * checks the rules again in the same write, so a double tap throws MissionConflict.
+ * Sends a captured Pokémon on a mission to `place`: a day mission on `dateKey` (today),
+ * or, to the night walk, the mission of the night `now` is in. The storage checks the
+ * rules again in the same write, so a double tap throws MissionConflict.
  */
 export async function sendMission(
   storage: AppStorage,
@@ -44,15 +49,37 @@ export async function sendMission(
   ]);
   const spot = missionPlace(place);
   if (!spot) throw new MissionError('Esse lugar não existe.');
-  const block = missionBlock(missions, dateKey);
-  if (block === 'busy') throw new MissionError('Já tem um Pokémon em missão.');
-  if (block === 'tired') throw new MissionError('Hoje já foram duas missões. Amanhã tem mais.');
+  let key = dateKey;
+  if (isNightPlace(spot)) {
+    const nightKey = nightKeyAt(now);
+    const block = nightBlock(missions, nightKey);
+    if (block === 'closed') throw new MissionError('As missões noturnas saem das 20h às 4h.');
+    if (block === 'busy') throw new MissionError('Já tem um Pokémon no passeio noturno.');
+    if (block === 'done') {
+      throw new MissionError('Esta noite já teve uma missão. Amanhã à noite tem mais.');
+    }
+    key = nightKey!;
+  } else if (missionBlock(missions)) {
+    throw new MissionError('Já tem um Pokémon em missão.');
+  }
   const typesOf = typesFrom(index);
-  const member = memberBlock(spot, pokemonId, typesOf(pokemonId), collection, companion.pokemonId);
+  const member = memberBlock(
+    spot,
+    pokemonId,
+    typesOf(pokemonId),
+    collection,
+    companion.pokemonId,
+    missions,
+    key,
+  );
   if (member === 'companion') throw new MissionError('O companheiro fica com você.');
+  if (member === 'away') throw new MissionError('Esse Pokémon já está em missão.');
+  if (member === 'tired') {
+    throw new MissionError(`${speciesName(pokemonId)} precisa descansar. Amanhã vai estar melhor.`);
+  }
   if (member) throw new MissionError('Esse Pokémon não pode ir para esse lugar.');
 
-  const mission = newMission(missions, dateKey, place, pokemonId, now);
+  const mission = newMission(missions, key, place, pokemonId, now);
   await storage.startMission(mission, typesOf);
   return mission;
 }

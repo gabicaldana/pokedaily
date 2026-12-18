@@ -1,3 +1,4 @@
+import { toDateKey } from '@/lib/date';
 import { hashString, mulberry32, weightedPick } from '@/lib/random';
 import type { Biome } from './habitat';
 import { itemPool } from './items';
@@ -13,17 +14,29 @@ import { selectionWeight } from './rarity';
 /**
  * Day missions (Stage 11.4): a captured Pokémon (never the companion) goes to a place that
  * suits one of its types and comes back 5 hours later with coins, maybe an item and, once
- * in a while, a new Pokémon that befriended it. One mission at a time, at most two sent
- * per day. What it brings is rolled when it is received and kept on the mission.
+ * in a while, a new Pokémon that befriended it. One day mission out at a time, and each
+ * Pokémon goes on one per day. What it brings is rolled when it is received and kept on
+ * the mission.
+ *
+ * Night missions (Stage 11.5): one per night, sent from 20h to 4h, for Ghost and Dark
+ * Pokémon and a few others that like the night (NOCTURNAL_SPECIES). They last 8 hours and
+ * can be out together with a day mission. A night mission belongs to the night that began
+ * at 20h (its dateKey is that evening's day) and always has order NIGHT_SLOT.
  */
 export const DAY_MISSION_HOURS = 5;
-export const DAY_MISSIONS_PER_DAY = 2;
+export const NIGHT_MISSION_HOURS = 8;
+/** Night missions are sent from NIGHT_STARTS_AT (inclusive) to NIGHT_ENDS_AT (exclusive). */
+export const NIGHT_STARTS_AT = 20;
+export const NIGHT_ENDS_AT = 4;
+/** The order of a night mission: day missions are 1, 2, 3... */
+export const NIGHT_SLOT = 0;
 export const MISSION_COINS_MIN = 1;
 export const MISSION_COINS_MAX = 3;
 export const MISSION_ITEM_CHANCE = 0.3;
+export const NIGHT_ITEM_CHANCE = 0.4;
 export const MISSION_FRIEND_CHANCE = 0.05;
 
-export type MissionPlaceId = Exclude<Biome, 'night' | 'rare'>;
+export type MissionPlaceId = Exclude<Biome, 'rare'>;
 
 export interface MissionPlace {
   id: MissionPlaceId;
@@ -34,6 +47,12 @@ export interface MissionPlace {
   types: readonly string[];
   /** What happened there, for the story; `{n}` is the Pokémon's name. */
   events: readonly string[];
+  /** Species that may go there whatever their types (the night's list). */
+  species?: ReadonlySet<number>;
+  /** Items it can bring; by default those of its types (domain/items itemPool). */
+  items?: readonly string[];
+  itemChance?: number;
+  hours: number;
 }
 
 export const MISSION_PLACES: readonly MissionPlace[] = [
@@ -43,6 +62,7 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     to: 'para o Campo',
     at: 'no Campo',
     types: ['normal', 'grass', 'bug', 'fairy', 'flying'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} correu pelo capim alto até perder o fôlego.',
       '{n} seguiu o vento entre as flores.',
@@ -55,6 +75,7 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     to: 'para a Floresta',
     at: 'na Floresta',
     types: ['grass', 'bug', 'poison', 'fairy'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} se embrenhou entre as árvores antigas.',
       '{n} ouviu um barulho atrás dos arbustos.',
@@ -67,6 +88,7 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     to: "para a Beira d'água",
     at: "na Beira d'água",
     types: ['water', 'grass', 'bug', 'normal'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} pulou de pedra em pedra no riacho.',
       '{n} viu algo brilhar na margem.',
@@ -78,7 +100,8 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     name: 'Mar',
     to: 'para o Mar',
     at: 'no Mar',
-    types: ['water', 'ice'],
+    types: ['water'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} nadou até onde as ondas ficam calmas.',
       '{n} mergulhou atrás de um reflexo no fundo.',
@@ -90,7 +113,8 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     name: 'Neve',
     to: 'para a Neve',
     at: 'na Neve',
-    types: ['ice', 'water'],
+    types: ['ice'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} deixou pegadas na neve fofa.',
       '{n} escorregou por uma encosta gelada.',
@@ -103,6 +127,7 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     to: 'para a Montanha',
     at: 'na Montanha',
     types: ['rock', 'fighting', 'dragon', 'flying'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} subiu até o alto da montanha.',
       '{n} encontrou uma passagem entre as rochas.',
@@ -115,6 +140,7 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     to: 'para o Terreno acidentado',
     at: 'no Terreno acidentado',
     types: ['ground', 'rock', 'fighting'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} atravessou as pedras soltas sem medo.',
       '{n} cavou perto de uma rocha estranha.',
@@ -127,6 +153,7 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     to: 'para a Caverna',
     at: 'na Caverna',
     types: ['rock', 'ground', 'poison', 'ghost'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} entrou no escuro da caverna.',
       '{n} ouviu um eco lá no fundo.',
@@ -139,6 +166,7 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     to: 'para o Vulcão',
     at: 'no Vulcão',
     types: ['fire', 'ground', 'rock', 'dragon'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} enfrentou o calor perto da lava.',
       '{n} achou uma pedra ainda quentinha.',
@@ -151,6 +179,7 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     to: 'para a Cidade',
     at: 'na Cidade',
     types: ['electric', 'steel', 'normal', 'psychic', 'dark'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} passeou pelas ruas movimentadas.',
       '{n} explorou um prédio abandonado.',
@@ -163,6 +192,7 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
     to: 'para o Céu',
     at: 'no Céu',
     types: ['flying', 'dragon', 'psychic'],
+    hours: DAY_MISSION_HOURS,
     events: [
       '{n} voou acima das nuvens.',
       '{n} pegou carona numa corrente de vento.',
@@ -171,13 +201,88 @@ export const MISSION_PLACES: readonly MissionPlace[] = [
   },
 ];
 
-const PLACES_BY_ID = new Map<string, MissionPlace>(MISSION_PLACES.map((p) => [p.id, p]));
+/**
+ * Species that like the night, besides every Ghost and Dark one, by their Pokédex entries
+ * (active at night, glowing in the dark, full moons, dreams). Whole evolution lines, so
+ * evolving never takes a Pokémon off the list.
+ */
+export const NOCTURNAL_SPECIES: ReadonlySet<number> = new Set([
+  // Hoothoot, Noctowl; Zubat, Golbat, Crobat; Noibat, Noivern.
+  163, 164, 41, 42, 169, 714, 715,
+  // Cleffa, Clefairy, Clefable; Volbeat, Illumise.
+  173, 35, 36, 313, 314,
+  // Venonat, Venomoth; Cascoon, Dustox; Spinarak, Ariados.
+  48, 49, 268, 269, 167, 168,
+  // Lunatone; Morelull, Shiinotic; Munna, Musharna.
+  337, 755, 756, 517, 518,
+  // Meowth, Persian, Perrserker; Oddish, Gloom, Vileplume, Bellossom.
+  52, 53, 863, 43, 44, 45, 182,
+  // Lotad, Lombre, Ludicolo; Skitty, Delcatty; Ledyba, Ledian.
+  270, 271, 272, 300, 301, 165, 166,
+  // Burmy, Wormadam, Mothim; Rowlet, Dartrix, Decidueye; Wynaut, Wobbuffet.
+  412, 413, 414, 722, 723, 724, 360, 202,
+  // Staryu, Starmie; Chinchou, Lanturn; Kricketot, Kricketune; Finneon, Lumineon.
+  120, 121, 170, 171, 401, 402, 456, 457,
+]);
+
+/** The night walk: where every night mission goes. */
+export const NIGHT_PLACE: MissionPlace = {
+  id: 'night',
+  name: 'Passeio noturno',
+  to: 'para o passeio noturno',
+  at: 'no passeio noturno',
+  types: ['ghost', 'dark'],
+  species: NOCTURNAL_SPECIES,
+  items: [
+    'moon-stone',
+    'dusk-stone',
+    'reaper-cloth',
+    'razor-claw',
+    'razor-fang',
+    'cracked-pot',
+    'unremarkable-teacup',
+    'malicious-armor',
+  ],
+  itemChance: NIGHT_ITEM_CHANCE,
+  hours: NIGHT_MISSION_HOURS,
+  events: [
+    '{n} seguiu a luz da lua por uma trilha escura.',
+    '{n} ouviu um pio vindo do alto das árvores.',
+    '{n} viu vaga-lumes desenharem formas no céu.',
+  ],
+};
+
+const PLACES_BY_ID = new Map<string, MissionPlace>(
+  [...MISSION_PLACES, NIGHT_PLACE].map((p) => [p.id, p]),
+);
 
 export const missionPlace = (id: string): MissionPlace | undefined => PLACES_BY_ID.get(id);
 
-/** A Pokémon can go to a place that has one of its types. */
-export const fitsPlace = (place: MissionPlace, types: readonly string[]) =>
-  types.some((t) => place.types.includes(t));
+export const isNightPlace = (place: Pick<MissionPlace, 'id'>) => place.id === NIGHT_PLACE.id;
+
+export const isNightMission = (mission: Pick<Mission, 'place'>) => mission.place === NIGHT_PLACE.id;
+
+/** A Pokémon can go to a place that has one of its types, or that lists its species. */
+export const fitsPlace = (place: MissionPlace, types: readonly string[], pokemonId?: number) =>
+  types.some((t) => place.types.includes(t)) ||
+  (pokemonId !== undefined && !!place.species?.has(pokemonId));
+
+/** Items a mission to `place` can bring. */
+export const placeItems = (place: MissionPlace): readonly string[] =>
+  place.items ?? itemPool(place.types);
+
+/**
+ * The night that `now` is in, as the key of the day it began on (from 20h to 4h), or null
+ * outside those hours.
+ */
+export function nightKeyAt(now: Date): string | null {
+  const hour = now.getHours();
+  if (hour >= NIGHT_STARTS_AT) return toDateKey(now);
+  if (hour >= NIGHT_ENDS_AT) return null;
+  const evening = new Date(now);
+  evening.setDate(evening.getDate() - 1);
+  return toDateKey(evening);
+}
 
 export const missionKey = (m: MissionKey) => `${m.dateKey}#${m.slot}`;
 
@@ -189,14 +294,26 @@ export function sortMissions(missions: readonly Mission[]): Mission[] {
   return [...missions].sort((a, b) => a.dateKey.localeCompare(b.dateKey) || a.slot - b.slot);
 }
 
-/** Missions sent on `dateKey`, in their order. */
+/** Day missions sent on `dateKey`, in their order. */
 export function missionsOn(missions: readonly Mission[], dateKey: string): Mission[] {
-  return missions.filter((m) => m.dateKey === dateKey).sort((a, b) => a.slot - b.slot);
+  return missions
+    .filter((m) => m.dateKey === dateKey && !isNightMission(m))
+    .sort((a, b) => a.slot - b.slot);
 }
 
-/** The mission not received yet (out, or back and waiting to be opened), if any. */
+/** The day mission not received yet (out, or back and waiting to be opened), if any. */
 export function openMission(missions: readonly Mission[]): Mission | undefined {
-  return missions.find((m) => m.claimedAt === undefined);
+  return missions.find((m) => m.claimedAt === undefined && !isNightMission(m));
+}
+
+/** The night mission not received yet, if any. */
+export function openNightMission(missions: readonly Mission[]): Mission | undefined {
+  return missions.find((m) => m.claimedAt === undefined && isNightMission(m));
+}
+
+/** The mission `pokemonId` is away on (until what it brought is opened), if any. */
+export function missionAway(missions: readonly Mission[], pokemonId: number): Mission | undefined {
+  return missions.find((m) => m.claimedAt === undefined && m.pokemonId === pokemonId);
 }
 
 export const isBack = (mission: Pick<Mission, 'endsAt'>, now: Date) =>
@@ -207,19 +324,32 @@ export function awayIds(missions: readonly Mission[]): Set<number> {
   return new Set(missions.filter((m) => m.claimedAt === undefined).map((m) => m.pokemonId));
 }
 
-/**
- * Why no mission can be sent now: one is still out or waiting to be opened ('busy'), or
- * the day's two were already sent ('tired').
- */
-export type MissionBlock = 'busy' | 'tired';
-
-export function missionBlock(missions: readonly Mission[], dateKey: string): MissionBlock | null {
-  if (openMission(missions)) return 'busy';
-  return missionsOn(missions, dateKey).length >= DAY_MISSIONS_PER_DAY ? 'tired' : null;
+/** A day mission can't be sent while another one is out or waiting to be opened. */
+export function missionBlock(missions: readonly Mission[]): 'busy' | null {
+  return openMission(missions) ? 'busy' : null;
 }
 
-/** Why this Pokémon can't go: not captured, it is the companion, or no type of the place. */
-export type MissionMemberBlock = 'not-captured' | 'companion' | 'type';
+/**
+ * Why no night mission can be sent: it isn't night ('closed'), one is still out or waiting
+ * to be opened ('busy'), or this night already had one ('done'). `nightKey` is the night
+ * now (nightKeyAt), null outside it.
+ */
+export type NightBlock = 'closed' | 'busy' | 'done';
+
+export function nightBlock(
+  missions: readonly Mission[],
+  nightKey: string | null,
+): NightBlock | null {
+  if (nightKey === null) return 'closed';
+  if (openNightMission(missions)) return 'busy';
+  return missions.some((m) => isNightMission(m) && m.dateKey === nightKey) ? 'done' : null;
+}
+
+/**
+ * Why this Pokémon can't go: not captured, it is the companion, it is away on another
+ * mission, it doesn't suit the place, or (day missions) it already went on one that day.
+ */
+export type MissionMemberBlock = 'not-captured' | 'companion' | 'away' | 'type' | 'tired';
 
 export function memberBlock(
   place: MissionPlace,
@@ -227,13 +357,25 @@ export function memberBlock(
   types: readonly string[],
   collection: Readonly<Record<number, CollectionEntry>>,
   companionId: number | null,
+  missions: readonly Mission[],
+  dateKey: string,
 ): MissionMemberBlock | null {
   if (!collection[pokemonId]?.captured) return 'not-captured';
   if (companionId === pokemonId) return 'companion';
-  return fitsPlace(place, types) ? null : 'type';
+  if (missionAway(missions, pokemonId)) return 'away';
+  if (!fitsPlace(place, types, pokemonId)) return 'type';
+  if (isNightPlace(place)) return null;
+  return missionsOn(missions, dateKey).some((m) => m.pokemonId === pokemonId) ? 'tired' : null;
 }
 
-/** The mission to send now: the next order of the day, back in DAY_MISSION_HOURS. */
+/** The order the next day mission sent on `dateKey` takes. */
+export const nextDaySlot = (missions: readonly Mission[], dateKey: string) =>
+  missionsOn(missions, dateKey).reduce((max, m) => Math.max(max, m.slot), 0) + 1;
+
+/**
+ * The mission to send now: the next order of the day (or NIGHT_SLOT for the night of
+ * `dateKey`), back in the place's hours.
+ */
 export function newMission(
   missions: readonly Mission[],
   dateKey: string,
@@ -241,14 +383,16 @@ export function newMission(
   pokemonId: number,
   now: Date,
 ): Mission {
-  const slot = missionsOn(missions, dateKey).reduce((max, m) => Math.max(max, m.slot), 0) + 1;
+  const spot = missionPlace(place);
+  const night = place === NIGHT_PLACE.id;
+  const hours = spot?.hours ?? DAY_MISSION_HOURS;
   return {
     dateKey,
-    slot,
+    slot: night ? NIGHT_SLOT : nextDaySlot(missions, dateKey),
     place,
     pokemonId,
     startedAt: now.toISOString(),
-    endsAt: new Date(now.getTime() + DAY_MISSION_HOURS * 3_600_000).toISOString(),
+    endsAt: new Date(now.getTime() + hours * 3_600_000).toISOString(),
   };
 }
 
@@ -266,7 +410,7 @@ export function friendCandidates(
       !collection[s.id] &&
       !met.has(s.id) &&
       selectionWeight(s) > 0 &&
-      fitsPlace(place, s.types),
+      fitsPlace(place, s.types, s.id),
   );
 }
 
@@ -274,8 +418,9 @@ export const missionSeed = (userId: string, m: MissionKey) =>
   `${userId}:mission:${m.dateKey}:${m.slot}`;
 
 /**
- * What `mission` brings back: 1 to 3 coins, an item of the place's types (30%), and a new
- * species of those types that befriended it (5%), picked by rarity like the daily draw.
+ * What `mission` brings back: 1 to 3 coins, an item of the place (30%; 40% at night), and
+ * a new species that suits the place and befriended it (5%), picked by rarity like the
+ * daily draw.
  * Seeded by the user and the mission, so the coins and the item never change; the friend
  * also depends on who is still left to meet.
  */
@@ -292,9 +437,9 @@ export function rollMissionReward(
 
   let item: string | null = null;
   const itemRoll = rng();
-  const pool = place ? itemPool(place.types) : [];
+  const pool = place ? placeItems(place) : [];
   const itemPick = rng();
-  if (itemRoll < MISSION_ITEM_CHANCE && pool.length > 0) {
+  if (itemRoll < (place?.itemChance ?? MISSION_ITEM_CHANCE) && pool.length > 0) {
     item = pool[Math.floor(itemPick * pool.length)] ?? null;
   }
 

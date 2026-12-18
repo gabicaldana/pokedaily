@@ -2,11 +2,15 @@ import type { UserData } from '@/domain/backup';
 import { coinBalance } from '@/domain/coins';
 import { extraBlock, nextExtra } from '@/domain/extraDraws';
 import {
+  NIGHT_SLOT,
   isBack,
+  isNightPlace,
   memberBlock,
   missionBlock,
   missionPlace,
-  missionsOn,
+  nextDaySlot,
+  nightBlock,
+  nightKeyAt,
   sameMission,
 } from '@/domain/missions';
 import type {
@@ -99,23 +103,30 @@ export function checkMissionStart(
   typesOf: (pokemonId: number) => readonly string[],
 ): void {
   const place = missionPlace(mission.place);
-  const block = missionBlock(missions, mission.dateKey);
-  if (block === 'tired') {
-    throw new MissionConflict('Hoje já foram duas missões. Amanhã tem mais.');
+  const night = !!place && isNightPlace(place);
+  if (night && nightBlock(missions, mission.dateKey) === 'done') {
+    throw new MissionConflict('Esta noite já teve uma missão. Amanhã à noite tem mais.');
   }
-  const slot = missionsOn(missions, mission.dateKey).length + 1;
-  if (
-    block !== null ||
-    !place ||
-    mission.slot !== slot ||
+  const member =
+    place &&
     memberBlock(
       place,
       mission.pokemonId,
       typesOf(mission.pokemonId),
       collection,
       companion.pokemonId,
-    )
-  ) {
+      missions,
+      mission.dateKey,
+    );
+  if (member === 'tired') {
+    throw new MissionConflict('Esse Pokémon já foi em missão hoje. Amanhã vai estar melhor.');
+  }
+  const fits = night
+    ? nightBlock(missions, mission.dateKey) === null &&
+      mission.slot === NIGHT_SLOT &&
+      nightKeyAt(new Date(mission.startedAt)) === mission.dateKey
+    : missionBlock(missions) === null && mission.slot === nextDaySlot(missions, mission.dateKey);
+  if (!place || !fits || member) {
     throw new MissionConflict('Essa missão já não é possível. Abra a tela de novo.');
   }
 }

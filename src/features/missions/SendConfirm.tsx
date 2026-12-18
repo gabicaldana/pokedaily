@@ -1,13 +1,13 @@
 import { useEffect, useId, useRef } from 'react';
 import { Button } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/Icon';
-import { DAY_MISSION_HOURS, type MissionPlace } from '@/domain/missions';
+import type { MissionPlace } from '@/domain/missions';
 import { useMissionStyles } from './useMissionStyles';
 
 interface Props {
   name: string;
   place: MissionPlace;
-  /** The day's two missions were already sent: the Pokémon needs to rest. */
+  /** It already went on a day mission today: it needs to rest. */
   tired: boolean;
   returnsAt: string;
   busy: boolean;
@@ -18,8 +18,8 @@ interface Props {
 
 /**
  * Modal check before sending a mission, like the shop's: focus lands on "Cancelar", so a
- * stray Enter sends nobody; Esc and a tap outside cancel. On a third try in the same day
- * it only says the Pokémon needs to rest.
+ * stray Enter sends nobody; Esc and a tap outside cancel. On a second try with the same Pokémon in a day
+ * it only says the Pokémon needs to rest (one day mission per Pokémon a day).
  */
 export function SendConfirm({
   name,
@@ -59,12 +59,14 @@ export function SendConfirm({
           <span>{tired ? `${name} precisa descansar.` : `Enviar ${name} ${place.to}?`}</span>
         </h2>
         {tired ? (
-          <p className={styles.confirmNote}>Amanhã vai estar melhor. Cada dia tem duas missões.</p>
+          <p className={styles.confirmNote}>
+            Amanhã vai estar melhor. Cada Pokémon vai em uma missão do dia por dia.
+          </p>
         ) : (
           <>
             <p className={styles.confirmText}>
               <Icon name="clock" size={32} />
-              Volta em {DAY_MISSION_HOURS} horas, às {returnsAt}.
+              Volta em {place.hours} horas, às {returnsAt}.
             </p>
             <p className={styles.confirmNote}>
               Enquanto estiver fora, não pode ser companheiro, evoluir nem ser solto.

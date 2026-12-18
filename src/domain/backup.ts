@@ -43,11 +43,12 @@ export const BACKUP_FORMAT = 'pokedaily-backup';
  * 2: captures keep their gender and the item that came with them; the companion and its
  * bond days. 3: the evolutions done. 4: the shop purchases. 5: extra reveals (several
  * history entries on one day, told apart by `extra`) and the time of each evolution.
- * 6: the missions and the Pokémon they brought back.
+ * 6: the missions and the Pokémon they brought back. 7: night missions (order 0, to the
+ * night walk) and no more than one day mission per Pokémon a day, with no cap on the day.
  * Older versions still load, with what they lack left empty (no companion in 1, no
  * evolutions before 3, no purchases before 4, no extras before 5, no missions before 6).
  */
-export const BACKUP_VERSION = 6;
+export const BACKUP_VERSION = 7;
 
 /** Oldest first; within a day, the day's own draw and then its extras in order. */
 const oldestFirst = (a: HistoryEntry, b: HistoryEntry) => compareEntriesDesc(b, a);
@@ -124,7 +125,7 @@ const isMissionKey = (v: unknown): v is MissionKey & Record<string, unknown> =>
   isDateKey(v.dateKey) &&
   typeof v.slot === 'number' &&
   Number.isInteger(v.slot) &&
-  v.slot > 0 &&
+  v.slot >= 0 &&
   v.slot <= 100;
 
 const isEvolvedFrom = (v: unknown): v is CollectionEntry['evolvedFrom'] =>

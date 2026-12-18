@@ -23,7 +23,7 @@ const met = (dateKey: string, pokemonId: number, item?: string | null) => ({
 });
 
 /**
- * A v6 user: items, a companion with bond days, an evolution, a late reveal, a mission
+ * A v7 user: items, a companion with bond days, an evolution, a late reveal, a mission
  * that brought a friend back and one still out.
  */
 const user: UserData = {
@@ -140,7 +140,7 @@ const storages: [string, () => AppStorage][] = [
   ['IndexedDB', () => createIdbStorage(createStore(`pokedaily-test-${++stores}`, 'kv'))],
 ];
 
-describe.each(storages)('backup v6 round trip (%s)', (_name, create) => {
+describe.each(storages)('backup v7 round trip (%s)', (_name, create) => {
   it('saves, wipes and restores everything, and the screens show the same', async () => {
     const storage = create();
     await storage.replaceAll(user);
@@ -156,7 +156,7 @@ describe.each(storages)('backup v6 round trip (%s)', (_name, create) => {
     expect(wiped.userId).not.toBe('misty');
 
     const file = parseBackup(text);
-    expect(file.version).toBe(6);
+    expect(file.version).toBe(7);
     expect(file.skin).toBe('pastel');
     const { data, fixes } = reviewBackup(file, TODAY);
     expect(fixes).toEqual([]);

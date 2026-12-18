@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import type { CaptureOutcome } from '@/domain/capture';
 import { evolutionContext } from '@/domain/companion';
 import { evolveOptions, recaptureBlock } from '@/domain/evolve';
-import { isBack, missionPlace, openMission, sameMission } from '@/domain/missions';
+import { isBack, missionAway, missionPlace, sameMission } from '@/domain/missions';
 import type { CollectionEntry, Pokemon } from '@/domain/models';
 import { getIndexEntry, speciesName } from '@/domain/speciesIndex';
 import { Icon } from '@/components/ui/Icon';
@@ -62,8 +62,7 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
   // A species the user evolved comes back only by meeting a new one.
   const blocked = entry.captured ? undefined : recaptureBlock(pokemonId, history, evolutions);
   // Away on a mission (until what it brought is opened): it stays as it is.
-  const open = openMission(missions);
-  const away = open?.pokemonId === pokemonId ? open : undefined;
+  const away = missionAway(missions, pokemonId);
   const awayAt = away && missionPlace(away.place)?.at;
   const friendOf = entry.metOnMission && missions.find((m) => sameMission(m, entry.metOnMission!));
 

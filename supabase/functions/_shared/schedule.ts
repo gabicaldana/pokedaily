@@ -2,7 +2,7 @@
  * When each device gets the daily notices. Pure code with no imports, shared by the
  * `send-due` Edge Function (Deno) and the app's tests (Vitest).
  *
- * pg_cron calls `send-due` every 15 minutes. Each notice has a 2-hour window, so a run
+ * pg_cron calls `send-due` every 5 minutes. Each notice has a 2-hour window, so a run
  * that fails or is late is made up by the next one; the `last_*_sent` dates make sure a
  * notice goes out at most once per local day.
  */
@@ -31,14 +31,15 @@ export const WINDOWS: Record<Notice, readonly [number, number]> = {
   morning: [8 * 60, 10 * 60],
 };
 
+/** The news goes in the title: the iPhone already adds "from PokéDaily" under it. */
 export const NOTICE_TEXT: Record<Notice, { title: string; body: string }> = {
   midnight: {
-    title: 'PokéDaily',
-    body: 'Um Pokémon novo está esperando por você. Toque para revelar!',
+    title: 'Um Pokémon novo chegou!',
+    body: 'Ele está esperando por você. Toque para revelar!',
   },
   morning: {
-    title: 'PokéDaily',
-    body: 'Seu Pokémon de hoje ainda está esperando para ser revelado.',
+    title: 'Seu Pokémon de hoje está esperando',
+    body: 'Ele ainda não foi revelado. Toque para ver quem é!',
   },
 };
 
@@ -51,6 +52,43 @@ export const NOTICE_TTL: Record<Notice, number> = {
 /** Both notices share the tag (on the phone) and the topic (at the push service), so the
  * 8h reminder replaces the midnight one instead of piling up. */
 export const NOTICE_TAG = 'daily';
+
+/** A mission notice the device is waiting for (see request.ts MissionNotice). */
+export interface MissionNoticeRow {
+  at: string;
+  kind: 'day' | 'night';
+  title: string;
+}
+
+export interface MissionScheduleRow {
+  notify_mission: boolean;
+  mission_notices: readonly MissionNoticeRow[] | null;
+  /** The latest return time already notified: nothing at or before it goes out again. */
+  mission_sent_until: string | null;
+}
+
+/** Older returns aren't announced: the push service would have dropped them by now. */
+export const MISSION_NOTICE_TTL = 6 * 60 * 60;
+
+export const MISSION_BODY = 'Toque para ver o que trouxe.';
+
+/** Missions back by `now` and not notified yet, oldest first. */
+export function dueMissionNotices(row: MissionScheduleRow, now: Date): MissionNoticeRow[] {
+  if (!row.notify_mission || !Array.isArray(row.mission_notices)) return [];
+  const sentUntil = row.mission_sent_until ? Date.parse(row.mission_sent_until) : -Infinity;
+  const t = now.getTime();
+  return row.mission_notices
+    .filter((n) => {
+      const at = Date.parse(n.at);
+      return (
+        typeof n.title === 'string' &&
+        at > sentUntil &&
+        at <= t &&
+        at > t - MISSION_NOTICE_TTL * 1000
+      );
+    })
+    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+}
 
 export function isValidTimeZone(timeZone: string): boolean {
   if (timeZone.length === 0 || timeZone.length > 64) return false;

@@ -113,6 +113,10 @@ Deno.serve(async (req) => {
       notify_midnight: request.notifyMidnight,
       notify_morning: request.notifyMorning,
       last_revealed: request.lastRevealed,
+      // Apps before 0.16.0 don't send these: the row keeps what it had.
+      ...(request.missions
+        ? { notify_mission: request.notifyMission, mission_notices: request.missions }
+        : {}),
       updated_at: new Date().toISOString(),
     });
     if (error) throw error;

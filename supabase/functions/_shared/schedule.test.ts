@@ -1,6 +1,13 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { dueNotice, isValidTimeZone, localClock, type ScheduleRow } from './schedule.ts';
+import {
+  dueMissionNotices,
+  dueNotice,
+  isValidTimeZone,
+  localClock,
+  type MissionScheduleRow,
+  type ScheduleRow,
+} from './schedule.ts';
 
 const SP = 'America/Sao_Paulo'; // UTC-3 all year
 
@@ -102,5 +109,43 @@ describe('dueNotice', () => {
 
   it('ignores rows with a broken time zone', () => {
     expect(dueNotice(row({ time_zone: 'Nowhere/Land' }), sp('00:30'))).toBeNull();
+  });
+});
+
+describe('dueMissionNotices', () => {
+  const day = { at: '2026-12-15T18:00:00.000Z', kind: 'day' as const, title: 'Squirtle voltou!' };
+  const night = { at: '2026-12-16T07:00:00.000Z', kind: 'night' as const, title: 'Gastly voltou!' };
+  const missions = (patch: Partial<MissionScheduleRow> = {}): MissionScheduleRow => ({
+    notify_mission: true,
+    mission_notices: [night, day],
+    mission_sent_until: null,
+    ...patch,
+  });
+  const at = (iso: string) => new Date(iso);
+
+  it('announces a mission once it is back, oldest first', () => {
+    expect(dueMissionNotices(missions(), at('2026-12-15T17:59:00Z'))).toEqual([]);
+    expect(dueMissionNotices(missions(), at('2026-12-15T18:00:00Z'))).toEqual([day]);
+    expect(dueMissionNotices(missions(), at('2026-12-16T07:04:00Z'))).toEqual([night]);
+    const both = missions({ mission_notices: [night, { ...day, at: '2026-12-16T06:00:00.000Z' }] });
+    expect(dueMissionNotices(both, at('2026-12-16T07:04:00Z')).map((n) => n.kind)).toEqual([
+      'day',
+      'night',
+    ]);
+  });
+
+  it('never twice: nothing at or before the last one sent', () => {
+    const sent = missions({ mission_sent_until: day.at });
+    expect(dueMissionNotices(sent, at('2026-12-15T18:05:00Z'))).toEqual([]);
+    expect(dueMissionNotices(sent, at('2026-12-16T07:00:00Z'))).toEqual([night]);
+  });
+
+  it('skips returns older than six hours, and follows the switch', () => {
+    expect(dueMissionNotices(missions(), at('2026-12-16T00:01:00Z'))).toEqual([]);
+    expect(dueMissionNotices(missions({ notify_mission: false }), at(day.at))).toEqual([]);
+    expect(dueMissionNotices(missions({ mission_notices: null }), at(day.at))).toEqual([]);
+    // A notice queued in an older shape is skipped, never sent without a title.
+    const old = { at: day.at, kind: 'day', body: 'Squirtle voltou!' } as unknown as typeof day;
+    expect(dueMissionNotices(missions({ mission_notices: [old] }), at(day.at))).toEqual([]);
   });
 });

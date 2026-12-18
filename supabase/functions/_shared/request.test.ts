@@ -62,6 +62,50 @@ describe('parsePushRequest', () => {
   });
 });
 
+describe('parsePushRequest with missions (0.16.0)', () => {
+  const notice = {
+    at: '2026-12-18T20:30:00.000Z',
+    kind: 'day',
+    title: 'Squirtle voltou da missão no Mar!',
+  };
+  const withMissions = (missions: unknown[] = [notice], patch: Record<string, unknown> = {}) =>
+    sync({ notifyMission: true, missions, ...patch });
+
+  it('accepts the missions still out, or none', () => {
+    expect(parsePushRequest(withMissions())).toEqual(withMissions());
+    expect(parsePushRequest(withMissions([]))).toEqual(withMissions([]));
+    const night = { ...notice, kind: 'night', at: '2026-12-19T06:00:00Z' };
+    expect(parsePushRequest(withMissions([notice, night]))).toMatchObject({
+      missions: [notice, { ...night, at: '2026-12-19T06:00:00.000Z' }],
+    });
+  });
+
+  it('still accepts the apps from before, without them', () => {
+    expect(parsePushRequest(sync())).not.toHaveProperty('missions');
+  });
+
+  it('refuses malformed missions', () => {
+    for (const body of [
+      sync({ missions: [notice] }),
+      sync({ notifyMission: true }),
+      withMissions([notice], { notifyMission: 'yes' }),
+      withMissions([notice, notice, notice]),
+      withMissions([{ ...notice, at: 'amanhã' }]),
+      withMissions([{ ...notice, at: '2026-12-18 20:30' }]),
+      withMissions([{ ...notice, kind: 'dawn' }]),
+      withMissions([{ ...notice, title: '' }]),
+      withMissions([{ ...notice, title: 'x'.repeat(81) }]),
+      withMissions([{ ...notice, title: '<b>Oi</b>' }]),
+      withMissions([{ ...notice, title: 'linha\nnova' }]),
+      withMissions([{ ...notice, extra: 1 }]),
+      withMissions([{ at: notice.at, kind: 'day', body: notice.title }]),
+      withMissions({} as unknown as unknown[]),
+    ]) {
+      expect(parsePushRequest(body), JSON.stringify(body)).toBeNull();
+    }
+  });
+});
+
 describe('isPushEndpoint', () => {
   it('accepts the browsers’ push services', () => {
     for (const url of [

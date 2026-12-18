@@ -17,6 +17,14 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '0.16.0',
+    date: '2026-12-18',
+    items: [
+      'Os avisos agora chegam também no iPhone, com o app instalado na Tela de Início.',
+      'Ainda sem notificações? Ao enviar uma missão, a aba Missões oferece ligar os avisos.',
+    ],
+  },
+  {
     version: '0.15.0',
     date: '2026-12-18',
     items: [

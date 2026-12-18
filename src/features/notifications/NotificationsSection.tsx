@@ -1,10 +1,14 @@
 import { Button, Card } from '@/components/ui/primitives';
 import { useSettingsStyles } from '@/features/settings/useSettingsStyles';
-import type { PushDevice } from '@/services/storage/storage';
-import { pushAvailability, PushPermissionDenied } from './pushService';
+import {
+  noticeChoice,
+  pushAvailability,
+  PushPermissionDenied,
+  type NoticeChoice,
+} from './pushService';
 import { isServerError, pushConfig, usePushActions, usePushDevice, usePushSync } from './usePush';
 
-type NoticeKey = keyof Pick<PushDevice, 'notifyMidnight' | 'notifyMorning'>;
+type NoticeKey = keyof NoticeChoice;
 
 const NOTICES: { key: NoticeKey; name: string; description: string }[] = [
   {
@@ -17,9 +21,14 @@ const NOTICES: { key: NoticeKey; name: string; description: string }[] = [
     name: 'Às 8h',
     description: 'Se você ainda não tiver revelado o de hoje.',
   },
+  {
+    key: 'notifyMission',
+    name: 'Quando uma missão voltar',
+    description: 'Na hora em que o Pokémon voltar da missão.',
+  },
 ];
 
-/** Ajustes > Notificações: turn the daily notices on or off for this device. */
+/** Ajustes > Notificações: turn the daily and mission notices on or off for this device. */
 export function NotificationsSection() {
   const styles = useSettingsStyles();
   const device = usePushDevice();
@@ -66,7 +75,10 @@ export function NotificationsSection() {
 
         {availability === 'ok' && !on && (
           <>
-            <p>Receba um aviso neste aparelho quando o Pokémon do dia chegar.</p>
+            <p>
+              Receba um aviso neste aparelho quando o Pokémon do dia chegar e quando uma missão
+              voltar.
+            </p>
             <div className={styles.actions}>
               <Button disabled={busy || device.isPending} onClick={() => enable.mutate()}>
                 Ativar notificações
@@ -80,7 +92,8 @@ export function NotificationsSection() {
             <fieldset className={styles.toggles}>
               <legend className="visually-hidden">Avisos</legend>
               {NOTICES.map((n) => {
-                const checked = device.data![n.key];
+                const choice = noticeChoice(device.data!);
+                const checked = choice[n.key];
                 return (
                   <label
                     key={n.key}
@@ -89,13 +102,7 @@ export function NotificationsSection() {
                     <input
                       type="checkbox"
                       checked={checked}
-                      onChange={(e) =>
-                        notices.mutate({
-                          notifyMidnight: device.data!.notifyMidnight,
-                          notifyMorning: device.data!.notifyMorning,
-                          [n.key]: e.target.checked,
-                        })
-                      }
+                      onChange={(e) => notices.mutate({ ...choice, [n.key]: e.target.checked })}
                       className="visually-hidden"
                     />
                     <span className={styles.text}>
@@ -126,7 +133,8 @@ export function NotificationsSection() {
 
         <p className={styles.meta}>
           Para enviar os avisos, o servidor guarda só o endereço de notificação deste aparelho, o
-          fuso horário e o dia da última revelação. Nada sobre os seus Pokémon.
+          fuso horário, o dia da última revelação e, enquanto houver missão, a hora em que ela volta
+          e o texto do aviso, com o nome do Pokémon. Nada mais da sua coleção.
         </p>
       </div>
     </Card>

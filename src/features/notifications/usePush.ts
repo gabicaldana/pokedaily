@@ -6,6 +6,7 @@ import {
   enablePush,
   PushServerError,
   readPushConfig,
+  type NoticeChoice,
   setNotices,
   syncPush,
 } from './pushService';
@@ -48,8 +49,7 @@ export function usePushActions() {
     onSettled: settled,
   });
   const notices = useMutation({
-    mutationFn: (value: Pick<PushDevice, 'notifyMidnight' | 'notifyMorning'>) =>
-      setNotices(getStorage(), pushConfig!, value),
+    mutationFn: (value: Partial<NoticeChoice>) => setNotices(getStorage(), pushConfig!, value),
     onMutate: (value) => {
       queryClient.setQueryData<PushDevice | null>(pushDeviceQueryKey, (d) =>
         d ? { ...d, ...value } : d,

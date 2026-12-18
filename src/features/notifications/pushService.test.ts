@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { HistoryEntry } from '@/domain/models';
+import type { HistoryEntry, Mission } from '@/domain/models';
 import { createMemoryStorage } from '@/services/storage/memoryStorage';
 import type { AppStorage, PushDevice } from '@/services/storage/storage';
 import {
   disablePush,
   enablePush,
   lastRevealedDay,
+  missionNotices,
   pushAvailability,
   PushPermissionDenied,
   PushServerError,
@@ -137,7 +138,7 @@ describe('enablePush', () => {
 
     expect(f.subscribe).toHaveBeenCalledTimes(1);
     const saved = await storage.getPushDevice();
-    expect(saved).toMatchObject({ notifyMidnight: true, notifyMorning: true });
+    expect(saved).toMatchObject({ notifyMidnight: true, notifyMorning: true, notifyMission: true });
     expect(saved!.id).toMatch(/^[0-9a-f-]{36}$/);
     expect(saved!.secret).toMatch(/^[A-Za-z0-9_-]{43}$/);
     expect(f.calls).toEqual([
@@ -153,7 +154,9 @@ describe('enablePush', () => {
           timeZone: 'America/Sao_Paulo',
           notifyMidnight: true,
           notifyMorning: true,
+          notifyMission: true,
           lastRevealed: '2026-12-14',
+          missions: [],
         },
       },
     ]);
@@ -238,8 +241,18 @@ describe('syncPush', () => {
       action: 'sync',
       notifyMidnight: true,
       notifyMorning: false,
+      // A device from before 0.16.0 gets the mission notices.
+      notifyMission: true,
       lastRevealed: '2026-12-15',
+      missions: [],
     });
+  });
+
+  it('follows the mission switch', async () => {
+    const storage = await storageWith(device);
+    const f = fakes({ permission: 'granted' });
+    await setNotices(storage, config, { notifyMission: false }, f.platform);
+    expect(f.calls[0]!.body).toMatchObject({ notifyMidnight: true, notifyMission: false });
   });
 
   it('waits for the service worker', async () => {
@@ -369,5 +382,38 @@ describe('pushAvailability', () => {
       'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15',
     );
     expect(pushAvailability()).toBe('ios-install');
+  });
+});
+
+describe('missionNotices', () => {
+  const sent = (over: Partial<Mission> = {}): Mission => ({
+    dateKey: '2026-12-18',
+    slot: 1,
+    place: 'sea',
+    pokemonId: 7,
+    startedAt: '2026-12-18T12:00:00.000Z',
+    endsAt: '2026-12-18T17:00:00.000Z',
+    ...over,
+  });
+
+  it('tells who comes back from where, for the missions not opened yet', () => {
+    const night = sent({ slot: 0, place: 'night', pokemonId: 92, endsAt: '2026-12-19T07:00:00Z' });
+    const opened = sent({
+      dateKey: '2026-12-17',
+      claimedAt: '2026-12-17T18:00:00.000Z',
+      reward: { dateKey: '2026-12-17', coins: 1, item: null, friend: null },
+    });
+    expect(missionNotices([opened, sent(), night])).toEqual([
+      {
+        at: '2026-12-18T17:00:00.000Z',
+        kind: 'day',
+        title: 'Squirtle voltou da missão no Mar!',
+      },
+      {
+        at: '2026-12-19T07:00:00.000Z',
+        kind: 'night',
+        title: 'Gastly voltou do passeio noturno!',
+      },
+    ]);
   });
 });

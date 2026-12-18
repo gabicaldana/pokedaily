@@ -5,6 +5,7 @@ import type { MissionKey } from '@/domain/models';
 import { speciesIndex } from '@/domain/speciesIndex';
 import { collectionKeys, useMissions } from '@/features/collection/queries';
 import { useTodayKey } from '@/features/daily/useDailyPokemon';
+import { pushSyncQueryKey } from '@/features/notifications/usePush';
 import { getStorage } from '@/services/storage/idbStorage';
 import { claimMission, sendMission } from './missionService';
 
@@ -31,7 +32,12 @@ export function useSendMission() {
   return useMutation({
     mutationFn: ({ place, pokemonId }: { place: MissionPlaceId; pokemonId: number }) =>
       sendMission(getStorage(), todayKey, place, pokemonId, speciesIndex),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: collectionKeys.missions }),
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: collectionKeys.missions }),
+        // The server learns when it is back, to send the notice then.
+        queryClient.invalidateQueries({ queryKey: pushSyncQueryKey }),
+      ]),
   });
 }
 
@@ -44,6 +50,8 @@ export function useClaimMission() {
       Promise.all([
         queryClient.invalidateQueries({ queryKey: collectionKeys.missions }),
         queryClient.invalidateQueries({ queryKey: collectionKeys.collection }),
+        // Opened before the notice went out: the server drops it.
+        queryClient.invalidateQueries({ queryKey: pushSyncQueryKey }),
       ]),
   });
 }

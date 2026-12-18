@@ -10,7 +10,12 @@ export interface PushPayload {
   body: string;
   /** Notifications with the same tag replace each other (the 08h one replaces the 00h one). */
   tag: string;
+  /** Screen a tap opens, inside the app (e.g. 'missoes'); the home screen when absent. */
+  path?: string;
 }
+
+/** Screens a notification may open: nothing else, whatever the push says. */
+const PATHS: readonly string[] = ['missoes'];
 
 const MAX_TEXT = 240;
 
@@ -22,15 +27,16 @@ export function parsePushPayload(raw: unknown): PushPayload {
   if (typeof raw === 'object' && raw !== null) {
     const p = raw as Record<string, unknown>;
     if (isText(p.title, 80) && isText(p.body) && isText(p.tag, 40)) {
-      return { title: p.title, body: p.body, tag: p.tag };
+      const path = typeof p.path === 'string' && PATHS.includes(p.path) ? p.path : undefined;
+      return { title: p.title, body: p.body, tag: p.tag, ...(path ? { path } : {}) };
     }
   }
   return FALLBACK;
 }
 
 const FALLBACK: PushPayload = {
-  title: 'PokéDaily',
-  body: 'Um Pokémon novo está esperando por você. Toque para revelar!',
+  title: 'Um Pokémon novo chegou!',
+  body: 'Ele está esperando por você. Toque para revelar!',
   tag: 'daily',
 };
 
@@ -44,6 +50,6 @@ export function notificationOptions(payload: PushPayload, base: string) {
     icon: `${base}icons/icon-192.png`,
     badge: `${base}icons/badge-96.png`,
     lang: 'pt-BR',
-    data: { url: base },
+    data: { url: base + (payload.path ?? '') },
   };
 }

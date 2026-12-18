@@ -6,40 +6,51 @@ import { isServerError, pushConfig, usePushActions, usePushDevice } from './useP
 import pastelStyles from './PushInvite.pastel.module.css';
 import pixelStyles from './PushInvite.pixel.module.css';
 
-/** Set once the invite was answered (either button): it never shows again on this device. */
+/**
+ * Set once an invite was answered (either button): it never shows again on this device.
+ * Today's invite and the Missões one are answered separately.
+ */
 export const PUSH_INVITE_KEY = 'pokedaily:push-invite';
+export const MISSION_INVITE_KEY = 'pokedaily:push-invite-missions';
 
-function readInviteDone(): boolean {
+function readInviteDone(key: string): boolean {
   try {
-    return localStorage.getItem(PUSH_INVITE_KEY) !== null;
+    return localStorage.getItem(key) !== null;
   } catch {
     return false;
   }
 }
 
-function markInviteDone(): void {
+function markInviteDone(key: string): void {
   try {
-    localStorage.setItem(PUSH_INVITE_KEY, 'done');
+    localStorage.setItem(key, 'done');
   } catch {
     // Private mode or storage full: the invite may show again, which is harmless.
   }
 }
 
+const INVITES = {
+  today: { key: PUSH_INVITE_KEY, question: 'Quer ser avisado quando o próximo Pokémon chegar?' },
+  missions: { key: MISSION_INVITE_KEY, question: 'Quer ser avisado quando a missão voltar?' },
+} as const;
+
 /**
- * Today screen, after the reveal: a one-time invite to turn the daily notices on. Only
- * when this browser can get them and they aren't on yet.
+ * A one-time invite to turn the notices on (all of them: Ajustes picks which): on Today
+ * after the reveal, and on Missões once a mission is out. Only when this browser can get
+ * them and they aren't on yet.
  */
-export function PushInvite() {
+export function PushInvite({ on = 'today' }: { on?: keyof typeof INVITES }) {
   const styles = useSkinStyles({ pastel: pastelStyles, pixel: pixelStyles });
   const device = usePushDevice();
   const { enable } = usePushActions();
-  const [done, setDone] = useState(readInviteDone);
+  const invite = INVITES[on];
+  const [done, setDone] = useState(() => readInviteDone(invite.key));
 
   if (!pushConfig || done || device.isPending || device.data) return null;
   if (pushAvailability() !== 'ok') return null;
 
   const close = () => {
-    markInviteDone();
+    markInviteDone(invite.key);
     setDone(true);
   };
   const activate = () =>
@@ -62,7 +73,7 @@ export function PushInvite() {
   return (
     <Card className={styles.invite} aria-labelledby="push-invite-title">
       <p id="push-invite-title" className={styles.question}>
-        Quer ser avisado quando o próximo Pokémon chegar?
+        {invite.question}
       </p>
       <div className={styles.actions}>
         <Button disabled={enable.isPending} onClick={activate}>

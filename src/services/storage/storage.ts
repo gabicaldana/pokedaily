@@ -42,6 +42,8 @@ export interface PushDevice {
   secret: string;
   notifyMidnight: boolean;
   notifyMorning: boolean;
+  /** When a mission comes back (Stage 11.6). Absent on devices from before: on. */
+  notifyMission?: boolean;
 }
 
 /** Not enough coins for this purchase (a second tap, another tab): nothing was written. */

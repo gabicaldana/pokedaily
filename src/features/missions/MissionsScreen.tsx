@@ -27,6 +27,7 @@ import { useCollection, useMissions } from '@/features/collection/queries';
 import { useCompanionState } from '@/features/companion/queries';
 import { useTodayKey } from '@/features/daily/useDailyPokemon';
 import { HabitatScene } from '@/features/habitat/HabitatScene';
+import { PushInvite } from '@/features/notifications/PushInvite';
 import { TypeBadge } from '@/features/pokemon/badges';
 import { PokemonThumb } from '@/features/pokemon/PokemonThumb';
 import { MissionConflict } from '@/services/storage/storage';
@@ -140,6 +141,7 @@ export function MissionsScreen() {
   return (
     <div className={styles.page}>
       {story && <MissionStory claim={story} onClose={() => setStory(null)} />}
+      {!place && (open || openNight) && <PushInvite on="missions" />}
 
       {place ? (
         <MemberPicker

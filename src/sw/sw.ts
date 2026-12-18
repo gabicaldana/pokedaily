@@ -79,14 +79,22 @@ self.addEventListener('push', (event) => {
   );
 });
 
-// Tapping the notification opens Today, reusing an open window when there is one.
+// Tapping the notification opens Today (or the screen it is about, such as Missões),
+// reusing an open window when there is one.
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const url = new URL(BASE, self.location.origin).href;
+  const home = new URL(BASE, self.location.origin).href;
+  // The screen the notice is about (missions), always inside the app.
+  const data: unknown = event.notification.data;
+  const wanted =
+    typeof data === 'object' && data !== null && typeof (data as { url?: unknown }).url === 'string'
+      ? new URL((data as { url: string }).url, self.location.origin).href
+      : home;
+  const url = wanted.startsWith(home) ? wanted : home;
   event.waitUntil(
     (async () => {
       const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      const open = windows.find((w) => w.url.startsWith(url));
+      const open = windows.find((w) => w.url.startsWith(home));
       if (open) {
         await open.focus();
         if (open.url !== url) await open.navigate(url).catch(() => undefined);

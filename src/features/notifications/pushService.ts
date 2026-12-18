@@ -1,4 +1,6 @@
-import type { HistoryEntry } from '@/domain/models';
+import { isNightMission, missionPlace } from '@/domain/missions';
+import type { HistoryEntry, Mission } from '@/domain/models';
+import { speciesName } from '@/domain/speciesIndex';
 import { isIos, isStandalone } from '@/features/pwa/installPrompt';
 import type { AppStorage, PushDevice } from '@/services/storage/storage';
 
@@ -112,6 +114,47 @@ export function lastRevealedDay(history: readonly HistoryEntry[]): string | null
   return last;
 }
 
+/** The notices this device wants (the mission one is on unless turned off). */
+export type NoticeChoice = Pick<PushDevice, 'notifyMidnight' | 'notifyMorning'> & {
+  notifyMission: boolean;
+};
+
+export const noticeChoice = (device: PushDevice): NoticeChoice => ({
+  notifyMidnight: device.notifyMidnight,
+  notifyMorning: device.notifyMorning,
+  notifyMission: device.notifyMission !== false,
+});
+
+/** What the server announces when each mission still out comes back. */
+export interface MissionNotice {
+  at: string;
+  kind: 'day' | 'night';
+  title: string;
+}
+
+/** "Squirtle voltou da missão no Mar!" or "Gastly voltou do passeio noturno!": the title. */
+export function missionBackText(mission: Mission, name: string): string {
+  const back = isNightMission(mission)
+    ? 'do passeio noturno'
+    : `da missão ${missionPlace(mission.place)?.at ?? ''}`.trim();
+  return `${name} voltou ${back}!`;
+}
+
+/** The missions not opened yet, as notices for the server (at most a day and a night one). */
+export function missionNotices(
+  missions: readonly Mission[],
+  nameOf: (pokemonId: number) => string = speciesName,
+): MissionNotice[] {
+  return missions
+    .filter((m) => m.claimedAt === undefined)
+    .map((m) => ({
+      at: new Date(m.endsAt).toISOString(),
+      kind: isNightMission(m) ? ('night' as const) : ('day' as const),
+      title: missionBackText(m, nameOf(m.pokemonId)),
+    }))
+    .slice(0, 2);
+}
+
 /** The browser's subscription, made again if it is gone or uses an old server key. */
 async function currentSubscription(
   registration: ServiceWorkerRegistration,
@@ -132,6 +175,7 @@ async function sendSync(
   subscription: PushSubscription,
 ): Promise<void> {
   const json = subscription.toJSON();
+  const [history, missions] = await Promise.all([storage.getHistory(), storage.getMissions()]);
   await callServer(config, platform, {
     action: 'sync',
     id: device.id,
@@ -140,9 +184,9 @@ async function sendSync(
     p256dh: json.keys?.p256dh ?? '',
     auth: json.keys?.auth ?? '',
     timeZone: platform.timeZone(),
-    notifyMidnight: device.notifyMidnight,
-    notifyMorning: device.notifyMorning,
-    lastRevealed: lastRevealedDay(await storage.getHistory()),
+    ...noticeChoice(device),
+    lastRevealed: lastRevealedDay(history),
+    missions: missionNotices(missions),
   });
 }
 
@@ -166,14 +210,16 @@ export async function enablePush(
     secret: randomSecret(),
     notifyMidnight: true,
     notifyMorning: true,
+    notifyMission: true,
   };
   await storage.savePushDevice(device);
   await sendSync(storage, config, platform, device, subscription);
 }
 
 /**
- * Brings the server up to date (when the app opens, after a reveal, after a change of
- * notices): subscription, time zone and last reveal. Returns false when notices are off.
+ * Brings the server up to date (when the app opens, after a reveal, after sending or
+ * opening a mission, after a change of notices): subscription, time zone, last reveal and
+ * the missions still out. Returns false when notices are off.
  * If the user blocked notifications in the browser meanwhile, the notices are turned off.
  */
 export async function syncPush(
@@ -198,7 +244,7 @@ export async function syncPush(
 export async function setNotices(
   storage: AppStorage,
   config: PushConfig,
-  notices: Pick<PushDevice, 'notifyMidnight' | 'notifyMorning'>,
+  notices: Partial<NoticeChoice>,
   platform: PushPlatform = browserPlatform,
 ): Promise<void> {
   const device = await storage.getPushDevice();

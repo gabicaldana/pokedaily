@@ -5,7 +5,7 @@ import { evolutionContext } from '@/domain/companion';
 import { evolveOptions, recaptureBlock } from '@/domain/evolve';
 import { isBack, missionAway, missionPlace, sameMission } from '@/domain/missions';
 import type { CollectionEntry, Pokemon } from '@/domain/models';
-import { natureById, tastesLabel } from '@/domain/natures';
+import { natureById, natureLabel, tastesLabel } from '@/domain/natures';
 import { getIndexEntry, speciesName } from '@/domain/speciesIndex';
 import { Icon } from '@/components/ui/Icon';
 import { formatDateKey } from '@/lib/date';
@@ -134,9 +134,8 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
       {nature && (
         <div className={styles.nature}>
           <p className={styles.natureName}>
-            Natureza: <strong lang="en">{nature.name}</strong>
+            Natureza: <strong>{natureLabel(nature, gender)}</strong>
           </p>
-          <p className={styles.natureNote}>Nome em inglês: sem nome oficial em português</p>
           <p className={styles.natureTastes}>{tastesLabel(nature)}</p>
         </div>
       )}

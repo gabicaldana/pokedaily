@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NATURES, isNatureId, natureById, rollNature, tastesLabel } from './natures';
+import { NATURES, isNatureId, natureById, natureLabel, rollNature, tastesLabel } from './natures';
 
 describe('natures', () => {
   it('has the 25 official natures, 5 of them neutral', () => {
@@ -32,6 +32,15 @@ describe('natures', () => {
     const seen = new Set(Array.from({ length: 2000 }, (_, i) => rollNature(`seed:${i}`)));
     expect(seen.size).toBe(25);
     expect([...seen].every(isNatureId)).toBe(true);
+  });
+
+  it('names the nature in Portuguese, agreeing with the gender', () => {
+    const brave = natureById('brave')!;
+    expect(natureLabel(brave, 'male')).toBe('Corajoso');
+    expect(natureLabel(brave, 'female')).toBe('Corajosa');
+    expect(natureLabel(brave, undefined)).toBe('Corajoso');
+    expect(natureLabel(natureById('adamant')!, 'female')).toBe('Firme');
+    expect(new Set(NATURES.map((n) => n.pt.female)).size).toBe(25);
   });
 
   it('describes the tastes in Portuguese', () => {

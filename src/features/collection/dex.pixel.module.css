@@ -386,11 +386,6 @@
   font-size: 1.05rem;
 }
 
-.natureNote {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
 .natureTastes {
   font-size: 1rem;
   color: var(--brand-700);

@@ -20,6 +20,18 @@
   padding-bottom: calc(var(--px) * 2); /* room for the button lip */
 }
 
+/* Cancelar and Resgatar share one line, half each, even in a narrow offer. */
+.choice {
+  composes: row;
+  flex-wrap: nowrap;
+}
+
+.choice > * {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 8px;
+}
+
 .input,
 .select,
 .textarea {
@@ -47,6 +59,13 @@
   outline-offset: calc(var(--px) * 2);
 }
 
+/* Fill the column without growing it: an input keeps a wide natural size otherwise. */
+.select,
+.textarea {
+  width: 100%;
+  min-width: 0;
+}
+
 .select {
   padding-right: 34px;
   background:
@@ -58,6 +77,8 @@
 
 .field {
   display: grid;
+  /* Top-aligned: a taller neighbour (the Pokémon field with its hint) must not stretch this one. */
+  align-content: start;
   gap: 8px;
   min-width: 0;
 }

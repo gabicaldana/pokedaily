@@ -154,7 +154,7 @@ export function GiftOffer({ code, onClose }: Props) {
             {giftErrorText(redeem.error)}
           </p>
         )}
-        <div className={styles.row}>
+        <div className={styles.choice}>
           {onClose && (
             <Button variant="soft" ref={cancelRef} onClick={onClose} disabled={redeem.isPending}>
               Cancelar

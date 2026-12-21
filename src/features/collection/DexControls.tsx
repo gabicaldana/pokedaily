@@ -73,7 +73,7 @@ export function DexControls({ filter, progress, onChange }: Props) {
             value={filter.type ?? ''}
             onChange={(e) => onChange({ type: (e.target.value || null) as PokemonType | null })}
           >
-            <option value="">Todos os tipos</option>
+            <option value="">Todos</option>
             {sortedTypes.map((t) => (
               <option key={t} value={t}>
                 {TYPE_LABELS[t]}

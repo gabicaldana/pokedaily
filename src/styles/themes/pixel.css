@@ -4,17 +4,19 @@
  * Components only consume these tokens.
  */
 /*
- * Digits come from Jersey 15: Pixelify Sans renders "5" and "2" poorly.
- * unicode-range limits this face to 0–9, so letters still use Pixelify Sans.
+ * Digits come from Press Start 2P: Pixelify Sans renders "5" and "2" poorly, and Jersey 15
+ * (used before) draws "6" almost like "8", so dates read wrong. size-adjust brings its wide,
+ * tall digits close to the letters. unicode-range limits this face to 0–9, so letters
+ * still use Pixelify Sans.
  */
 @font-face {
   font-family: 'PokeDaily Digits';
-  src: url('../../../node_modules/@fontsource/jersey-15/files/jersey-15-latin-400-normal.woff2')
+  src: url('../../../node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2')
     format('woff2');
   font-weight: 100 900;
   font-display: swap;
   unicode-range: U+0030-0039;
-  size-adjust: 118%;
+  size-adjust: 62%;
 }
 
 [data-theme='pixel'] {

@@ -8,6 +8,11 @@
 }
 
 html {
+  /*
+   * Both skins are light only. The meta tag in index.html says so too; some Android
+   * browsers that darken pages on their own read this property and not the tag.
+   */
+  color-scheme: only light;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }

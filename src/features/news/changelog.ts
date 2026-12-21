@@ -17,6 +17,15 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '0.17.1',
+    date: '2026-12-20',
+    items: [
+      'Na skin Pixel, os números ficaram mais fáceis de ler: o 6 não se confunde mais com o 8.',
+      'No Android, o app não deve mais ficar escuro quando o celular está no modo escuro.',
+      'A Pokédex agora cabe direitinho em celulares de tela estreita.',
+    ],
+  },
+  {
     version: '0.17.0',
     date: '2026-12-18',
     items: [],

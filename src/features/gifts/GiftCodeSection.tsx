@@ -25,6 +25,8 @@ export function GiftCodeSection() {
     enroll.reset();
     const read = readCode(text);
     setInvalid(read.kind === 'invalid');
+    // An invalid code also closes the gift shown before, so the error isn't read as its.
+    if (read.kind === 'invalid') setCode(null);
     if (read.kind === 'gift') setCode(read.code);
     if (read.kind === 'moderator') {
       setCode(null);

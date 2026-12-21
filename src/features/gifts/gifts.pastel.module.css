@@ -18,6 +18,11 @@
   align-items: center;
 }
 
+/* Cancelar and Resgatar: the same row as everywhere (the pixel skin splits it in half). */
+.choice {
+  composes: row;
+}
+
 .input,
 .select,
 .textarea {
@@ -44,6 +49,13 @@
   box-shadow: var(--focus-ring);
 }
 
+/* Fill the column without growing it: an input keeps a wide natural size otherwise. */
+.select,
+.textarea {
+  width: 100%;
+  min-width: 0;
+}
+
 .select {
   padding-right: 34px;
   background:
@@ -57,6 +69,8 @@
 
 .field {
   display: grid;
+  /* Top-aligned: a taller neighbour (the Pokémon field with its hint) must not stretch this one. */
+  align-content: start;
   gap: 4px;
   min-width: 0;
 }

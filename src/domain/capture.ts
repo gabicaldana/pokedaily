@@ -2,6 +2,8 @@ import { drawKey } from './extraDraws';
 import { captureSeed, rollGender } from './gender';
 import { seenOnTime } from './history';
 import { rollItemDrop } from './items';
+import { missionSeed } from './missions';
+import { rollNature } from './natures';
 import type { CollectionEntry, Gender, HistoryEntry, SpeciesIndexEntry } from './models';
 
 export interface CaptureOutcome {
@@ -37,10 +39,32 @@ export function genderFor(
 }
 
 /**
- * Captured Pokémon that have no gender yet (captured before genders existed), with it
- * filled in. Genderless species are left alone.
+ * Nature of `entry`: the saved one or, if none yet, the roll a capture would have made,
+ * with the seed of where it came from (a gift, a mission, an evolution or the last day it
+ * was met). Deterministic, so Pokémon captured before natures existed get the same one
+ * on every device.
  */
-export function missingGenders(
+export function natureFor(
+  userId: string,
+  entry: CollectionEntry,
+  history: readonly HistoryEntry[],
+): string {
+  if (entry.nature) return entry.nature;
+  if (entry.gift) return rollNature(`${userId}:gift:${entry.gift}`);
+  if (entry.metOnMission) return rollNature(missionSeed(userId, entry.metOnMission));
+  if (entry.evolvedFrom) {
+    return rollNature(captureSeed(userId, entry.evolvedFrom.dateKey, entry.pokemonId));
+  }
+  const met = lastMet(entry.pokemonId, history);
+  const dateKey = met?.dateKey ?? entry.discoveredAt.slice(0, 10);
+  return rollNature(captureSeed(userId, dateKey, entry.pokemonId));
+}
+
+/**
+ * Captured Pokémon missing a gender or a nature (captured before they existed), with
+ * them filled in. Genderless species get no gender.
+ */
+export function missingTraits(
   userId: string,
   collection: Readonly<Record<number, CollectionEntry>>,
   history: readonly HistoryEntry[],
@@ -48,18 +72,20 @@ export function missingGenders(
 ): CollectionEntry[] {
   const filled: CollectionEntry[] = [];
   for (const entry of Object.values(collection)) {
-    if (!entry.captured || entry.gender) continue;
+    if (!entry.captured) continue;
     const species = lookup(entry.pokemonId);
-    const gender = species && genderFor(userId, entry, history, species);
-    if (gender) filled.push({ ...entry, gender });
+    const gender = entry.gender ?? (species && genderFor(userId, entry, history, species));
+    const nature = natureFor(userId, entry, history);
+    if (gender === entry.gender && nature === entry.nature) continue;
+    filled.push({ ...entry, ...(gender ? { gender } : {}), nature });
   }
   return filled;
 }
 
 /**
- * What capturing `entry` does. The gender and the item come from the last day the
- * Pokémon was met on time, both decided once: releasing and capturing again keeps the
- * gender and brings no new item.
+ * What capturing `entry` does. The gender, the nature and the item come from the last day
+ * the Pokémon was met on time, all decided once: releasing and capturing again keeps the
+ * gender and the nature and brings no new item.
  */
 export function captureOutcome(
   userId: string,
@@ -69,7 +95,11 @@ export function captureOutcome(
 ): CaptureOutcome {
   const met = lastMet(entry.pokemonId, history);
   const gender = genderFor(userId, entry, history, species);
-  const captured: CollectionEntry = { ...entry, captured: true };
+  const captured: CollectionEntry = {
+    ...entry,
+    captured: true,
+    nature: natureFor(userId, entry, history),
+  };
   if (gender) captured.gender = gender;
 
   if (!met || met.item !== undefined) return { entry: captured, item: null, gender };

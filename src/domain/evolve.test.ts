@@ -78,7 +78,7 @@ describe('evolveOptions', () => {
 
 describe('evolveOutcome', () => {
   it('captures the new species and releases the previous one, spending the item', () => {
-    const eevee = caught(133, { gender: 'female', bondDays: 4, favorite: true });
+    const eevee = caught(133, { gender: 'female', nature: 'modest', bondDays: 4, favorite: true });
     const history = [met('2026-12-01', 133, { item: 'water-stone' })];
     const out = evolve(eevee, 134, { 133: eevee }, history);
     expect(out.event).toEqual({
@@ -101,6 +101,7 @@ describe('evolveOutcome', () => {
       captured: true,
       favorite: false,
       gender: 'female',
+      nature: 'modest',
       evolvedFrom: { pokemonId: 133, dateKey: '2026-12-10' },
     });
     expect(out.companion).toBeUndefined();

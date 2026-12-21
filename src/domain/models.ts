@@ -80,6 +80,11 @@ export interface CollectionEntry {
   /** Set when captured (or inherited on evolving); absent for genderless species. */
   gender?: Gender;
   /**
+   * Official nature id (see domain/natures), set like the gender: when captured, kept on
+   * releasing and capturing again, inherited on evolving. Absent until it is captured.
+   */
+  nature?: string;
+  /**
    * Days spent as the companion (see domain/companion). Kept when switching companions
    * or releasing it; a species obtained by evolving starts again from zero.
    */

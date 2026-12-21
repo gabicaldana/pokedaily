@@ -2,6 +2,7 @@ import { bestPath, compare, type EvolutionPath } from './companion';
 import { evolutionsFrom, type Evolution, type EvolutionContext } from './evolutionRules';
 import { captureSeed, rollGender } from './gender';
 import { seenOnTime } from './history';
+import { rollNature } from './natures';
 import type {
   CollectionEntry,
   CompanionState,
@@ -95,9 +96,9 @@ function evolvedGender(
 
 /**
  * What evolving `entry` into `to` does. The new species is captured with zero bond
- * days and the date it came from; if it was already in the Pokédex (discovered, not
+ * days and the date it came from, keeping the gender and nature where it can; if it was already in the Pokédex (discovered, not
  * captured), it keeps its discovery date and favourite. The previous species stays in
- * the Pokédex as discovered, without gender or days, and goes back into the draw. The
+ * the Pokédex as discovered, without gender, nature or days, and goes back into the draw. The
  * item of the way used is spent (the event records it; the bag is derived).
  */
 export function evolveOutcome(input: EvolveInput): EvolveOutcome {
@@ -114,11 +115,10 @@ export function evolveOutcome(input: EvolveInput): EvolveOutcome {
   const item = option.path.requirement.item;
   const existing = collection[to];
   const species = input.lookup(to);
-  const gender = evolvedGender(
-    entry.gender,
-    species?.genderRate ?? -1,
-    captureSeed(input.userId, dateKey, to),
-  );
+  const seed = captureSeed(input.userId, dateKey, to);
+  const gender = evolvedGender(entry.gender, species?.genderRate ?? -1, seed);
+  // The same individual: it keeps its nature (rolled once if it had none).
+  const nature = entry.nature ?? rollNature(seed);
 
   const evolved: CollectionEntry = {
     pokemonId: to,
@@ -126,6 +126,7 @@ export function evolveOutcome(input: EvolveInput): EvolveOutcome {
     captured: true,
     favorite: existing?.favorite ?? false,
     ...(gender ? { gender } : {}),
+    nature,
     evolvedFrom: { pokemonId: entry.pokemonId, dateKey },
   };
   const previous: CollectionEntry = {

@@ -30,6 +30,7 @@ import type {
   Purchase,
   SpeciesIndexEntry,
 } from './models';
+import { isNatureId } from './natures';
 import { SHOP_ITEMS } from './shop';
 import { getIndexEntry } from './speciesIndex';
 
@@ -91,7 +92,9 @@ export type BackupFix =
   /** A Pokémon marked as a gift that isn't in the copy: the mark was removed. */
   | { kind: 'orphanGift'; pokemonId: number }
   /** A Pokémon received as a gift was missing from the Pokédex: it is back. */
-  | { kind: 'giftPokemonRestored'; pokemonId: number };
+  | { kind: 'giftPokemonRestored'; pokemonId: number }
+  /** A nature the app doesn't know: dropped, and rolled again on opening (same seed). */
+  | { kind: 'unknownNature'; pokemonId: number; nature: string };
 
 export interface BackupReview {
   data: UserData;
@@ -483,6 +486,11 @@ export function reviewBackup(
       entry = { ...entry };
       delete entry.gift;
     }
+    if (entry.nature !== undefined && !isNatureId(entry.nature)) {
+      fixes.push({ kind: 'unknownNature', pokemonId: entry.pokemonId, nature: entry.nature });
+      entry = { ...entry };
+      delete entry.nature;
+    }
     // A Pokémon that came as a gift was given, not drawn: the recapture rule doesn't apply.
     if (entry.captured && !entry.gift && recaptureBlock(entry.pokemonId, history, evolutions)) {
       fixes.push({ kind: 'recaptureBlocked', pokemonId: entry.pokemonId });
@@ -614,6 +622,8 @@ export function describeFix(fix: BackupFix, names: FixNames): string {
       return `${names.pokemon(fix.pokemonId)} continua na Pokédex, mas sem a marca de presente, porque esse presente não está na cópia.`;
     case 'giftPokemonRestored':
       return `${names.pokemon(fix.pokemonId)}, que veio de presente, não estava na Pokédex e foi incluído de novo.`;
+    case 'unknownNature':
+      return `A natureza de ${names.pokemon(fix.pokemonId)} (${fix.nature}) não existe no app e será sorteada de novo.`;
     case 'extraNotAffordable':
       return `O encontro extra com ${names.pokemon(fix.pokemonId)} em ${shortDate(fix.dateKey)} custou mais moedas do que havia até aquele dia e foi removido.`;
   }

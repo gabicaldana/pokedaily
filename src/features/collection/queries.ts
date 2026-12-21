@@ -9,7 +9,7 @@ import { useTodayKey } from '@/features/daily/useDailyPokemon';
 import { getTodayKey } from '@/lib/date';
 import { getStorage } from '@/services/storage/idbStorage';
 import { releaseCompanion } from '@/features/companion/companionService';
-import { backfillGenders, capturePokemon } from './captureService';
+import { backfillTraits, capturePokemon } from './captureService';
 
 export const collectionKeys = {
   history: ['history'] as const,
@@ -52,8 +52,9 @@ export function useHistory() {
 async function readCollection() {
   const storage = getStorage();
   try {
-    // Captures from before genders existed get theirs (once: then nothing is missing).
-    await backfillGenders(storage);
+    // Captures from before genders and natures existed get theirs (once: then nothing is
+    // missing).
+    await backfillTraits(storage);
   } catch {
     // Not worth hiding the Pokédex over: it is tried again on the next read.
   }

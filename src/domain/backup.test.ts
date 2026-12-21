@@ -24,6 +24,7 @@ const data: UserData = {
       captured: true,
       favorite: false,
       gender: 'female',
+      nature: 'adamant',
       bondDays: 2,
     },
     8: {
@@ -94,7 +95,7 @@ describe('backup', () => {
     const v2: Record<string, unknown> = { ...createBackup(data), version: 2 };
     delete v2.evolutions;
     const parsed = parseBackup(JSON.stringify(v2));
-    expect(parsed.version).toBe(8);
+    expect(parsed.version).toBe(9);
     expect(parsed.companion).toEqual(data.companion);
     expect(parsed.evolutions).toEqual([]);
   });
@@ -122,7 +123,7 @@ describe('backup', () => {
     const v3: Record<string, unknown> = { ...createBackup(data), version: 3 };
     delete v3.purchases;
     const parsed = parseBackup(JSON.stringify(v3));
-    expect(parsed.version).toBe(8);
+    expect(parsed.version).toBe(9);
     expect(parsed.purchases).toEqual([]);
   });
 
@@ -166,7 +167,12 @@ describe('backup', () => {
 
   it('rejects a damaged gender, item or evolution', () => {
     const entry = data.collection[7]!;
-    for (const bad of [{ gender: 'other' }, { bondDays: -1 }, { evolvedFrom: { pokemonId: 0 } }]) {
+    for (const bad of [
+      { gender: 'other' },
+      { nature: 3 },
+      { bondDays: -1 },
+      { evolvedFrom: { pokemonId: 0 } },
+    ]) {
       const file = { ...createBackup(data), collection: { 7: { ...entry, ...bad } } };
       expect(() => parseBackup(JSON.stringify(file))).toThrow(/Pokédex/);
     }

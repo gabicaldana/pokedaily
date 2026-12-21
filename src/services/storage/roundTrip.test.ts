@@ -211,7 +211,7 @@ describe.each(storages)('backup v8 round trip (%s)', (_name, create) => {
     expect(wiped.userId).not.toBe('misty');
 
     const file = parseBackup(text);
-    expect(file.version).toBe(8);
+    expect(file.version).toBe(9);
     expect(file.skin).toBe('pastel');
     const { data, fixes } = reviewBackup(file, TODAY);
     expect(fixes).toEqual([]);

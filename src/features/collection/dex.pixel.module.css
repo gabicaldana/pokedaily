@@ -367,6 +367,35 @@
   transform: none;
 }
 
+/* Nature and tastes (Stage 12.1): a small paper note under the actions. */
+.nature {
+  composes: outline from '../../styles/pixel.module.css';
+  display: grid;
+  gap: 2px;
+  margin: var(--px);
+  padding: 8px 12px;
+  background: var(--paper-2);
+  text-align: center;
+}
+
+.nature p {
+  margin: 0;
+}
+
+.natureName {
+  font-size: 1.05rem;
+}
+
+.natureNote {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.natureTastes {
+  font-size: 1rem;
+  color: var(--brand-700);
+}
+
 .evolvedFrom {
   margin: 0;
   font-size: 1rem;

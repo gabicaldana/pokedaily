@@ -1,5 +1,6 @@
 import { excludedForExtra } from '@/domain/drawPool';
 import { rollGender } from '@/domain/gender';
+import { rollNature } from '@/domain/natures';
 import {
   friendCandidates,
   isBack,
@@ -134,6 +135,7 @@ export async function claimMission(
       captured: true,
       favorite: false,
       ...(gender ? { gender } : {}),
+      nature: rollNature(missionSeed(userId, mission)),
       metOnMission: { dateKey: mission.dateKey, slot: mission.slot },
     };
   }

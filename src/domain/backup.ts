@@ -50,11 +50,12 @@ export const BACKUP_FORMAT = 'pokedaily-backup';
  * 6: the missions and the Pokémon they brought back. 7: night missions (order 0, to the
  * night walk) and no more than one day mission per Pokémon a day, with no cap on the day.
  * 8: gift codes received, extra reveals paid with a gift and Pokémon that came as gifts.
+ * 9: the nature of each captured Pokémon (older copies get theirs rolled on opening).
  * Older versions still load, with what they lack left empty (no companion in 1, no
  * evolutions before 3, no purchases before 4, no extras before 5, no missions before 6,
  * no gifts before 8).
  */
-export const BACKUP_VERSION = 8;
+export const BACKUP_VERSION = 9;
 
 /** Oldest first; within a day, the day's own draw and then its extras in order. */
 const oldestFirst = (a: HistoryEntry, b: HistoryEntry) => compareEntriesDesc(b, a);
@@ -151,6 +152,7 @@ function parseCollectionEntry(v: unknown): CollectionEntry {
     typeof v.captured !== 'boolean' ||
     typeof v.favorite !== 'boolean' ||
     !(v.gender === undefined || isGender(v.gender)) ||
+    !(v.nature === undefined || typeof v.nature === 'string') ||
     !(
       v.bondDays === undefined ||
       (typeof v.bondDays === 'number' && Number.isInteger(v.bondDays) && v.bondDays >= 0)
@@ -167,6 +169,7 @@ function parseCollectionEntry(v: unknown): CollectionEntry {
     captured: v.captured,
     favorite: v.favorite,
     ...(v.gender !== undefined ? { gender: v.gender } : {}),
+    ...(typeof v.nature === 'string' ? { nature: v.nature } : {}),
     ...(v.bondDays !== undefined ? { bondDays: v.bondDays } : {}),
     ...(v.evolvedFrom !== undefined
       ? { evolvedFrom: { pokemonId: v.evolvedFrom.pokemonId, dateKey: v.evolvedFrom.dateKey } }

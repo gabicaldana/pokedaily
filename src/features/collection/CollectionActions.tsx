@@ -5,6 +5,7 @@ import { evolutionContext } from '@/domain/companion';
 import { evolveOptions, recaptureBlock } from '@/domain/evolve';
 import { isBack, missionAway, missionPlace, sameMission } from '@/domain/missions';
 import type { CollectionEntry, Pokemon } from '@/domain/models';
+import { natureById, tastesLabel } from '@/domain/natures';
 import { getIndexEntry, speciesName } from '@/domain/speciesIndex';
 import { Icon } from '@/components/ui/Icon';
 import { formatDateKey } from '@/lib/date';
@@ -60,6 +61,7 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
   }
 
   const gender = entry.captured ? entry.gender : undefined;
+  const nature = entry.captured ? natureById(entry.nature) : undefined;
   const isCompanion = companion?.entry?.pokemonId === pokemonId;
   // A species the user evolved comes back only by meeting a new one.
   const blocked = entry.captured ? undefined : recaptureBlock(pokemonId, history, evolutions);
@@ -129,6 +131,15 @@ export function CollectionActions({ pokemon }: { pokemon: Pokemon }) {
         {entry.captured && !away && <EvolveAction entry={entry} />}
         {celebrating && <CaptureAnimation pokemon={pokemon} onDone={endCelebration} />}
       </div>
+      {nature && (
+        <div className={styles.nature}>
+          <p className={styles.natureName}>
+            Natureza: <strong lang="en">{nature.name}</strong>
+          </p>
+          <p className={styles.natureNote}>Nome em inglês: sem nome oficial em português</p>
+          <p className={styles.natureTastes}>{tastesLabel(nature)}</p>
+        </div>
+      )}
       {blocked && (
         <p className={styles.notDiscovered}>
           Você evoluiu seu {name}. Para capturar outro, ele precisa aparecer de novo como seu

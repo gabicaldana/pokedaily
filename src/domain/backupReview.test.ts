@@ -46,6 +46,7 @@ const coherent: UserData = {
       captured: true,
       favorite: false,
       gender: 'male',
+      nature: 'calm',
       bondDays: 1,
     },
     25: {
@@ -121,6 +122,17 @@ describe('reviewBackup', () => {
     const { data, fixes } = reviewBackup(copy, TODAY);
     expect(fixes).toEqual([{ kind: 'unknownItem', dateKey: '2026-12-04', item: 'master-ball' }]);
     expect(data.history.at(-1)).toEqual(met('2026-12-04', 1, null));
+  });
+
+  it('drops natures the app does not know, to be rolled again', () => {
+    const copy: UserData = {
+      ...coherent,
+      collection: { ...coherent.collection, 7: { ...coherent.collection[7]!, nature: 'grumpy' } },
+    };
+    const { data, fixes } = reviewBackup(copy, TODAY);
+    expect(fixes).toEqual([{ kind: 'unknownNature', pokemonId: 7, nature: 'grumpy' }]);
+    expect(data.collection[7]).not.toHaveProperty('nature');
+    expect(data.collection[7]?.captured).toBe(true);
   });
 
   it('removes evolutions that do not exist, and the mark on the species', () => {
@@ -316,6 +328,7 @@ describe('describeFix', () => {
       { kind: 'futurePurchase', dateKey: '2026-12-11', item: 'water-stone' },
       { kind: 'unknownPurchase', dateKey: '2026-12-05', item: 'master-ball' },
       { kind: 'purchaseNotAffordable', dateKey: '2026-12-05', item: 'water-stone', price: 10 },
+      { kind: 'unknownNature', pokemonId: 7, nature: 'grumpy' },
     ];
     const text = all.map((f) => describeFix(f, names));
     expect(text).toEqual([
@@ -332,6 +345,7 @@ describe('describeFix', () => {
       'A compra de Water Stone tem data depois de hoje e foi removida.',
       'A compra de um item que a loja não vende (master-ball) foi removida.',
       'A compra de Water Stone em 05/12 custou mais moedas do que havia até aquele dia e foi removida.',
+      'A natureza de Squirtle (grumpy) não existe no app e será sorteada de novo.',
     ]);
   });
 });

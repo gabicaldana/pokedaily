@@ -1,4 +1,5 @@
 import { rollGender } from '@/domain/gender';
+import { rollNature } from '@/domain/natures';
 import { parseGiftReward } from '@/domain/gifts';
 import { CATALOG_ITEMS } from '@/domain/itemCatalog';
 import type { CollectionEntry, Gift, GiftReward, SpeciesIndexEntry } from '@/domain/models';
@@ -129,13 +130,15 @@ export function giftPokemonEntry(
   existing: CollectionEntry | undefined,
   now: Date,
 ): CollectionEntry {
-  const gender = rollGender(species.genderRate, `${userId}:gift:${code}`);
+  const seed = `${userId}:gift:${code}`;
+  const gender = rollGender(species.genderRate, seed);
   return {
     pokemonId: species.id,
     discoveredAt: existing?.discoveredAt ?? now.toISOString(),
     captured: true,
     favorite: existing?.favorite ?? false,
     ...(gender ? { gender } : {}),
+    nature: rollNature(seed),
     gift: code,
   };
 }

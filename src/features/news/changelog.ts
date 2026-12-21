@@ -17,6 +17,15 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '0.18.0',
+    date: '2026-12-20',
+    items: [
+      'Cada Pokémon capturado agora tem uma natureza. Veja a dele na página do Pokémon.',
+      'A natureza mostra o sabor que o Pokémon adora e o que ele detesta. Isso vai contar quando chegarem os presentes.',
+      'Os Pokémon que você já tinha também ganharam uma natureza.',
+    ],
+  },
+  {
     version: '0.17.1',
     date: '2026-12-20',
     items: [

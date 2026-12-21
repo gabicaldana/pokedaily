@@ -1,10 +1,10 @@
-import { captureOutcome, missingGenders, type CaptureOutcome } from '@/domain/capture';
+import { captureOutcome, missingTraits, type CaptureOutcome } from '@/domain/capture';
 import { recaptureBlock } from '@/domain/evolve';
 import { getIndexEntry } from '@/domain/speciesIndex';
 import type { AppStorage } from '@/services/storage/storage';
 
 /**
- * Captures a discovered Pokémon: saves its gender and, the first time, rolls the item
+ * Captures a discovered Pokémon: saves its gender and nature and, the first time, rolls the item
  * that comes with it. The collection row is written first: if the second write fails,
  * capturing again rolls the same (deterministic) item, so nothing is lost or doubled.
  * A species the user evolved can only be captured again after meeting a new one.
@@ -33,16 +33,16 @@ export async function capturePokemon(
 }
 
 /**
- * Gives Pokémon captured before genders existed the gender a capture would have rolled
- * (same seed). Only rows that change are written; returns how many.
+ * Gives Pokémon captured before genders or natures existed the ones a capture would have
+ * rolled (same seed). Only rows that change are written; returns how many.
  */
-export async function backfillGenders(storage: AppStorage): Promise<number> {
+export async function backfillTraits(storage: AppStorage): Promise<number> {
   const [userId, history, collection] = await Promise.all([
     storage.getUserId(),
     storage.getHistory(),
     storage.getCollection(),
   ]);
-  const filled = missingGenders(userId, collection, history, getIndexEntry);
+  const filled = missingTraits(userId, collection, history, getIndexEntry);
   for (const entry of filled) await storage.saveCollectionEntry(entry);
   return filled.length;
 }
